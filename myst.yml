@@ -14,6 +14,8 @@ project:
   copyright: '2025'
   bibliography:
     - ref.bib
+  plugins:
+    - sage-highlight.mjs  # highlight Sage code cells as Python
   toc:
     - file: 00-Intro.ipynb
     - title: Chapters
