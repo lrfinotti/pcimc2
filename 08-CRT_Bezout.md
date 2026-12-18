@@ -222,6 +222,7 @@ long divisions.
 
 +++
 
+(sec-crt-example)=
 ### Example
 
 Let's solve the system:
@@ -419,6 +420,7 @@ Forgetting to use `.copy` when making a copy of a list or dictionary is a common
 
 +++
 
+(sec-scope-variables)=
 ### Scope of Variables
 
 Here we briefly discuss the notion of [scope of variables](https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces).  But again, let's do it with examples.
@@ -564,6 +566,7 @@ The bottom line is that if you have a function that takes a list, say `my_list`,
 
 +++
 
+(sec-gen-bezout)=
 ## Generalized Bézout's Lemma
 
 The following result is also used in improvements in computations of the discrete log (in specific cases):
@@ -661,6 +664,7 @@ we do:
 
 +++
 
+(sec-gen-bezout-example)=
 ### Example
 
 As an example, let's find $\gcd(123, 573, 942, 3105)$ and $r_1$, $r_2$, $r_3$, $r_4$ such that

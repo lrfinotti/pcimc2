@@ -119,6 +119,7 @@ So, to find $d_1$ we repeat the process to find $d_0$ above, and repeat until we
 
 +++
 
+(sec-dl-power-example)=
 ### Example
 
 Let's now illustrate the method with an example.

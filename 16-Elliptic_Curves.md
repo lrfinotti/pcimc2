@@ -937,6 +937,7 @@ As with fast powering, this method is quite efficient, requiring at most $2 \lfl
 
 +++
 
+(sec-ternary-expansion)=
 ### Ternary Expansion
 
 But there is an improvement we can make.  The idea is that computing the negative of a point is really fast, as we only need to change the sign of the $y$-coordinate.  So, we may consider sums of points of the form $d \cdot P$ with $d \in \{0, 1, -1\}$, instead of $d \in \{ 0, 1 \}$ only.
@@ -1234,6 +1235,7 @@ Note that now we have $p^2$ possible messages and the encrypted message has size
 
 Finally, it is easy to see that it works, as $n_A \cdot R = n_A n_B \cdot P = n_B n_A \cdot P = n_B \cdot Q_A = S$.
 
+(sec-ec-mve-example)=
 ### Example
 
 Let's use the same setup from our previous example of key exchange:

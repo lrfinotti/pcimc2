@@ -211,6 +211,7 @@ We will discuss the security of this method [below](#sec:find_shared_key).
 
 +++
 
+(sec-finding-q-g)=
 ### Finding $q$ and $g$
 
 How would one find the $g$, with large order $q$ in $\mathbb{F}_p^{\times}$?  Let's first think about its order, which we called $q$.  We want it to be as large as possible.  As we've seen in {prf:ref}`a previous proposition <pr-power_one>`, we know that $|g| = q \mid \varphi(p)=p-1$.  Since $p$ is odd, being a prime different from $2$, the largest that $q$ could be is if $p-1 = 2q$.  So, to find the *pair* $p$ and $q$, we look for a $p$ of the desired size, and check if $(p-1)/2$ is also prime.  If so, $q = (p-1)/2$ works.
@@ -456,6 +457,7 @@ We will now describe the cryptosystem, but observe that, for now, we will assume
 
 +++
 
+(sec-elgamal-steps)=
 ### Steps for ElGamal Encryption
 
 1) **Set up:** Choose and publish large prime $p$ and element $g \in \mathbb{F}_p^{\times}$ of large prime order.

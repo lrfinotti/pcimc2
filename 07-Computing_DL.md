@@ -223,6 +223,7 @@ Let's check:
 h == g^x
 ```
 
+(sec-bsgs-example)=
 #### Baby-Step/Giant-Step
 
 Now, we use Shanks's algorithm.  First, we define $n$:

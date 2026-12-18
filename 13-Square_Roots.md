@@ -620,6 +620,7 @@ You will implement this algorithm in your [homework](#sec-hw8).
 
 +++
 
+(sec-sqrt-odd-primes)=
 ## Square Roots Modulo Odd Primes
 
 +++
@@ -993,6 +994,7 @@ Given an odd prime $p$, an integer $a$ not divisible by $p$, a square root $b$ o
 
 +++
 
+(sec-sqrt-power-p-example)=
 ### Example
 
 Let's find a square root of $3$ in $\mathbb{Z}/13^4\mathbb{Z}$.  First, we can find, with previous methods, a square root modulo $13$: $4$ is one, since $4^2 = 16 \equiv 3 \pmod{13}$.  So, we have $b = 4$.
@@ -1294,6 +1296,7 @@ We will refer to {prf:ref}`th-hl-sqrt-odd` and {prf:ref}`th-hl-sqrt-2` collectiv
 
 +++
 
+(sec-sqrt-power-2-implementation)=
 ### Implementation
 
 Here is a function that returns all square roots, modulo a given power of $2$, of a number congruent to $1$ modulo $8$.

@@ -283,6 +283,7 @@ We know how to find square roots modulo $p$ or verify if there is no such root. 
 
 +++
 
+(sec-qs-example)=
 ### Example
 
 Let's illustrate the process with an example: let $N = 1073$.  Then, $a = \lfloor \sqrt{1073} \rfloor + 1 = 33$.  Let's use $b = 46 < \sqrt{2 \cdot 1073}$.  So, we compute $F(33), F(34), F(35), \ldots , F(46)$:
@@ -677,6 +678,7 @@ You will implement this algorithm in your [homework](#sec-hw9).
 
 +++
 
+(sec-dl-small-primes)=
 ### Discrete Logs of Small Primes
 
 So, how can we efficiently compute $\log_g(\ell_1), \log_g(\ell_2), \ldots, \log_g(\ell_n)$?
@@ -716,6 +718,7 @@ with $x_j$ found being $\log_g(\ell_j)$.  So, we just need to solve this system!
 
 +++
 
+(sec-dl-small-primes-example)=
 #### Example
 
 Let's see how to produce the matrix and vector associated to this system in Sage.

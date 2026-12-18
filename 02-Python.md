@@ -2553,6 +2553,7 @@ But now we can use other values, without having to type all the code again.  For
 restaurant_bill(30, 0.0875, 0.18)
 ```
 
+(sec-default-values)=
 ### Default Values
 
 If the tax rate and tip percentages don't usually change, we can set some default values for them in our function.

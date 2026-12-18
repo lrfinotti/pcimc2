@@ -209,6 +209,7 @@ But, if we do not get a $-1$ after running through the whole loop, then $n$ *can
 
 +++
 
+(sec-mr-example)=
 ### Example
 
 Let's try the Miller-Rabin test with the Carmichael number $n = 561 = 3 \cdot 11 \cdot 17$.  We know it to be composite, but {prf:ref}`al-flt` would not be able to determine it.
@@ -301,6 +302,7 @@ As usual, you will implement this algorithm in your [homework](#sec-hw6).
 
 +++
 
+(sec-mr-witnesses)=
 ### Proportion of Witnesses
 
 At first glance, this looks a lot like {prf:ref}`al-flt`, in the sense that it can only detect compositeness in some cases.  So, one might also wonder if there are $n$'s that are similar to Carmichael numbers, in the sense, that $n$ is composite, but no $a \in \{2, 3, \ldots, (n-1)\}$ is a Miller-Rabin witness for its compositeness.  But in fact, there are *not*!

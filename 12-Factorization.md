@@ -215,6 +215,7 @@ So, although this is a great improvement in factorization of large numbers (with
 
 +++
 
+(sec-pollard-example)=
 ### Example
 
 Let's try to use this method to factor $N = 4{,}288{,}337{,}437$:
@@ -540,6 +541,7 @@ Note that this $50\%$ chance of finding a factor when [](#eq-diff_sqrs) is satis
 
 +++
 
+(sec-diff-squares-example)=
 ### Example
 
 We will discuss the *Relation Building* process in a [future section](#sec-relation_building).  The *GCD Computation* is straightforward.  So, here we will illustrate how the *Elimination* process works, through an example.
@@ -647,6 +649,7 @@ c_1 c_3 c_5 = 3^4 \cdot 5^4 \cdot 7^6 \cdot 11^4 = \left( 3^2 \cdot 5^2 \cdot 7^
 
 +++
 
+(sec-diff-squares-sage)=
 #### Solving the System with Sage
 
 How could we solve the system in Sage?  Let's first enter the $c_i$'s as a list in Sage.  We will start with the system that did not work:
