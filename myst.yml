@@ -7,7 +7,10 @@ project:
     title:
       enabled: true  # number chapter titles: 1, 2, ..., 18
       offset: 0      # flat numbering, ignoring the "Chapters"/"Endmatter" groups
-    headings: true   # number sections inside chapters: 1.1, 1.2, ...
+      enumerator: '%s'  # keep chapter titles unprefixed (each notebook sets enumerator: "N.%s")
+    headings:        # number sections inside chapters: 1.1, 1.2, ...
+      enabled: true
+      enumerator: '%s'
   copyright: '2025'
   bibliography:
     - ref.bib
