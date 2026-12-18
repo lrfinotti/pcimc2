@@ -5,7 +5,7 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.7
+    jupytext_version: 1.19.5
 kernelspec:
   name: sagemath
   display_name: passagemath 10.8.15
@@ -44,7 +44,7 @@ This set contains five problems:
 2) *GCD Using `divisors`:* Compute the GCD using Sage's `divisors` function.
 3) *Euclidean Algorithm:* Implement the {prf:ref}`Euclidean Algorithm <alg-ea>` for computations of the GCD.
 4) *Extended Euclidean Algorithm:* Implement the {prf:ref}`Extended Euclidean Algorithm <al-eea>`.
-5) *Selecting a Solution for the Extended Euclidean Algorithm:* Given integers $u$ and $v$ such that $au + bv = \gcd(a, b)$, find integers $u_0$, $v_0$ such that $u_0$ is the smallest positive integer such that $au_0 + bv_0 = \gcd(a, b)$.  (This is done using {prf:ref}`pr-bezout_mult_sol`.)
+5) *Selecting a Solution for the Extended Euclidean Algorithm:* Given integers $u_0$ and $v_0$ such that $au_0 + bv_0 = \gcd(a, b)$, find integers $u$, $v$ such that $au + bv = \gcd(a, b)$ and $u$ is the smallest possible non-negative integer.  (This is done using {prf:ref}`pr-bezout_mult_sol`.)
 
 +++
 
@@ -69,11 +69,11 @@ This set contains four problems:
 
 This set contains five problems:
 
-1) *Compute Order of an Element:* Given a unit in $\mathbb{Z}/m\mathbb{Z}$, compute its {prf:ref}`order <def-ord>`.
-2) *Find all Primitive Roots:* Given a prime $p$, find all {prf:ref}`primitive roots <def-prim>` of $\mathbb{Z}/p\mathbb{Z}$.
-3) *Proportion of Elements of Order $q$:* Given primes $p$ and $q$, with $q \mid (p-1)$, compute the proportion of elements of order $q$ in $\mathbb{F}_p^{\times}$.
+1) *Order of an Element:* Given a unit in $\mathbb{Z}/m\mathbb{Z}$, compute its {prf:ref}`order <def-ord>`.
+2) *Find All Primitive Roots:* Given a prime $p$, find all {prf:ref}`primitive roots <def-prim>` of $\mathbb{Z}/p\mathbb{Z}$.
+3) *Proportion of Elements of Order $q$:* Given primes $p$ and $q$, with $q \mid (p-1)$, compute the proportion of elements $a \in \mathbb{F}_p^{\times}$ such that $a^{(p-1)/q}$ has order $q$ (i.e., is not $1$).
 4) *Find Random Element of Order $q$:* Given primes $p$ and $q$, with $q \mid (p-1)$, find a random element of order $q$ in $\mathbb{F}_p^{\times}$.
-5) *Find Primitive Roots (Special Case):* Given a prime $p$ such that $q = (p-1)/2$ is also prime, find a primitive root of $\mathbb{F}_p^{\times}$.
+5) *Find Primitive Root (Special Case):* Given a prime $p$ such that $q = (p-1)/2$ is also prime, verify computationally that every $g \in \mathbb{F}_p^{\times}$ with $g \neq \pm 1$ and $g^q \neq 1$ is a primitive root.
 
 +++
 
@@ -101,7 +101,7 @@ This set contains four problems:
 1) *Chinese Remainder Theorem:* Use the {prf:ref}`Chinese Remainder Theorem (CRT) <th-crt>` to find solutions of systems of congruences.
 2) *Extended Euclidean Algorithm for Many Integers:* Use the {prf:ref}`Generalized Extended Euclidean Algorithm <al-geea>` to write the GCD of an arbitrary number of integers as a linear combination of those integers.
 3) *Pohlig-Hellman Algorithm:* Implement the {prf:ref}`Pohlig-Hellman Algorithm <al-ph>` for computations of discrete logs, by reducing the computations to discrete logs whose bases are powers of a prime.
-4) *Reduce the DLP to Order Prime Only:* Given some $g$ of order power of prime $p^n$, {prf:ref}`compute discrete logs <al-dl-power>` base $g$ by computing discrete logs with bases of order $p$.
+4) *Reduce DLP to Order Prime Only:* Given some $g$ of order power of prime $p^n$, {prf:ref}`compute discrete logs <al-dl-power>` base $g$ by computing discrete logs with bases of order $p$.
 
 +++
 
@@ -129,8 +129,8 @@ This set contains four problems:
 
 1) *Finding Random Primes:* Use the method [described earlier](#sec-find_random_prime) to find a random prime of a given number of bits.
 2) *Pollard's $p-1$ Factorization:* Implement {prf:ref}`Pollard's factorization algorithm <al-pollard>`.
-3) *Relation Building for Difference of Squares Factorization:* Implement the second part of the *Relation Building* step for the [Difference of Squares Factorization Algorithm](#sec-diff-squares).
-4) *Elimination for Difference of Squares Factorization:* Implement the *Elimination* step for the [Difference of Squares Factorization Algorithm](#sec-diff-squares).
+3) *Relation Building for Difference of Squares:* Implement a naive version (random search) of the *Relation Building* step for the [Difference of Squares Factorization Algorithm](#sec-diff-squares).
+4) *Elimination for Difference of Squares:* Implement the *Elimination* (and GCD computation) step for the [Difference of Squares Factorization Algorithm](#sec-diff-squares).
 
 +++
 
@@ -144,7 +144,7 @@ This set contains four problems:
 1) *Quadratic Reciprocity:* Given some integer $a$ and prime $p$, use {prf:ref}`Quadratic Reciprocity <th-qr>` to {prf:ref}`decide <al-sqr-qr>` if $a$ is a square modulo $p$.
 2) *Square Roots Modulo $p$:* Given some integer $a$ and prime $p$, compute a square root of $a$ modulo $p$ if it exists.
 3) *Square Roots Modulo $p^n$:* Given some integer $a$, prime $p$, some power $n$, and $b$ a square root modulo $p$, compute a square root of $a$ modulo $p^n$.
-4) *Quadratic Sieve (Relation Building):* Use the {prf:ref}`Quadratic Sieve <al-rel-build>` to implement the first part of the *Relation Building* step for the [Difference of Squares Factorization Algorithm](#sec-diff-squares).
+4) *Quadratic Sieve (Relation Building):* Use the {prf:ref}`Quadratic Sieve <al-rel-build>` to implement the *Relation Building* step for the [Difference of Squares Factorization Algorithm](#sec-diff-squares).
 
 +++
 
@@ -157,8 +157,8 @@ This set contains four problems:
 
 1) *Index Calculus:* Implement (parts of) the [Index Calculus](#sec-index-calc) method for computations of the discrete log (in $\mathbb{F}_p^{\times}$).
 2) *RSA Digital Signature:* Implement functions for signing and verifying documents using the [RSA Digital Signature](#sec-rsa-ds).
-3) *ElGamal Digital Signature:* Implement functions for generating keys and for signing and verifying  documents using the [ElGamal Digital Signature](#sec-elgamal-ds).
-4) *Digital Signature Algorithm (DSA):* Implement functions for generating keys and for signing and verifying  documents using the [Digital Signature Algorithm (DSA)](#sec-dsa).
+3) *ElGamal Digital Signature:* Implement functions for generating keys and for signing and verifying documents using the [ElGamal Digital Signature](#sec-elgamal-ds).
+4) *Digital Signature Algorithm (DSA):* Implement functions for generating keys and for signing and verifying documents using the [Digital Signature Algorithm (DSA)](#sec-dsa).
 
 +++
 
