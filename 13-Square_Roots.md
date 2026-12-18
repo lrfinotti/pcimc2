@@ -6,15 +6,15 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.6
+    jupytext_version: 1.19.7
 kernelspec:
-  display_name: passagemath 10.8.13
-  language: sage
   name: sagemath
+  display_name: passagemath 10.8.15
+  language: sage
 ---
 
 (ch-sqrt_zm)=
-# Square Roots Modulo $m$
+# Square Roots Modulo m
 
 +++
 
@@ -105,7 +105,7 @@ Hence, if $a$ is a square, then $a^{(p-1)/2} = 1$.
 
 Now, let $g$ be a primitive root of $\mathbb{F}_p$.  If $a = g^k$, where $k$ is *even* (and so $k/2$ is an integer), then $a$ is a square, namely $a = \left( g^{k/2} \right)^2$.  So, if $a$ is *not* a square, then $k$ must be *odd*.  
 
-So, let $k = 2m + 1$, for some integer $m$.  Since $(p-1)/2 \mid (p-1)$ and remembering that for any integer $n$ we have $\gcd(a, b) = \gcd(a - nb, b)$ (as used for the Euclidean Algorithm), we have:
+So, let $k = 2m + 1$, for some integer $m$.  Since $(p-1)/2 \mid (p-1)$ and remembering that for any integers $x$, $y$, and $n$ we have $\gcd(x, y) = \gcd(x - ny, y)$ (as used for the Euclidean Algorithm), we have:
 ```{math}
 \begin{align*}
 \gcd \left(k \cdot \frac{p-1}{2}, p-1 \right)
@@ -122,7 +122,7 @@ Then, by {prf:ref}`pr-order_power-2`, we have
 \begin{align*}
 |a^{(p-1)/2}| 
 &= | g^{k \cdot (p-1)/2} | \\[3ex]
-&= \frac{|g|}{\gcd \left(k \cdot \frac{p-1}{2}, |g| \right))} \\[3ex]
+&= \frac{|g|}{\gcd \left(k \cdot \frac{p-1}{2}, |g| \right)} \\[3ex]
 &= \frac{p-1}{\gcd \left(k \cdot \frac{p-1}{2}, p-1 \right)} \\[3ex]
 &= \frac{p-1}{(p-1)/2} \\[3ex]
 &= 2.
@@ -153,7 +153,7 @@ If $g$ is a primitive root in $\mathbb{F}_p$ and $a \in \mathbb{F}_p^{\times}$, 
 
 ### Legendre Symbol
 
-{prf:ref}`pr-squares-fp` gives a way to determine if some $a \in \mathbb{F}_p^{\times}$ is a square.  Here will introduce a more efficient way.  We start with the following definition:
+{prf:ref}`pr-squares-fp` gives a way to determine if some $a \in \mathbb{F}_p^{\times}$ is a square.  Here we will introduce a more efficient way.  We start with the following definition:
 
 :::{prf:definition} Legendre Symbol
 :label: def-legendre
@@ -193,7 +193,7 @@ We have:
 We also have the following property:
 
 :::{prf:proposition} Multiplicativity of the Legendre Symbol
-:label: pr-legengre-mult
+:label: pr-legendre-mult
 
 Let $a, b \in \mathbb{F}_p^{\times}$.  Then $ab$ is a square in $\mathbb{F}_p^{\times}$ if and only if either both $a$ and $b$ are squares in $\mathbb{F}_p^{\times}$ or neither is.  Therefore, we have
 ```{math}
@@ -207,7 +207,7 @@ This follows from {prf:ref}`pr-squares_gen`.  Let $g$ be a primitive root of $\m
 :::
 
 
-The following theorem, referred as [Quadratic Reciprocity](https://en.wikipedia.org/wiki/Quadratic_reciprocity), is a very important result in Number Theory.  It was proved by [C.F. Gauss](https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss) in 1798.
+The following theorem, referred to as [Quadratic Reciprocity](https://en.wikipedia.org/wiki/Quadratic_reciprocity), is a very important result in Number Theory.  It was proved by [C.F. Gauss](https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss) in 1796 (and published in his *Disquisitiones Arithmeticae* in 1801).
 
 :::{prf:theorem} Quadratic Reciprocity
 :label: th-qr
@@ -244,7 +244,7 @@ There are many different proofs of this theorem, some are relatively simple, but
 
 But, let's do some computations, using Sage's `.is_square` method, to reassure us that the theorem is valid.
 
-Let's start with he first case:
+Let's start with the first case:
 
 ```{code-cell} ipython3
 number_of_tries = 1000
@@ -319,21 +319,21 @@ Is $-250{,}192$ a square modulo the prime $91{,}139$?
 We have:
 
 ```{math}
-\begin{align}
+\begin{align*}
 \left(\frac{-250192}{91139}\right) &= \left(\frac{-67914}{91139}\right) & &\text{(reduce the top modulo the bottom)}\\
 &= \left(\frac{-1}{91139}\right) \cdot \left(\frac{67914}{91139}\right) & &\text{(multiplicativity of the Legendre symbol)} \\
-&= (-1) \cdot \left(\frac{2 \cdot 3^2 \cdot 7^3 \cdot 11}{91139}\right) && \text{(as $91139 \equiv 4 \pmod{4}$)} \\
-&= (-1) \cdot \left(\frac{2}{91339}\right) \cdot \left(\frac{3}{91139}\right)^2 \cdot  \left(\frac{7}{91139}\right)^3 \cdot \left(\frac{11}{91139}\right)  & &\text{(multiplicativity of the Legendre symbol)} \\
+&= (-1) \cdot \left(\frac{2 \cdot 3^2 \cdot 7^3 \cdot 11}{91139}\right) && \text{(as $91139 \equiv 3 \pmod{4}$)} \\
+&= (-1) \cdot \left(\frac{2}{91139}\right) \cdot \left(\frac{3}{91139}\right)^2 \cdot  \left(\frac{7}{91139}\right)^3 \cdot \left(\frac{11}{91139}\right)  & &\text{(multiplicativity of the Legendre symbol)} \\
 &= (-1) \cdot (-1) \cdot 1 \cdot \left(\frac{7}{91139}\right) \cdot \left(\frac{11}{91139}\right)  & &\text{(as $91139 \equiv 3 \pmod{8}$ and $(\pm 1)^2 = 1$)} \\
 &= -\left(\frac{91139}{7}\right) \cdot -\left(\frac{91139}{11}\right)  & &\text{(as $7, 11, 91139 \equiv 3 \pmod{4}$)} \\
 &= \left(\frac{6}{7}\right) \cdot \left(\frac{4}{11}\right)  & &\text{(reduce top modulo bottom)} \\
 &= \left(\frac{-1}{7}\right) \cdot \left(\frac{2^2}{11}\right) \\
 &= (-1) \cdot \left(\frac{2}{11}\right)^2 \\
 &= (-1) \cdot 1 = \boxed{-1},
-\end{align}
+\end{align*}
 ```
 
-So, $-250{,}192$ is *not* a square modulo the $91{,}139$.
+So, $-250{,}192$ is *not* a square modulo $91{,}139$.
 
 
 :::{warning}
@@ -355,12 +355,12 @@ Mod(-250192, 91139).is_square()
 
 ### Jacobi Symbol
 
-As the previous example illustrates, to use quadratic reciprocity to determine if an element of $\mathbb{F}_p$ is a square, we might have to factor the top number, which can be time consuming.  Next, we will see how we can avoid it!  We need the following generalization of the Legendre symbol:
+As the previous example illustrates, to use quadratic reciprocity to determine if an element of $\mathbb{F}_p$ is a square, we might have to factor the top number, which can be time-consuming.  Next, we will see how we can avoid it!  We need the following generalization of the Legendre symbol:
 
 :::{prf:definition} Jacobi Symbol
 :label: def-js
 
-Let $a$ and $b$ be integers with $b \geq 2$ and *odd*.  Suppose that the prime factorization of $b$ is given by
+Let $a$ and $b$ be integers with $b \geq 3$ and *odd*.  Suppose that the prime factorization of $b$ is given by
 ```{math}
 b = p_1^{r_1} p_2^{r_2} \cdots p_k^{r_k}.
 ```
@@ -405,7 +405,7 @@ Let $a$, $a_1$, $a_2$, $b$, $b_1$, and $b_2$ be integers, with $b$, $b_1$, and $
 4) $\left(\dfrac{a}{b_1b_2}\right) = \left(\dfrac{a}{b_1}\right) \cdot \left(\dfrac{a}{b_2}\right)$.
 :::
 
-All of these are straight-forward to prove, but we will leave it to the interested reader to try to do it on their own.  But, what makes it useful is the fact that {prf:ref}`th-qr` can be extended to the Jacobi symbol:
+All of these are straightforward to prove, but we will leave it to the interested reader to try to do it on their own.  But, what makes it useful is the fact that {prf:ref}`th-qr` can be extended to the Jacobi symbol:
 
 :::{prf:theorem} Quadratic Reciprocity for Jacobi Symbol
 :label: th-qr-jacobi
@@ -448,7 +448,7 @@ The proof of {prf:ref}`th-qr-jacobi` just requires {prf:ref}`def-js` and repeate
 
 ### Example
 
-Let's illustrate how to use the Jacobi symbol to determine if a number is a square modulo a *prime* with an example.  We take the large prime $p = 789473$:
+Let's illustrate how to use the Jacobi symbol to determine if a number is a square modulo a *prime* with an example.  We take the prime $p = 789473$:
 
 ```{code-cell} ipython3
 p = 789473
@@ -492,7 +492,7 @@ So, we have
 \left(\frac{a}{p}\right) = 1 \cdot \left(\frac{24495}{p}\right) = \left(\frac{24495}{p}\right).
 ```
 
-We know "flip", using {prf:ref}`th-qr-jacobi`, but we need to know the residues modulo $4$.  But since $p \equiv 1 \pmod{8}$, we have that $p \equiv 1 \pmod{4}$.
+We now "flip", using {prf:ref}`th-qr-jacobi`, but we need to know the residues modulo $4$.  But since $p \equiv 1 \pmod{8}$, we have that $p \equiv 1 \pmod{4}$.
 
 ```{code-cell} ipython3
 p % 4
@@ -524,7 +524,7 @@ Note that at this point we are dealing with Jacobi symbols, as we do not know if
 
 +++
 
-The new top is odd, so we can repeat the flip, checking we need to change the sign:
+The new top is odd, so we can repeat the flip, checking whether we need to change the sign:
 
 ```{code-cell} ipython3
 5633 % 4
@@ -599,7 +599,7 @@ Given an integer $a$ and an *odd* prime $p$, we find if $a$ is a square in $\mat
     2) If $k$ is odd *and* $p$ is congruent to either $3$ or $5$ modulo $8$, then `result = not result`.  (In other words, "flip" the boolean `result`.)
     3) Set $a \leftarrow a / 2^k$.
     4) If $a = 1$, return `result` (and we are done).
-    5) If *both* $a$ and $p$ is congruent to $3$ modulo $4$, update `result = not result` (for flipping).
+    5) If *both* $a$ and $p$ are congruent to $3$ modulo $4$, update `result = not result` (for flipping).
     6) Swap the values of $a$ and $p$ (e.g., `a, p = p, a` in Sage).
     7) Reduce $a$ modulo $p$.
 5) When the loop is done (and if we did not return the result in the body of the loop), return `result`.
@@ -632,7 +632,7 @@ We start with a definition:
 :label: def-sqrt_mod_m
 
 
-If element $a \in \mathbb{Z}/m\mathbb{Z}$ is square modulo $m$, i.e., if $a = b^2$ for some $b \in \mathbb{Z}/m\mathbb{Z}$, then $b$ is a *square root of $a$* (in $\mathbb{Z}/m\mathbb{Z}$).
+If an element $a \in \mathbb{Z}/m\mathbb{Z}$ is a square modulo $m$, i.e., if $a = b^2$ for some $b \in \mathbb{Z}/m\mathbb{Z}$, then $b$ is a *square root of $a$* (in $\mathbb{Z}/m\mathbb{Z}$).
 :::
 
 Note that the number of square roots can vary.  For instance, in $\mathbb{Z}/2\mathbb{Z}$, the element $1$ has a single square root, namely $1$ itself.  In $\mathbb{Z}/3\mathbb{Z}$, it has two, namely $1$ and $-1 = 2$.  In $\mathbb{Z}/8\mathbb{Z}$ it has four: $1$, $3$, $5$, and $7$.  But, we have:
@@ -661,7 +661,7 @@ Note that square roots in $\mathbb{F}_2$ are easy: $0$ and $1$ are their own squ
 
 ### Computing Square Roots
 
-But now, if $p$ is an *odd* prime and we know that $\mathbb{F}_p^{\times}$ is a square in $\mathbb{F}_p$, i.e., $a = b^2$ for some $b \in \mathbb{F}_p$ (e.g., by using {prf:ref}`pr-squares-fp` or {prf:ref}`quadratic reciprocity <th-qr-jacobi>`), how do we find $b$?
+But now, if $p$ is an *odd* prime and we know that $a \in \mathbb{F}_p^{\times}$ is a square, i.e., $a = b^2$ for some $b \in \mathbb{F}_p$ (e.g., by using {prf:ref}`pr-squares-fp` or {prf:ref}`quadratic reciprocity <th-qr-jacobi>`), how do we find $b$?
 
 If $p \equiv 3 \pmod{4}$, it is relatively easy: we have that $a^{(p+1)/4}$ is a square root!  (Note that since $p \equiv 3 \pmod 4$, we have that $(p+1)/4$ is an *integer*!)  Indeed, if $a = b^2$, then, using {prf:ref}`Fermat's Little Theorem <th-flt-3>`
 ```{math}
@@ -680,7 +680,7 @@ Given a prime $p \equiv 1 \pmod{4}$ and some $a \in \mathbb{F}_p^{\times}$ that 
 
 1) *Initialization*:
     1) Find integers $h$ and $m$ such that $p-1=2^h \cdot m$, with $m$ odd.  (We can use `h = valuation(p - 1, 2)` in Sage.)
-    2) Find some $c \in \mathbb{F}_p^{\times}$ that is *not* a square in $\mathbb{F}_p$.  This can be done by taking a random elements and testing if it is a square.  We can use [Quadratic Reciprocity](#sec-quad_rec) for testing.  Since the odds of picking a non-square is $50\%$, we should quickly find $c$.
+    2) Find some $c \in \mathbb{F}_p^{\times}$ that is *not* a square in $\mathbb{F}_p$.  This can be done by taking random elements and testing if it is a square.  We can use [Quadratic Reciprocity](#sec-quad_rec) for testing.  Since the probability of picking a non-square is $50\%$, we should quickly find $c$.
     3) Set
     ```{math}
         \begin{align*}
@@ -690,15 +690,15 @@ Given a prime $p \equiv 1 \pmod{4}$ and some $a \in \mathbb{F}_p^{\times}$ that 
     ```
    (Since $m$ is odd, $(m+1)/2$ is an integer.)
 2) *Loop*: while $t \neq 1$:
-    1) Compute the powers $t, t^2, t^4, \ldots$ (*by squaring the previous!*) until we get $-1$, and let $k$ be such $t^{2^{\color{red} k-1}} = -1$.
+    1) Compute the powers $t, t^2, t^4, \ldots$ (*by squaring the previous!*) until we get $-1$, and let $k$ be such that $t^{2^{\color{red} k-1}} = -1$.
     2) Update the values (*in this order*):
-  ```{math}
-\begin{align*}
-    d &\leftarrow \left( c^m \right)^{2^{h-k-1}}\\
-    t & \leftarrow d^2 \cdot t \\
-    r & \leftarrow d \cdot r.
-  \end{align*}
-```
+       ```{math}
+       \begin{align*}
+       d &\leftarrow \left( c^m \right)^{2^{h-k-1}}\\
+       t & \leftarrow d^2 \cdot t \\
+       r & \leftarrow d \cdot r.
+       \end{align*}
+       ```
 3) *Return:* $r$ (and/or $-r$).
 :::
 
@@ -712,7 +712,7 @@ The Tonelli-Shanks algorithm also works for $p \equiv 3 \pmod{4}$, but the previ
 
 #### Why Does It Work?
 
-Let's verify that the Tonelli-Shanks Algorithm works.  So, let $p$ be an odd prime and $a \in \mathbb{F}_p^{\times}$ that is a square in $\mathbb{F}_p$.  We then set $p-1 = 2^h \cdot m$, with $m$ odd, $t = a^m$, and $r = a^{(m+1)/2}$.  If $t=1$, then using {prf:ref}`Fermat's Little Theorem <th-flt-3>`, we have
+Let's verify that the Tonelli-Shanks Algorithm works.  So, let $p$ be an odd prime and $a \in \mathbb{F}_p^{\times}$ that is a square in $\mathbb{F}_p$.  We then set $p-1 = 2^h \cdot m$, with $m$ odd, $t = a^m$, and $r = a^{(m+1)/2}$.  If $t=1$, then we have
 ```{math}
 r^2 = \left( a^{(m+1)/2} \right)^2 = a^{m+1} = a^{m} a = ta = a.
 ```
@@ -750,18 +750,18 @@ Then, we have
 ```{math}
 (r')^2 = d^2 \cdot r^2 = d^2 \cdot a \cdot t = (d^2 \cdot t) \cdot a = t' \cdot a.
 ```
-Thus, it $t' = 1$, then $r'$ is a square root of $a$ as needed.  Moreover, by {prf:ref}`pr-squares-fp`, we have
-\begin{align}
+Thus, if $t' = 1$, then $r'$ is a square root of $a$ as needed.  Moreover, by {prf:ref}`pr-squares-fp`, we have
+\begin{align*}
 (t')^{2^{k-1}} &= (d^2 \cdot t)^{2^{k-1}} = d^{2^k} \cdot t^{2^{k-1}} \\
 &= \left( \left( c^m \right)^{2^{h - k - 1}} \right)^{2^k} \cdot (-1) = - \left( c^m \right)^{2^{h-1}}\\
 &= -c^{2^{h-1}m} = -c^{(p-1)/2} = -(-1) \\
 &=1
-\end{align}
-This means that $|t'| \mid 2^{k-1}$, and hence $|t'| = 2^{k'}$ for some $0 < k' < k$.  So, we get a "new version" of [](#eq-TS1):
+\end{align*}
+This means that $|t'| \mid 2^{k-1}$, and hence $|t'| = 2^{k'}$ for some $0 \leq k' < k$.  So, we get a "new version" of [](#eq-TS1):
 ```{math}
 \begin{align*}
 (r')^2 &= a \cdot t' \\
-|t'| &= 2^{k'}, \quad \text{for some $1 \leq k' \leq k-1$}.
+|t'| &= 2^{k'}, \quad \text{for some $0 \leq k' \leq k-1$}.
 \end{align*}
 ```
 The important thing here is that $|t'| < |t|$.  If we repeat now the process, eventually we will get that the "new $t$" must have order $1$ and the corresponding $r$ is the square root of $a$.
@@ -787,7 +787,6 @@ We have that $5$ is a square in $\mathbb{F}_p$:
 
 ```{code-cell} ipython3
 a = Mod(5, p)
-# a^((p-1) / 2)
 a.is_square()
 ```
 
@@ -900,7 +899,7 @@ r^2 == a
 
 Now we know how to find if $a$ has a square root in $\mathbb{Z}/p\mathbb{Z}$ and how to compute it if it does.  How about in $\mathbb{Z}/p^n\mathbb{Z}$ for some $n > 1$?  We can easily do it using [Hensel's Lemma](https://en.wikipedia.org/wiki/Hensel%27s_lemma).  In fact we need only a more particular version of this powerful result, which we state below:
 
-:::{prf:theorem} Square Roots Modulo $\mathbb{Z}/p^n\mathbb{Z}$ for $n>1$ and $p$ Odd Prime
+:::{prf:theorem} Square Roots Modulo $p^n$ for $n>1$ and $p$ Odd Prime
 :label: th-hl-sqrt-odd
 
 Let $p$ be an odd prime, $a$ an integer not divisible by $p$, and suppose that there is some integer $b_k$ such that $b_k^2 \equiv a \pmod{p^k}$ for some $k \geq 1$, i.e., $b_k$ is a square root of $a$ modulo $p^k$.  Then let
@@ -922,11 +921,12 @@ Now if $a$ *does* have a square root modulo $p$, say $b_1$, the theorem above te
 
 We know that if $a$ has a square root modulo $p$, and $a \not\equiv 0 \pmod{p}$, then since $p$ is odd we have that $a$ has exactly two square roots modulo $p$: if $b_1$ is one of them, then $-b_1$ is the other.  (Since $p \neq 2$, we have that $b_1 \not\equiv -b_1 \pmod{p}$.)  So, how many square roots do we have modulo $p^2$?
 
-Suppose that $b$ is a square root of $a$ modulo $p^2$, i.e., $p^2 \mid (b^2 - a)$.  Then, clearly $p \mid (b^2 - a)$, i.e., $b$ is also a square root modulo $p$.  Therefore, either $b \equiv b_1 \pmod{p}$ or $b \equiv -b_1 \pmod{p}$.  The latter part of the theorem tells us that $b$ then is congruent to the square root obtained by the procedure if gives starting with the corresponding root modulo $p$.  Therefore, there are only two roots modulo $p^2$: $b_2$, obtained from $b_1$ using the theorem, and the one obtained from the theorem from $-b_1$.  It is not hard to see that this latter one must simply be $-b_2$.
+Suppose that $b$ is a square root of $a$ modulo $p^2$, i.e., $p^2 \mid (b^2 - a)$.  Then, clearly $p \mid (b^2 - a)$, i.e., $b$ is also a square root modulo $p$.  Therefore, either $b \equiv b_1 \pmod{p}$ or $b \equiv -b_1 \pmod{p}$.  The latter part of the theorem tells us that $b$ then is congruent to the square root obtained by the procedure it gives starting with the corresponding root modulo $p$.  Therefore, there are only two roots modulo $p^2$: $b_2$, obtained from $b_1$ using the theorem, and the one obtained from the theorem from $-b_1$.  It is not hard to see that this latter one must simply be $-b_2$.
 
-Hence, if we iterate this process, we can see that if $a$ has a square root modulo $p$, is has *exactly* two square roots modulo $p^k$ *for any $k \geq 1$*.  The following proposition summarizes this discussion:
+Hence, if we iterate this process, we can see that if $a$ has a square root modulo $p$, it has *exactly* two square roots modulo $p^k$ *for any $k \geq 1$*.  The following proposition summarizes this discussion:
 
 :::{prf:proposition}
+:label: pr-numb_roots
 
 If $p$ is an odd prime, $a$ is an integer not divisible by $p$, and $a$ has a square root modulo $p$, then $a$ has *exactly* two distinct square roots modulo $p^k$ for any $k \geq 1$, with one being the negative of the other.
 :::
@@ -954,7 +954,7 @@ Then,
 \end{align*}
 ```
 
-Now, we know that $p^k \mid (b_k^2 - a)$, so $p^{2k} \mid (b_k^2 - a)^2$, and since $2k > k+1$ (as $k \geq 1$), we have that $p^{k+1} \mid (b_k^2 - a)$.  Hence, in the expression above we get $b_{k+1}^2 \equiv a \pmod{p^{k+1}}$.
+Now, we know that $p^k \mid (b_k^2 - a)$, so $p^{2k} \mid (b_k^2 - a)^2$, and since $2k \geq k+1$ (as $k \geq 1$), we have that $p^{k+1} \mid (b_k^2 - a)^2$.  Hence, in the expression above we get $b_{k+1}^2 \equiv a \pmod{p^{k+1}}$.
 
 For the second part, suppose that $b^2 \equiv a \pmod{p^{k+1}}$ and $b \equiv b_k \pmod{p^k}$, where $b_k^2 \equiv a \pmod{p^k}$.
 
@@ -968,7 +968,7 @@ and hence, $p \mid (b - b_{k+1})$.  We also have
 ```{math}
 b^2 \equiv a \equiv b_{k+1}^2 \pmod{p^{k+1}},
 ```
-which means that $p^{k+1} \mid b^2 - b_{k+1}^2 = (b - b_{k+1})(b + b_{k+1})$.  If $p \nmid (b + b_k)$, then we must have that $p^{k+1} \mid (b - b_{k+1})$, and we are done!
+which means that $p^{k+1} \mid b^2 - b_{k+1}^2 = (b - b_{k+1})(b + b_{k+1})$.  If $p \nmid (b + b_{k+1})$, then we must have that $p^{k+1} \mid (b - b_{k+1})$, and we are done!
 
 But if $p \mid (b + b_{k+1})$, since also $p \mid (b - b_{k+1})$, we have that $p$ must divide the sum $2b$.  Since $p$ is odd, it must be the case that $p \mid b$.  But $b \equiv b_k \not\equiv 0 \pmod{p}$, so it cannot happen.
 :::
@@ -982,7 +982,7 @@ Let's describe now the algorithm that given a square root $b$ of $a$ modulo an o
 :::{prf:algorithm} Square Root Modulo Powers of Odd Primes
 :label: al-sqrt-power-p
 
-Given an odd prime $p$, an integer $a$ not divisible by $p$, a square root of $b$ of $a$ modulo $p$, and some integer $n \geq 1$, we find a square root of $a$ modulo $p^n$:
+Given an odd prime $p$, an integer $a$ not divisible by $p$, a square root $b$ of $a$ modulo $p$, and some integer $n \geq 1$, we find a square root of $a$ modulo $p^n$:
 
 1) For $k$ in $\{2, 3, 4, \ldots, n\}$, we do:
    1) Set $c$ as an inverse of $2b$ modulo $p^k$.
@@ -995,7 +995,7 @@ Given an odd prime $p$, an integer $a$ not divisible by $p$, a square root of $b
 
 ### Example
 
-Let's find a square root of $3$ in $\mathbb{Z}/13^4\mathbb{Z}$.  First, we can find, with previous methods, a square root modulo $13$: $4$ is one, since $4^2 = 16 \equiv 3 \pmod{13}$.  So, have $b = 4$.
+Let's find a square root of $3$ in $\mathbb{Z}/13^4\mathbb{Z}$.  First, we can find, with previous methods, a square root modulo $13$: $4$ is one, since $4^2 = 16 \equiv 3 \pmod{13}$.  So, we have $b = 4$.
 
 ```{code-cell} ipython3
 a = 3
@@ -1021,7 +1021,7 @@ b
 If this worked, then we must have that the new $b$ is a square root modulo $p^2$:
 
 ```{code-cell} ipython3
-Mod(b, p^2)^2 == Mod(a, p^2)  # b is already in Zmod(p^2)
+Mod(b, p^2)^2 == Mod(a, p^2)
 ```
 
 Now, we repeat, with powers adjusted:
@@ -1037,7 +1037,7 @@ b
 And check:
 
 ```{code-cell} ipython3
-b^2 == Mod(a, p^3)
+Mod(b, p^3)^2 == Mod(a, p^3)
 ```
 
 Finally, we get to the fourth power:
@@ -1080,13 +1080,13 @@ Let $a$ be an *odd* integer and $k \geq 3$.
 
 :::{prf:proof}
 
-For the first item, we have that if $b$ is square root modulo $2^k$, then it is also a square root modulo $8$ since $k \geq 3$.  And we can just check by hand that $1$ is the only odd that is a square modulo $8$:
+For the first item, we have that if $b$ is square root modulo $2^k$, then it is also a square root modulo $8$ since $k \geq 3$.  And we can just check by hand that $1$ is the only odd square modulo $8$:
 ```{math}
-1^2 \equiv 3^3 \equiv 5^2 \equiv 7^2 \equiv 1 \pmod{8}.
+1^2 \equiv 3^2 \equiv 5^2 \equiv 7^2 \equiv 1 \pmod{8}.
 ```
 We can see then that the square roots of $1$ are four: $1$, $3$, $5$, and $7$.
 
-Now suppose that $a \equiv 1 \pmod{8}$.  We must show that there is a square root modulo $2^n$.  This will follow from our next result, {prf:ref}`th-hl-sqrt-2`, which does not rely on this current proposition.
+Now suppose that $a \equiv 1 \pmod{8}$.  We must show that there is a square root modulo $2^k$.  This will follow from our next result, {prf:ref}`th-hl-sqrt-2`, which does not rely on this current proposition.
 
 So, we can now assume that there is a square root modulo $2^k$, for $k \geq 3$, and we must show that there are exactly $4$ square roots modulo $2^k$.  Suppose that $x$ and $y$, with $x \neq y$, are two such square roots, i.e.,
 ```{math}
@@ -1097,7 +1097,7 @@ and hence $2^k \mid y^2 - x^2 = (y-x)(y+x)$.
 Since $a$ is odd, we must have that $x$ and $y$ are also odd, and so $2 \mid (y-x)$ and $2 \mid (y+x)$.  Since $2^k \mid (y-x)(y+x)$, together $y-x$ and $y+x$ must have $k$ factors of $2$.
 
 
-Suppose the $4$ also divides both.  (We will show that this cannot happen.)  If so, then $4$ would also divide their sum $2y$, but that means that $y$ even, but we know it is odd.  So, $4$ divides only one of between $y-x$ and $y + x$, and this one must have $k-1$ factors of $2$.  Since we don't know which, we will write that $2^{k-1} \mid y + ux$, where $u$ is either $1$ or $-1$.  And, hence, we have that
+Suppose that $4$ also divides both.  (We will show that this cannot happen.)  If so, then $4$ would also divide their sum $2y$, but that means that $y$ is even, but we know it is odd.  So, $4$ divides only one of $y-x$ and $y + x$, and this one must have $k-1$ factors of $2$.  Since we don't know which, we will write that $2^{k-1} \mid y + ux$, where $u$ is either $1$ or $-1$.  And, hence, we have that
 ```{math}
 y \equiv -ux + t 2^{k-1} \pmod{2^k}
 ```
@@ -1157,11 +1157,11 @@ b, \qquad -b, \qquad b + 2^{k-1}, \qquad -b + 2^{k-1}.
 
 Here is the equivalent version of {prf:ref}`th-hl-sqrt-odd`:
 
-:::{prf:theorem} Square Roots Modulo $\mathbb{Z}/2^n\mathbb{Z}$ for $n\geq3$
+:::{prf:theorem} Square Roots Modulo $2^n$ for $n\geq3$
 :label: th-hl-sqrt-2
 
 
-Let $a$ an odd integer and suppose that there is some integer $b_k$ such that $b_k^2 \equiv a \pmod{2^k}$ (so $(a - b_k^2)/2^k$ is an *integer*) for some $k \geq 3$, i.e., $b_k$ is a square root of $a$ modulo $2^k$.  Then let
+Let $a$ be an odd integer and suppose that there is some integer $b_k$ such that $b_k^2 \equiv a \pmod{2^k}$ (so $(a - b_k^2)/2^k$ is an *integer*) for some $k \geq 3$, i.e., $b_k$ is a square root of $a$ modulo $2^k$.  Then let
 ```{math}
 \begin{align*}
   c_k &= (a - b_k^2)/2^k \text{ reduced modulo $2$ (so it is either $0$ or $1$)},\\
@@ -1171,7 +1171,7 @@ Let $a$ an odd integer and suppose that there is some integer $b_k$ such that $b
 ```
 Then, $b_{k+1}^2 \equiv a \pmod{2^{k+1}}$, i.e., $b_{k+1}$ is a square root of $a$ modulo $2^{k+1}$.
 
-Moreover, if $b^2 \equiv a \pmod{p^{k+1}}$ and $b \equiv b_k \pmod{p^{k-1}}$, then $b \equiv b_{k+1} \pmod{2^{k}}$, with $b_{k+1}$ obtained from $b_k$ using the procedure above.
+Moreover, if $b^2 \equiv a \pmod{2^{k+1}}$ and $b \equiv b_k \pmod{2^{k-1}}$, then $b \equiv b_{k+1} \pmod{2^{k}}$, with $b_{k+1}$ obtained from $b_k$ using the procedure above.
 :::
 
 :::{caution}
@@ -1214,7 +1214,7 @@ b = b_k + t \cdot 2^{k-1} \equiv b_k + c_k 2^{k-1} = b_k + \Delta_k = b_{k+1} \p
 
 ### Example
 
-Let's find a square root of $a=33$ modulo $2^7$.  Firstly, we might ask if such square root exist.  But, since $33 \equiv 1 \pmod{8}$, by {prf:ref}`pr-n-roots-power-2`, the square root exists.
+Let's find a square root of $a=33$ modulo $2^7$.  Firstly, we might ask if such a square root exists.  But, since $33 \equiv 1 \pmod{8}$, by {prf:ref}`pr-n-roots-power-2`, the square root exists.
 
 The first step is to find a root modulo $8$, and $1$, $3$, $5$, and $7$ all are.  In fact, different ones *might* give different square roots modulo $2^7$ with the process from {prf:ref}`th-hl-sqrt-2`.  Let's use $b_3 = 3$ here in this example.  (In principle we could *always* use $1$.  But any choice between $1$, $3$, $5$, or $7$ always works.)  We then have:
 ```{math}
@@ -1296,21 +1296,21 @@ We will refer to {prf:ref}`th-hl-sqrt-odd` and {prf:ref}`th-hl-sqrt-2` collectiv
 
 ### Implementation
 
-Here is a function that returns all square roots of a number congruent to $1$ modulo $8$  modulo a given power of $2$.
+Here is a function that returns all square roots, modulo a given power of $2$, of a number congruent to $1$ modulo $8$.
 
 ```{code-cell} ipython3
 def sqrt_mod_power_2(a, n):
     """
-    Given an integer a and a exponent n, returns all square roots of
-    a modulo 2^n for .
+    Given an integer a and an exponent n, returns all square roots of
+    a modulo 2^n.
 
     INPUTS:
-    a: a integer for which we compute the square root modulo 2^n;
+    a: an integer for which we compute the square root modulo 2^n;
     n: an integer equal to 3 or larger, that is the exponent of 2 for the modulus
        of the square root.
 
     OUTPUT: A list containing all four square roots of a modulo 2^n in increasing
-    order.  If not square root exists, returns the empty list.
+    order.  If no square root exists, returns the empty list.
     """
     #  check if square root exists
     if a % 8 != 1:
@@ -1338,3 +1338,23 @@ As an example, here are the square roots we've computed above.
 ```{code-cell} ipython3
 sqrt_mod_power_2(33, 7)
 ```
+
+## Square Roots Modulo m
+
+Although we will not need to compute square roots modulo $m$ when $m$ is not a power of a prime here, what we have covered so far is enough to do so, and we will briefly describe the process in this section.
+
+Suppose we want to find a square root of $a$ modulo $m = p_1^{e_1} p_2^{e_2} \cdots p_k^{e_k}$.  First, if $a$ has no square root modulo $p_i^{e_i}$ for some $i$, then $a$ has no square root modulo $m$, as if $a \equiv b^2 \pmod{m}$, then $a \equiv b^2 \pmod{p_i^{e_i}}$.
+
+So, suppose that $a$ does have square roots modulo $p_i^{e_i}$ for all $i$, and say that we find, with the methods above, roots $b_i$, i.e., $b_i^2 \equiv a \pmod{p_i^{e_i}}$, for each $i$.  Then, using the [Chinese Remainder Theorem](#sec-crt), we can find a solution $b$ (modulo $m$) of the system
+```{math}
+
+\begin{align*}
+x &\equiv b_1 \pmod{p_1^{e_1}}, \\
+x &\equiv b_2 \pmod{p_2^{e_2}}, \\
+&\vdots \\
+x &\equiv b_k \pmod{p_k^{e_k}}.
+\end{align*}
+```
+Then, one can verify that this solution $b$ is a square root of $a$ modulo $m$, i.e., $b^2 \equiv a \pmod{m}$.
+
+To find all possible square roots, we simply use this process with all possible roots modulo $p_i^{e_i}$ for all $i$.  Hence, if $a$ has exactly $n_i$ solutions modulo $p_i^{e_i}$, then $a$ has exactly $n_1 n_2 \cdots n_k$ solutions modulo $m$.

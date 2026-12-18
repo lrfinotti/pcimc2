@@ -6,10 +6,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.6
+    jupytext_version: 1.19.7
 kernelspec:
   name: sagemath
-  display_name: passagemath 10.8.13
+  display_name: passagemath 10.8.15
   language: sage
 ---
 
@@ -17,34 +17,62 @@ kernelspec:
 
 +++
 
-From [Wikepdia](https://en.wikipedia.org/):
+From [Wikipedia](https://en.wikipedia.org/):
 
-> [Cryptography](https://en.wikipedia.org/wiki/Cryptography) is the practice and study of techniques for secure communication in the presence of adversarial behavior.   More generally, cryptography is about constructing and analyzing protocols that prevent third parties or the public from reading private messages. Modern cryptography exists at the intersection of the disciplines of mathematics, computer science, information security, electrical engineering, digital signal processing, physics, and others.  Core concepts related to information security (data confidentiality, data integrity, authentication, and non-repudiation) are also central to cryptography.  Practical applications of cryptography include electronic commerce, chip-based payment cards, digital currencies, computer passwords, and military communications
-
-+++
-
-The word "cryptography" comes from the Greek root words *kryptos*, meaning hidden, and *graphikos*, meaning writing. The modern scientific study of cryptography is sometimes referred to as cryptology.
+> [Cryptography](https://en.wikipedia.org/wiki/Cryptography) is the practice and study of techniques for secure communication in the presence of adversarial behavior.   More generally, cryptography is about constructing and analyzing protocols that prevent third parties or the public from reading private messages. Modern cryptography exists at the intersection of the disciplines of mathematics, computer science, information security, electrical engineering, digital signal processing, physics, and others.  Core concepts related to information security (data confidentiality, data integrity, authentication, and non-repudiation) are also central to cryptography.  Practical applications of cryptography include electronic commerce, chip-based payment cards, digital currencies, computer passwords, and military communications.
 
 +++
 
-The common scenario is that Alice and Bob want to exchange a secrete message that if even if intercepted by their "enemy", Eve, she will not be able to learn its contents.
+The word "cryptography" comes from the Greek root words *kryptos*, meaning hidden, and *graphein*, meaning to write. Cryptography is part of *cryptology*, which also includes *cryptanalysis*, the study of how to break ciphers.
 
 +++
 
-## The Caesar (or Substitution) Cipher
+The common scenario is that Alice and Bob want to exchange a secret message so that, even if it is intercepted by their "enemy", Eve, she will not be able to learn its contents.
 
 +++
 
-The importance of keeping messages secret is clear and has been applied since ancient times.  One very basic *cipher* (i.e., a secret method of writing or recording data) is the so called [Caesar Cipher](https://en.wikipedia.org/wiki/Caesar_cipher), since there is some evidence the Julius Caesar employed this method in ancient Rome.
+(subs_cipher)=
+## The Substitution Ciphers
 
-The idea is very basic: we simply scramble the letters!
++++
 
-For instance one might replace every occurrence of A with D, every occurrence of B with, H, every occurrence of C with U, and so on.
+The importance of keeping messages secret is clear and has been applied since ancient times.  One very basic *cipher* (i.e., a secret method of writing or recording data) is the so-called [Caesar Cipher](https://en.wikipedia.org/wiki/Caesar_cipher), since there is some evidence that Julius Caesar employed this method in ancient Rome.
 
-To distinguish the encoded text from the real one, we will use *lowercase* letters for the unencrypted text and *uppercase* letters for the encrypted text.  So, for example, our "scrambling" might be given by the table below:
+The idea is very basic: we simply shift the alphabet, wrapping it around when we reach the end.  For instance, we could replace all occurrences of the letter "a" by "m", all occurrences of the letter "b" by "n", and so on.  This means that "n" is changed to "z", and after that we wrap it around, converting "o" to "a", "p" to "b", and so on, ending with "z" being sent to "l".
+
+To distinguish the encoded text from the real one, we will use *lowercase* letters for the unencrypted text and *uppercase* letters for the encrypted text.  The original message is called the *plaintext*, the encrypted message is called the *ciphertext*, and the information needed to encrypt and decrypt (here, the table of substitutions) is called the *key*.  So, in our example above, our shift is given by the table below:
 
 ```{table} Example of Caesar Cipher
 :name: tb-cc
+:align: center
+
+| **Original** | **Encrypted** |   | **Original** | **Encrypted** |
+|-------------:|:--------------|---|-------------:|:--------------|
+|            a | M             |   |            n | Z             |
+|            b | N             |   |            o | A             |
+|            c | O             |   |            p | B             |
+|            d | P             |   |            q | C             |
+|            e | Q             |   |            r | D             |
+|            f | R             |   |            s | E             |
+|            g | S             |   |            t | F             |
+|            h | T             |   |            u | G             |
+|            i | U             |   |            v | H             |
+|            j | V             |   |            w | I             |
+|            k | W             |   |            x | J             |
+|            l | X             |   |            y | K             |
+|            m | Y             |   |            z | L             |
+```
+
+This gives us $26$ possible ways to encrypt the text, and therefore is very easy to decode: we can just try each possibility.
+
++++
+
+But we can take this idea one step further: instead of simply shifting the letters, we can *scramble* the letters!  We call this a [substitution cipher](https://en.wikipedia.org/wiki/Substitution_cipher).  For instance, one might replace every occurrence of "a" with "D", every occurrence of "b" with "H", every occurrence of "c" with "U", and so on.  (Note that there is no pattern here, we just keep choosing different letters, without repetition.)
+
+So, for example, our "scrambling" might be given by the table below:
+
+```{table} Example of Substitution Cipher
+:name: tb-ss
 :align: center
 
 | **Original** | **Encrypted** |   | **Original** | **Encrypted** |
@@ -72,7 +100,7 @@ Suppose then that we want to encrypt the text:
 
 (Although, this is no secret...) 😀
 
-Here is our steps:
+Here are our steps:
 
   * Remove all non-letter characters (such as spaces and punctuation).
   * Make the text lowercase.
@@ -110,19 +138,19 @@ The secret message is then ["Be sure to drink your Ovaltine"](https://www.youtub
 
 +++
 
-How hard is it to break the Caesar's cipher, meaning, how hard would it be to decode an ecnrypted message without the *key* (the letter conversion table)?
+How hard is it to break the substitution cipher, meaning, how hard would it be to decode an encrypted message without the *key* (the letter conversion table)?
 
-A mindless brute force attempt, meaning just trying different permutations of the alphabet until some works, would be hard!
+A mindless brute force attempt, meaning just trying different permutations of the alphabet until one works, would be hard!
 
 ```{code-cell} ipython3
 print(f"There are {factorial(26):,} possible permutations of the alphabet!")
 ```
 
-That's a lot!
+That's a lot!  So, unlike the Caesar cipher, one cannot just try all different possibilities, even with a very powerful computer.
 
 +++
 
-But, there is a clear weakness to this method: it is susceptible to a *statistical analysis* attack.  One can search for common words as common occurrences.  Here are the [100 most common words in English](https://en.wikipedia.org/wiki/Most_common_words_in_English):
+But, there is a clear weakness to this method: it is susceptible to a *statistical analysis* attack.  One can look for the encrypted versions of common words among the most frequent sequences of letters.  Here are the [100 most common words in English](https://en.wikipedia.org/wiki/Most_common_words_in_English):
 
 ```{table} 100 Most Common Words in English
 :align: center
@@ -192,7 +220,7 @@ Here is the same table, but sorted by frequency:
 
 ```{table} Frequency of Letters (by Frequency)
 :align: center
-:name: label
+:name: tb-freq_letters_f
 
 | Letter | Frequency |   | Letter | Frequency |
 |-------:|:----------|---|-------:|:----------|
@@ -213,7 +241,7 @@ Here is the same table, but sorted by frequency:
 
 +++
 
-And here are the frequencies of the [most frequent *bigrams*](https://en.wikipedia.org/wiki/Bigram) (combinations of two letters) in English text, which allows us t see which letters we expect to appear together.
+And here are the frequencies of the [most frequent *bigrams*](https://en.wikipedia.org/wiki/Bigram) (combinations of two letters) in English text, which allows us to see which letters we expect to appear together.
 
 ```{table} Most Frequent Bigrams
 :align: center
@@ -243,12 +271,12 @@ And here are the frequencies of the [most frequent *bigrams*](https://en.wikiped
 
 +++
 
-Let's implement the Caesar Cipher!  This will be just an illustration and we don't expect the reader to follow the code we introduce here.  We will introduce the necessary programming tools in a later section, so don't worry too much about the code.  (You can come back to it after you learn more about Sage/Python.)
+Let's implement the Substitution Cipher!  This will be just an illustration and we don't expect the reader to follow the code we introduce here.  We will introduce the necessary programming tools in a later section, so don't worry too much about the code.  (You can come back to it after you learn more about Sage/Python.)
 
 We first need functions to deal with characters.  Sage/Python has the following functions:
 
-* `ord`: takes a character (as a string) and returns the [ASCII](https://en.wikipedia.org/wiki/ASCII) value of a character;
-* `chr`: takes a numerical value (integer between 0 and 127) and return the character corresponding to that value in ASCII.
+* `ord`: takes a character (as a string) and returns its numerical value (its [Unicode](https://en.wikipedia.org/wiki/Unicode) code point, which for the characters in the table below is its [ASCII](https://en.wikipedia.org/wiki/ASCII) value);
+* `chr`: takes a numerical value (for ASCII, an integer between 0 and 127) and returns the corresponding character.
 
 +++
 
@@ -288,7 +316,7 @@ Here is the ASCII table of character/values:
 |            25 | EM  (end of medium)          |   |            57 | 9         |   |            89 | Y         |   |           121 | y         |
 |            26 | SUB (substitute)             |   |            58 | :         |   |            90 | Z         |   |           122 | z         |
 |            27 | ESC (escape)                 |   |            59 | ;         |   |            91 | [         |   |           123 | {         |
-|            28 | FS  (file separator)         |   |            60 | <         |   |            92 | \         |   |           124 |           |
+|            28 | FS  (file separator)         |   |            60 | <         |   |            92 | \         |   |           124 | `\|`      |
 |            29 | GS  (group separator)        |   |            61 | =         |   |            93 | ]         |   |           125 | }         |
 |            30 | RS  (record separator)       |   |            62 | >         |   |            94 | ^         |   |           126 | ~         |
 |            31 | US  (unit separator)         |   |            63 | ?         |   |            95 | _         |   |           127 | DEL       |
@@ -330,11 +358,11 @@ Here is a function to encrypt the text:
 def encrypt(text: str, encrypt_dict: dict) -> str:
     """
     Given some text and substitution dictionary, encrypts the text using
-    the Caesar cipher.
+    the substitution cipher.
 
     INPUT:
       * text: the text to be encoded (str).
-      * encrypt_dict: a dictionary with the sutbstition.  The keys are lower
+      * encrypt_dict: a dictionary with the substitution.  The keys are lower
                       case letters, the values upper case letters.
 
     OUTPUT: the encoded text (str).
@@ -362,13 +390,13 @@ Now, let's write the function to decrypt encrypted text:
 ```{code-cell} ipython3
 def decrypt(enc_text: str, decrypt_dict: dict) -> str:
     """
-    Given some Caesar cipher encrypted text and substitution dictionary,
+    Given some substitution cipher encrypted text and substitution dictionary,
     decrypts the text.
 
     INPUT:
       * enc_text: the encrypted text, all caps (str).
-      * decrypt_dict: a dictionary with the reverse sutbstition.  The keys are lower
-                      case letters, the values upper case letters.
+      * decrypt_dict: a dictionary with the reverse substitution.  The keys are upper
+                      case letters, the values lower case letters.
 
     OUTPUT: the decoded text (str).
     """
@@ -611,7 +639,7 @@ from collections import Counter
 
 def analyze_text(text: str, length: int):
     """
-    Given a text and some length, returns a counter with the most frequent occurences
+    Given a text and some length, returns a counter with the most frequent occurrences
     of substrings in text of the given length.
 
     INPUT:
@@ -622,7 +650,7 @@ def analyze_text(text: str, length: int):
     A counter with the most frequent substring of the text with the given length.
     """
     res = []
-    for i in range(len(text) - length):
+    for i in range(len(text) - length + 1):
         res.append(text[i : i + length])
     return Counter(res)
 ```
@@ -632,14 +660,14 @@ We can use it to print an analysis of the number of occurrences of each letter:
 ```{code-cell} ipython3
 def analyze_letter(text: str) -> None:
     """
-    Given a text, prints the number of occurences of each letter, together with
-    the expected number of occurences for each letter in a text of that size.
+    Given a text, prints the number of occurrences of each letter, together with
+    the expected number of occurrences for each letter in a text of that size.
 
     INPUT:
-    text: a string conaining some text.
+    text: a string containing some text.
 
     OUTPUT:
-    No real ouptut.  It just prints a table with the frequency of each letter in
+    No real output.  It just prints a table with the frequency of each letter in
     the text and the expected frequencies.
     """
     counter = dict(analyze_text(text, 1))
@@ -660,16 +688,16 @@ This gives us some guesses on what to try.  For instance, it seems that "F" is "
 ```{code-cell} ipython3
 def analyze_bigram(text: str, num: int = 20) -> None:
     """
-    Given a text and a number of bigrams, prints the number of occurences of
+    Given a text and a number of bigrams, prints the number of occurrences of
     the first num bigrams (by number of occurrences), together with the
-    expected number of occurences for each bigram in a text of that size.
+    expected number of occurrences for each bigram in a text of that size.
 
     INPUT:
-    text: a string conaining some text;
+    text: a string containing some text;
     num: number of bigrams to analyze (a positive integer).
 
     OUTPUT:
-    No real ouptut.  It just prints a table with the frequency of the first
+    No real output.  It just prints a table with the frequency of the first
     num bigram in the text and the expected frequencies.
     """
     counter = dict(analyze_text(text, 2).most_common(num))
@@ -704,19 +732,19 @@ test_dec_dict["R"] = "n"
 part_dec = decrypt(tale_text_enc, test_dec_dict)
 ```
 
-Let's now analyze three letter words:
+Let's now analyze sequences of three letters (since we removed the spaces, these are not necessarily words):
 
 ```{code-cell} ipython3
 analyze_text(part_dec, 3).most_common(20)
 ```
 
-Let's look at the most common three letter words:
+Let's look at the most common three-letter sequences:
 
 ```{code-cell} ipython3
 [word for word in common_words if len(word) == 3]
 ```
 
-This suggests that "DRE" is "and".  Let's check if the frequencies of "E" is close to those of "d":
+This suggests that "DRE" is "and".  Let's check if the frequency of "E" is close to that of "d":
 
 ```{code-cell} ipython3
 analyze_letter(part_dec)
@@ -762,7 +790,7 @@ test_dec_dict["B"] = "i"
 part_dec = decrypt(tale_text_enc, test_dec_dict)
 ```
 
-We can now look for other common words appearing.  Let's look a four-letter words:
+We can now look for other common words appearing.  Let's look at four-letter words:
 
 ```{code-cell} ipython3
 [word for word in common_words if len(word) == 4]
@@ -806,7 +834,7 @@ So, you give a word to the function and it sees, based on what has been translat
 find_possible_word(part_dec, "have", test_dec_dict)
 ```
 
-It seems that "V" might "v"!  Let's check the overall frequencies:
+It seems that "V" might be "v"!  Let's check the overall frequencies:
 
 ```{code-cell} ipython3
 analyze_letter(part_dec)
@@ -878,7 +906,7 @@ Let's see if we can find "because":
 find_possible_word(part_dec, "because", test_dec_dict)
 ```
 
-That is not too much to go by...  So, let's investigate some more.  Let's look at other common works with a "b", to see if "H" would be reasonable for it.  Let's try "but":
+That is not too much to go by...  So, let's investigate some more.  Let's look at other common words with a "b", to see if "H" would be reasonable for it.  Let's try "but":
 
 ```{code-cell} ipython3
 find_possible_word(part_dec, "but", test_dec_dict)
@@ -890,7 +918,7 @@ And "be":
 find_possible_word(part_dec, "be", test_dec_dict)
 ```
 
-Ah-ha!  If indeed "H" is "b" and "W" is "u".  We see "but" once and "be" 19 times.  It seems to work then:
+Ah-ha!  If indeed "H" is "b" and "W" is "u", we see "but" once and "be" 19 times.  This agrees with the single match for "because" above, "HeUaWse", which also tells us that "U" is "c".  It seems to work then:
 
 ```{code-cell} ipython3
 test_dec_dict["H"] = "b"
@@ -948,7 +976,7 @@ Are we done? Let's see if some letter is not translated:
 [key for key, value in test_dec_dict.items() if value.isupper()]
 ```
 
-So, it should be the value missing:
+So, let's see which lowercase letter is missing:
 
 ```{code-cell} ipython3
 sorted(value for value in test_dec_dict.values() if value.islower())
@@ -980,11 +1008,11 @@ We've done it!
 
 +++
 
-### Strengthening the Caesar Cipher
+### Strengthening the Substitution Cipher
 
 +++
 
-So, as we can see, it is not that hard to break the Caesar Cipher.  But, if the text is short, and it avoids articles ("the" and "a") and prepositions ("of", "from", "to", etc.) whenever doing so does not make the text unintelligible, it could still be rather safe, as the statistical analysis would not gives us much and brute force atttack is not viable.
+So, as we can see, it is not that hard to break the substitution cipher.  But, if the text is short, and it avoids articles ("the" and "a") and prepositions ("of", "from", "to", etc.) whenever doing so does not make the text unintelligible, it could still be rather safe, as the statistical analysis would not give us much and a brute force attack is not viable.
 
 Another idea is to insert a reasonable amount of random letters around the actual text.  One would likely still be able to discern the actual message.
 
@@ -1005,7 +1033,7 @@ An alternative would be to permute all the *bigrams*, like
 
 
 
-There $26^2 = 676$ pairs of two letters, giving $676!$ (a number with $1{,}622$ *digits*) possible permutations!
+There are $26^2 = 676$ pairs of two letters, giving $676!$ (a number with $1{,}622$ *digits*) possible permutations!
 
 ```{code-cell} ipython3
 factorial(676)
@@ -1015,19 +1043,19 @@ factorial(676)
 
 +++
 
-Not only this makes brute force attacks "even more unfeasible", it makes statistical analysis a lot harder as well.  Even studying most frequent bigrams would be difficult, as common pairs can be broken between two sets of bigrams.
+Not only does this make brute force attacks "even more unfeasible", it makes statistical analysis a lot harder as well.  Even studying most frequent bigrams would be difficult, as common pairs can be broken between two sets of bigrams.
 
-The encryption and decryption process is slower and take a lot more memory (as the dictionaries will have $676$ entries instead of $26$), but it is still quite usable.
+The encryption and decryption process is slower and takes a lot more memory (as the dictionaries will have $676$ entries instead of $26$), but it is still quite usable.
 
-Note that if the number of letters in the original message is odd, one can attach a random letter at the end to make it even, it would likely not affect the understanding when decrypted.
-
-+++
-
-### Caesar Cipher for Numbers
+Note that if the number of letters in the original message is odd, one can attach a random letter at the end to make it even; this would likely not affect the understanding when decrypted.
 
 +++
 
-Another possible relatively safe application of the Caesar Cipher would for large numbers, on which we can permute the digits.  This might not work as well, when we have some expectation for some digits (such as in credit cards) and there are only $10! = 3{,}628{,}800$ possible permutations.  But, if the number is "random enough" (unlike credit cards), there is no statistical analysis attack.  (And one cannot continue to guess after deciphering a digit or pair of digits.)  But one should certainly permute at least two digits, giving $\dbinom{10}{2}! = 45!$ (a very large number) possible permutations.  Or, one can write the digits in base $16$ (i.e. [hexadecimal numbers](https://en.wikipedia.org/wiki/Hexadecimal)) to get $16! = 20{,}922{,}789{,}888{,}000$ possible permutations of single digits.
+### Substitution Cipher for Numbers
+
++++
+
+Another possible relatively safe application of the substitution cipher would be for large numbers, in which we can permute the digits.  This might not work as well, when we have some expectation for some digits (such as in credit cards) and there are only $10! = 3{,}628{,}800$ possible permutations.  But, if the number is "random enough" (unlike credit cards), there is no statistical analysis attack.  (And one cannot continue to guess after deciphering a digit or pair of digits.)  But one should certainly permute pairs of digits (i.e., the blocks $00$ to $99$), giving $100!$ (a very large number) possible permutations.  Or, one can write the digits in base $16$ (i.e., [hexadecimal numbers](https://en.wikipedia.org/wiki/Hexadecimal)) to get $16! = 20{,}922{,}789{,}888{,}000$ possible permutations of single digits.
 
 As we will see, [text can be made into a single (very large) number](#sec:converting_text), and so one could actually use this idea for encrypting text.
 
@@ -1037,10 +1065,12 @@ As we will see, [text can be made into a single (very large) number](#sec:conver
 
 +++
 
-But even if there are ways to make Caesar Ciphers more secure, it has a crucial flaw: it is a [symmetric-key cipher](https://en.wikipedia.org/wiki/Symmetric-key_algorithm), meaning anyone who knows how to encrypt a message, also knows how to decrypt any message using this cipher.
+But even if there are ways to make substitution ciphers more secure, they have an important limitation: they are [symmetric-key ciphers](https://en.wikipedia.org/wiki/Symmetric-key_algorithm), meaning anyone who knows how to encrypt a message also knows how to decrypt any message using this cipher.
 
-Therefore, if Bob wants to send Alice a secrete message, they first have to agree on the Caesar Cipher they will use.  For instance, Bob can send Alice the key (the permutation being used) or a [decoder ring](https://en.wikipedia.org/wiki/Secret_decoder_ring) before sending her his secret message.  But, if Eve, a malicious third party, can intercept the decoder ring before Alice gets it, she then can make a copy, send the ring to Alice, and be able to then decipher any message using the cipher.
+Being symmetric is not a flaw in itself: in fact, [AES](#sec-aes), the cipher most used in practice today, is also a symmetric-key cipher.  The problem is *key distribution*: how can Alice and Bob agree on a key without Eve learning it?
+
+Therefore, if Bob wants to send Alice a secret message, they first have to agree on the substitution cipher they will use.  For instance, Bob can send Alice the key (the permutation being used) or a [decoder ring](https://en.wikipedia.org/wiki/Secret_decoder_ring) before sending her his secret message.  But, if Eve, a malicious third party, can intercept the decoder ring before Alice gets it, she then can make a copy, send the ring to Alice, and be able to then decipher any message using the cipher.
 
 In the same way, imagine that every time you needed to make a payment online, the vendor needed to send you the encryption key for you to send your credit card number.  Can you be sure the key was not intercepted by some malicious party during the transmission that then could decode your credit card number transmitted to the vendor?
 
-Therefore, there is a clear need for a [public-key cryptosystem](https://en.wikipedia.org/wiki/Public-key_cryptography), in which the encryption method is known by *all*, but knowing how to encrypt does not automatically imply that you can also decrypt.
+Therefore, there is a clear need for a [public-key cryptosystem](https://en.wikipedia.org/wiki/Public-key_cryptography), in which the encryption method is known by *all*, but knowing how to encrypt does not automatically imply that you can also decrypt.  (In practice, public-key methods, such as the [Diffie-Hellman key exchange](#DH_key_exchange), are used to agree on a key for a symmetric cipher, such as AES, which is then used to encrypt the actual messages.)

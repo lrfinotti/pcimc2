@@ -5,10 +5,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.6
+    jupytext_version: 1.19.7
 kernelspec:
   name: sagemath
-  display_name: passagemath 10.8.13
+  display_name: passagemath 10.8.15
   language: sage
 ---
 
@@ -21,7 +21,7 @@ Since the security of the Diffie-Hellman key exchange and the ElGamal public-key
 In this chapter we then shall use the following notation:
 
 * $p$ is a large prime number;
-* $g \in \mathbb{F}_p^{\times}$ and element of large order, say $N$ (and so $N \mid (p-1)$ by Euler's Theorem);
+* $g \in \mathbb{F}_p^{\times}$ an element of large order, say $N$ (and so $N \mid (p-1)$ by Euler's Theorem);
 * $h \in \mathbb{F}_p^{\times}$ such that $g^x = h$ for some $x$ (which can be taken in $\mathbb{Z}/N\mathbb{Z}$).
 
 Hence, we have that the discrete log $\log_g(h)$ exists and is equal to $x$.  Here we deal with the question of how we can find this exponent $x$.
@@ -58,21 +58,21 @@ You will write an implementation of the brute force method in your [homework](#s
 +++
 
 (sec-bsgs)=
-## Shank's Baby-Step/Giant-Step Algorithm
+## Shanks's Baby-Step/Giant-Step Algorithm
 
 In 1971, [Daniel Shanks](https://en.wikipedia.org/wiki/Daniel_Shanks) devised a *collision* (or *meet-in-the-middle*) algorithm to compute discrete logs, usually called [Baby-Step/Giant-Step](https://en.wikipedia.org/wiki/Baby-step_giant-step), that is a lot more efficient than the brute force method.
 
-:::{prf:algorithm} Shank's Baby-Step/Giant-Step
+:::{prf:algorithm} Shanks's Baby-Step/Giant-Step
 :label: al-bs_gs
 
 
-If $g$ is an element of order $N \geq 2$ in $\mathbb{F}_p^{\times}$ for some prime $p$ and $h \in \mathbb{F}_p^{\times}$.  Then, to compute $\log_g(h)$ (i.e., to try to find $x$ such that $h = g^x$), we do:
+Let $g$ be an element of order $N \geq 2$ in $\mathbb{F}_p^{\times}$ for some prime $p$ and $h \in \mathbb{F}_p^{\times}$.  To compute $\log_g(h)$ (i.e., to try to find $x$ such that $h = g^x$), we do:
 
 1) Let $n = \lfloor \sqrt{N} \rfloor + 1$ (so $n > \sqrt{N}$).
 2) Compute the list of elements of $\mathbb{F}_p^{\times}$: $\{1, g, g^2, g^3, \ldots ,  g^n\}$ (the *baby-steps*).
 3) Compute the inverse $g^{-n}$ of $g^n$ (computed in the previous step).
-4) In a loop, start computing $h, h \cdot g^{-n}, h \cdot g^{-2n}, h \cdot g^{-3n}, \ldots, h \cdot g^{-n^2}$ (the *giant-steps*) until one these elements has a match in the list above.
-5) If we get to the last element $h \cdot g^{-n^2}$ and still found no match, then $\log_g(h)$ does not exist.  If we find a match, say $g^i = h \cdot g^{-jn}$, then $\log_g(h) = i + jn$ (in $\mathbb{Z}/m\mathbb{Z}$), i.e., we have that $g^{i+jn} = h$.
+4) In a loop, start computing $h, h \cdot g^{-n}, h \cdot g^{-2n}, h \cdot g^{-3n}, \ldots, h \cdot g^{-n^2}$ (the *giant-steps*) until one of these elements has a match in the list above.
+5) If we get to the last element $h \cdot g^{-n^2}$ and still found no match, then $\log_g(h)$ does not exist.  If we find a match, say $g^i = h \cdot g^{-jn}$, then $\log_g(h) = i + jn$ (in $\mathbb{Z}/N\mathbb{Z}$), i.e., we have that $g^{i+jn} = h$.
 :::
 
 +++
@@ -86,7 +86,7 @@ First, why do we find a match when $h = g^x$ for some $x$?  With $n = \lfloor \s
 x = nq + r, \quad \text{with $0 \leq r < n$.}
 ```
 
-Since $1 \leq x < N$, we have that
+Since $0 \leq x < N$, we have that
 ```{math}
 \begin{align*}
 q &= \frac{x-r}{n} \\[2ex]
@@ -129,11 +129,11 @@ In our loop, we have *at most* another $n$ multiplications by this $g^{-n}$:
   h \cdot g^{-2n} &= h \cdot g^{-n} \cdot g^{-n} \\
   h \cdot g^{-3n} &= h \cdot g^{-2n} \cdot g^{-n} \\
   & \;\;\vdots\\
-  h \cdot g^{-n^2} &= g^{-(n-1)n} \cdot g^{-n}
+  h \cdot g^{-n^2} &= h \cdot g^{-(n-1)n} \cdot g^{-n}
 \end{align*}
 ```
 
-So, we've computed at most $2n$ multiplications (and inverted $g^n$).  Another crucial step is finding, in our loop, if some $h \cdot g^{-jn}$ is in the list $\{1, g, g^2, \ldots, g^{n}\}$.  This process involves at most $n$ comparisons for each iteration of our loop, so we would need at most $n^2 \approx N$ comparisons in total.  On the other hand, there are better algorithms for finding matches by sorting the list, which would gives us about $n \cdot \log_2(n)$ comparisons at most.
+So, we've computed at most $2n$ multiplications (and inverted $g^n$).  Another crucial step is finding, in our loop, if some $h \cdot g^{-jn}$ is in the list $\{1, g, g^2, \ldots, g^{n}\}$.  This process involves at most $n$ comparisons for each iteration of our loop, so we would need at most $n^2 \approx N$ comparisons in total.  On the other hand, there are better algorithms for finding matches by sorting the list, which would give us about $n \cdot \log_2(n)$ comparisons at most.
 
 Therefore, in total, we would need $2n \approx 2\sqrt{N}$ multiplications and $n \log_2(n) \approx \sqrt{N} \log_2(\sqrt{N}) = (\sqrt{N}/2) \log_2(N)$ comparisons.
 
@@ -164,6 +164,12 @@ for _ in range(1, n + 1):
 
 +++
 
+### Memory Usage
+
+A big problem with Shanks's algorithm is its memory usage.  One needs to store $\sqrt{N}$ powers of $g$, which will usually be very large numbers.  In most concrete cases of trying to solve the discrete log problem with very large $N$, the memory usage will be the real bottleneck for this method.
+
++++
+
 ### Example
 
 Let's compare the brute force and baby-step/giant-step methods in a concrete example.
@@ -191,7 +197,7 @@ is_prime(p), g.multiplicative_order() == N
 Now, take $h = 1{,}945$ (in $\mathbb{F}_p^{\times}$) and let's try to compute $\log_g(h)$.
 
 ```{code-cell} ipython3
-h = 1945
+h = Mod(1945, p)
 ```
 
 #### Brute Force
@@ -219,7 +225,7 @@ h == g^x
 
 #### Baby-Step/Giant-Step
 
-Now, we use Shank's algorithm.  First, we define $n$:
+Now, we use Shanks's algorithm.  First, we define $n$:
 
 ```{code-cell} ipython3
 n = floor(sqrt(N)) + 1
@@ -254,7 +260,7 @@ for i in range(1, n + 1):
     powers[current_power] = i
 ```
 
-So, now `powers` have key/value pairs of the form `g^i: i` and `current_power` has $g^n$.
+So, now `powers` has key/value pairs of the form `g^i: i` and `current_power` has $g^n$.
 
 Our next step is to invert $g^n$:
 

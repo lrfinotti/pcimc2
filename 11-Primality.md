@@ -5,10 +5,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.6
+    jupytext_version: 1.19.7
 kernelspec:
   name: sagemath
-  display_name: passagemath 10.8.13
+  display_name: passagemath 10.8.15
   language: sage
 ---
 
@@ -17,7 +17,7 @@ kernelspec:
 
 +++
 
-The only *known* way to break RSA's security if by factoring $N = pq$, where $p$ and $q$ are very large primes.  But before we can even try to factor a number, we need an efficient way to test if a number is prime.
+To create a secure key for RSA, one needs to find very large primes, and therefore we need to have an efficient way to test if large numbers are prime.
 
 +++
 
@@ -34,7 +34,7 @@ If $p$ is prime and $p \nmid a$, then $a^{p-1} = 1$ in $\mathbb{Z}/p\mathbb{Z}$ 
 
 (This is a consequence of {prf:ref}`Euler's Theorem <th-euler>`.)
 
-We can use Fermat's Little Theorem try to check if a number is prime or composite:
+We can use Fermat's Little Theorem to try to check if a number is prime or composite:
 
 :::{prf:algorithm} Fermat's Little Theorem Compositeness Test
 :label: al-flt
@@ -71,9 +71,9 @@ Since we did not get $2$, this $n$ is *not* prime!  (Note that we were very luck
 
 ### Carmichael Numbers
 
-Again, our algorithm only can tell us, in some cases, when some $n$ is composite.  On the other hand, if it is true that the *only* way that $a^n = a$ for *all* $a \in \mathbb{Z}/n\mathbb{Z}$ is for $n$ to be prime, we can repeat the algorithm for $a = 1, 2, 3, \ldots , (n-1)$, and if we *never* found that $n$ was composite, we would know that $n$ is prime.
+Again, our algorithm can only tell us, in some cases, when some $n$ is composite.  On the other hand, if it is true that the *only* way that $a^n = a$ for *all* $a \in \mathbb{Z}/n\mathbb{Z}$ is for $n$ to be prime, we can repeat the algorithm for $a = 1, 2, 3, \ldots , (n-1)$, and if we *never* find that $n$ is composite, we would know that $n$ is prime.
 
-Of course, the first problem is that, when $n$ is large, this would very time consuming.  But even worse, that is not true:
+Of course, the first problem is that, when $n$ is large, this would be very time-consuming.  But even worse, that is not true:
 
 ```{code-cell} ipython3
 n = 3 * 11 * 17
@@ -83,10 +83,10 @@ for a in srange(2, (n-1)):
         print(f"{a} is a witness for the compositeness of {n}.")
         break
 else:
-    print("No witnees found.")
+    print("No witness found.")
 ```
 
-Clearly $561 = 3 \cdot 7 \cdot 11$ is not prime, and yet, we have no witness for its compositeness.  So, {prf:ref}`al-flt` is far from ideal, as it can never guarantee primality.  But it does illustrate a point: *we could, at least in cases, find when a number is **not** prime, without factoring!*
+Clearly $561 = 3 \cdot 11 \cdot 17$ is not prime, and yet, we have no witness for its compositeness.  So, {prf:ref}`al-flt` is far from ideal, as it can never guarantee primality.  But it does illustrate a point: *we could, at least in some cases, find when a number is **not** prime, without factoring!*
 
 :::{prf:definition} Carmichael Number
 :label: def-carmichael
@@ -98,7 +98,7 @@ A *composite* integer $n > 2$ is a *Carmichael number* if $a^n = a$ in $\mathbb{
 :::{admonition} Homework
 :class: note
 
-In your [homework](#sec-hw6) you will write a function to test if a number is either composite of a Carmichael number using {prf:ref}`al-flt`.
+In your [homework](#sec-hw6) you will write a function to test if a number is either composite or a Carmichael number using {prf:ref}`al-flt`.
 :::
 
 :::{note}
@@ -121,9 +121,9 @@ Let $p>2$ be a prime, let $p-1=2^kq$, with $q$ odd, and $a$ an integer not divis
 
 :::{prf:proof}
 
-First note that $b^2 = 1$ in $\mathbb{Z}/p\mathbb{Z}$ if and only if $p \mid (b^2 -1) = (b-1)(b+1)$.  Since $p$ is prime, this true if and only if $p$ divides either $b-1$ or $b + 1$, i.e., if and only if $b$ is either $1$ or $-1$ in $\mathbb{Z}/p\mathbb{Z}$.
+First note that $b^2 = 1$ in $\mathbb{Z}/p\mathbb{Z}$ if and only if $p \mid (b^2 -1) = (b-1)(b+1)$.  Since $p$ is prime, this is true if and only if $p$ divides either $b-1$ or $b + 1$, i.e., if and only if $b$ is either $1$ or $-1$ in $\mathbb{Z}/p\mathbb{Z}$.
 
-Since $p$ is prime and $p \nmid a$, we have by {prf:ref}`Fermat's Little Theorem <th-flt-2>` we know that
+Since $p$ is prime and $p \nmid a$, by {prf:ref}`Fermat's Little Theorem <th-flt-2>` we know that
 ```{math}
 \left( a^{2^{k-1}q} \right)^2 =  a^{2^kq} = a^{p-1} = 1 \quad \text{(in $\mathbb{Z}/p\mathbb{Z}$)}.
 ```
@@ -136,7 +136,7 @@ and hence $a^{2^{k-2}q}$ is either $1$ or $-1$.  By repeating this process, we e
 
 :::{important}
 
-{prf:ref}`th-mr` tells us that $p$ is prime, then one of the two conditions must be true.  It does **not** say that if a number $p$  satisfies both conditions, then $p$ must be prime.
+{prf:ref}`th-mr` tells us that *if* $p$ is prime, then one of the two conditions must be true.  It does **not** say that if a number $n$ satisfies one of these conditions, then $n$ must be prime.
 :::
 
 For example, if $n = 7^2 = 49$ (not prime and odd), and $a=18$: we have that $48 = 2^4 \cdot 3$, so $k=4$ and $q=3$.  Then, $a^q = 1$:
@@ -145,7 +145,7 @@ For example, if $n = 7^2 = 49$ (not prime and odd), and $a=18$: we have that $48
 Mod(18, 49)^3
 ```
 
-Hence, even though $n = 49$ is not prime, we have $a = 18$ satisfies the first condition of {prf:ref}`th-mr`.
+Hence, even though $n = 49$ is not prime, we have that $a = 18$ satisfies the first condition of {prf:ref}`th-mr`.
 
 +++
 
@@ -172,21 +172,21 @@ Note that $a$ as above tells us that $n$ is composite, since if it were prime, b
 :label: al-mr
 
 
-Let $n > 2$ be a integer (to be testes for compositeness) and $a \in \{ 2, 3 ,\ldots, (n-1) \}$ (a potential witness), which we see as an element of $\mathbb{Z}/n\mathbb{Z}$.
+Let $n > 2$ be an integer (to be tested for compositeness) and $a \in \{ 2, 3 ,\ldots, (n-1) \}$ (a potential witness), which we see as an element of $\mathbb{Z}/n\mathbb{Z}$.
 
 1) If $n > 2$ and even, or if $\gcd(a, n) > 1$, then $n$ is **composite**.
 2) If not, find $k$ and $q$ such that $n-1 = 2^k q$, with $q$ odd.
 3) Initialize $b \leftarrow a^q$ (in $\mathbb{Z}/n\mathbb{Z}$).
 4) If $b=1$, then the test **fails** (it is inconclusive and we can stop here).
-5) If $b \neq 1$, the for $i = 0, 1, 2, \ldots, (k-1)$ we do:
+5) If $b \neq 1$, then for $i = 0, 1, 2, \ldots, (k-1)$ we do:
    1) If $b=-1$, then the test **fails**.
    2) If $b \neq -1$, then set $b \leftarrow b^2$ and try next $i$.
-6) If finish the loop without failing, then $n$ is **composite** and $a$ is a Miller-Rabin witness.
+6) If we finish the loop without failing, then $n$ is **composite** and $a$ is a Miller-Rabin witness.
 :::
 
 :::{note}
 
-The [Miller-Rabin](https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test) was first devised by [G.L. Miller](https://en.wikipedia.org/wiki/Gary_Miller_(professor)) in 1976 and then improved by [M.O. Rabin](https://en.wikipedia.org/wiki/Michael_O._Rabin) in 1980.
+The [Miller-Rabin test](https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test) was first devised by [G.L. Miller](https://en.wikipedia.org/wiki/Gary_Miller_(professor)) in 1976 and then improved by [M.O. Rabin](https://en.wikipedia.org/wiki/Michael_O._Rabin) in 1980.
 :::
 
 +++
@@ -203,7 +203,7 @@ It is easy to see why the algorithm works.  Since we take $a \in \{2, 3, \ldots,
 
 Then, we start with $b=a^q$.  If $b=1$, then $n$ could be a prime, as it is a possibility in {prf:ref}`th-mr`, so we stop here and failed to decide if $n$ is prime or not.  (Prime and composite are possible.)
 
-Now, if $b \neq 1$, then the values of $b$ we have in the algorithm run through $a^q$ (when $i=0$),  $\left( a^q \right)^2 =  a^{2q}$ (when $i=1$), $\left( a^{2q} \right)^2 = a^{4q}$ (when $i=2$), and so on, until at most $ \left( a^{2^{k-2}q} \right)^2 = a^{2^{k-1}q}$.  If $p$ is prime, by {prf:ref}`th-mr`, one of these *must* be equal to $-1$.  So if that is the case, we failed, and $n$ could be prime or composite.
+Now, if $b \neq 1$, then the values of $b$ we have in the algorithm run through $a^q$ (when $i=0$),  $\left( a^q \right)^2 =  a^{2q}$ (when $i=1$), $\left( a^{2q} \right)^2 = a^{4q}$ (when $i=2$), and so on, until at most $ \left( a^{2^{k-2}q} \right)^2 = a^{2^{k-1}q}$.  If $n$ is prime, by {prf:ref}`th-mr`, one of these *must* be equal to $-1$.  So if that is the case, we failed, and $n$ could be prime or composite.
 
 But, if we do not get a $-1$ after running through the whole loop, then $n$ *cannot* be prime, again by {prf:ref}`th-mr`, so $n$ must be composite.
 
@@ -211,7 +211,7 @@ But, if we do not get a $-1$ after running through the whole loop, then $n$ *can
 
 ### Example
 
-Let's try the Miller-Rabin test with the Carmichael number $n = 561 = 3 \cdot 7 \cdot 11$.  We know it to be composite, but {prf:ref}`al-flt` would not be able to determine it.
+Let's try the Miller-Rabin test with the Carmichael number $n = 561 = 3 \cdot 11 \cdot 17$.  We know it to be composite, but {prf:ref}`al-flt` would not be able to determine it.
 
 ```{code-cell} ipython3
 n = 3 * 11 * 17
@@ -303,7 +303,7 @@ As usual, you will implement this algorithm in your [homework](#sec-hw6).
 
 ### Proportion of Witnesses
 
-At first glance, this looks a lot like {prf:ref}`al-flt`, in the sense that it can only detect compositeness in some cases.  So, one might also wonder if there are $n$'s that are similar to Carmichael numbers, in the sense, that $n$ is composite, but no $a \in \{2, 3, \ldots, (n-1)\}$ is a Miller-Rabin witness for its compositeness.  But in fact, there is *not*!
+At first glance, this looks a lot like {prf:ref}`al-flt`, in the sense that it can only detect compositeness in some cases.  So, one might also wonder if there are $n$'s that are similar to Carmichael numbers, in the sense, that $n$ is composite, but no $a \in \{2, 3, \ldots, (n-1)\}$ is a Miller-Rabin witness for its compositeness.  But in fact, there are *not*!
 
 :::{prf:theorem} Miller-Rabin Witnesses
 :label: th-mr_witness
@@ -315,26 +315,26 @@ If $n$ is an odd, composite number, at least three quarters of $a \in \{2, 3, \l
 :::{admonition} Homework
 :class: note
 
-The proportion of Miller-Rabin witnesses is often even larger than $3/4$, in fact most of the times it is larger than $7/8$.  In your [homework](#sec-hw6) you will write code to test if some $a$ is a Miller-Rabin is a witness for the compositeness of $n$ and check what sort of proportions we get in practice.
+The proportion of Miller-Rabin witnesses is often even larger than $3/4$, in fact most of the time it is larger than $7/8$.  In your [homework](#sec-hw6) you will write code to test if some $a$ is a Miller-Rabin witness for the compositeness of $n$ and check what sort of proportions we get in practice.
 :::
 
 
-So, we are guaranteed the existence of witnesses for composite numbers.  This makes it possible to make the Miller-Rabin test *deterministic* (meaning, that it can *always* tell us whether $n$ is prime or composite), by simply checking all $a\in \{2, 3, \ldots, (n-1)\}$.  If we find a witness we can stop and know that $n$ is composite, and if we run through the whole set and find no witness, then $n$ is prime.  Unfortunately, the whole process is very time consuming.
+So, we are guaranteed the existence of witnesses for composite numbers.  This makes it possible to make the Miller-Rabin test *deterministic* (meaning, that it can *always* tell us whether $n$ is prime or composite), by simply checking all $a\in \{2, 3, \ldots, (n-1)\}$.  If we find a witness we can stop and know that $n$ is composite, and if we run through the whole set and find no witness, then $n$ is prime.  Unfortunately, the whole process is very time-consuming.
 
-Note that we can improve it, as we only need to test $a \in \{ 2, 3, \ldots, \lceil n/4 \rceil\}$.  If none of these are witnesses, we would have fewer than three quarters of elements can be witnesses, which can only happen, by the theorem above, when $n$ is prime.  But, unfortunately, in practice that is still too large.
+Note that we can improve it, as we only need to test $a \in \{ 2, 3, \ldots, \lceil n/4 \rceil\}$.  If none of these are witnesses, then fewer than three quarters of the elements would be witnesses, which can only happen, by the theorem above, when $n$ is prime.  But, unfortunately, in practice that is still too large.
 
-On the other hand, {prf:ref}`th-mr_witness` tells us that if we pick some *random* $a$ and $n$ is composite, the probability that we pick a non-witness is less than $1/4$, so it is somewhat unlikely.  So, if we repeat whenever we do not get $a$ a Miller-Rabin witness, the probabilities multiply.  So, if we try $10$ different *random* $a$'s as possible witness and they all fail, if $n$ is composite the probability of this happening is less than
+On the other hand, {prf:ref}`th-mr_witness` tells us that if we pick some *random* $a$ and $n$ is composite, the probability that we pick a non-witness is less than $1/4$, so it is somewhat unlikely.  So, if we repeat whenever we do not get a Miller-Rabin witness, the probabilities multiply.  So, if we try $10$ different *random* $a$'s as possible witnesses and they all fail, if $n$ is composite the probability of this happening is less than
 ```{math}
 \left( \frac{1}{4} \right)^{10} = \frac{1}{4^{10}} = \frac{1}{1{,}048{,}576}.
 ```
-so the chance that $n$ is composite is about *one in a million*!  If we do it $20$ times, and never find a witness, the probability that $n$ is composite is less than *one in a million **millions***!  That is practically $0$.  (And we can increase the number of tests even more if we want to be even more certain.)
+so, if $n$ were composite, the chance of this happening would be about *one in a million*!  If we do it $20$ times, and never find a witness, the probability of this happening for a composite $n$ is less than *one in a million **millions***!  That is practically $0$.  (And we can increase the number of tests even more if we want to be even more certain.)
 
-Mathematicians will still not be convinced, but in practice this gives a very fast *probabilistic* algorithm for primality test!  This is, in fact, the most widely used primality test today.
+Mathematicians will still not be convinced, but in practice this gives a very fast *probabilistic* algorithm for primality testing!  This is, in fact, the most widely used primality test today.
 
 
 :::{important}
 
-Note that this method of repeating the Miller-Rabin test for different random potential witnesses will always be accurate when it returns that number is **composite**, since it means that it found a witness.  Only when it returns that the number is **prime** it is probabilistic, meaning that it is probably prime, but there is a small chance (if enough tries were used) that it is composite.
+Note that this method of repeating the Miller-Rabin test for different random potential witnesses will always be accurate when it returns that the number is **composite**, since it means that it found a witness.  Only when it returns that the number is **prime** it is probabilistic, meaning that it is probably prime, but there is a small chance (if enough tries were used) that it is composite.
 :::
 
 :::{admonition} Homework
@@ -357,9 +357,9 @@ On the other hand, there is ample numerical and theoretical evidence that it is 
 If the GRH is true, then every composite, odd $n$ has a Miller-Rabin witness $a$ with $a \leq 2 (\log(n))^2$.
 :::
 
-This tells us that to *prove* that $n$ is composite, we only need to check $a \in \{2, 3, \ldots, \lfloor 2 (\log(n))^2 \rfloor \}$.  These the involve at most $\lfloor 2 (\log(n))^2 \rfloor - 1$ applications of the test.  For instance, if your number is about $10^{12}$ (one trillion), then we would need $1{,}526$ Miller-Rabin witness tests.  This is much slower than the probabilistic test, but it is deterministic.
+This tells us that to *prove* that $n$ is composite, we only need to check $a \in \{2, 3, \ldots, \lfloor 2 (\log(n))^2 \rfloor \}$.  These involve at most $\lfloor 2 (\log(n))^2 \rfloor - 1$ applications of the test.  For instance, if your number is about $10^{12}$ (one trillion), then we would need $1{,}526$ Miller-Rabin witness tests.  This is much slower than the probabilistic test, but it is deterministic.
 
-But, this is considerably more efficient than our previous deterministic method, as we go from about $n/4$ tests to only about $2 (\log_2(n))^2$.  In the example of $n$ is a prime close to $10^{12}$, we go from about $250000000000$ tests down to about $1526$ tests!
+But, this is considerably more efficient than our previous deterministic method, as we go from about $n/4$ tests to only about $2 (\log(n))^2$.  In the example where $n$ is a prime close to $10^{12}$, we go from about $250000000000$ tests down to about $1526$ tests!
 
 
 ## Distribution of Primes
@@ -389,10 +389,10 @@ We have that
 ```{math}
 \lim_{x \to \infty} \frac{\pi(x)}{x/\log(x)} = 1.
 ```
-(Here $\log(x)$ is the *natural log*, i.e., base the log $e$.)
+(Here $\log(x)$ is the *natural log*, i.e., the log base $e$.)
 :::
 
-The theorem above is stated using Calculus, but what is basically says is that, for *very* large numbers $x$ we have that $\dfrac{\pi(x)}{x/\log(x)}$ is (relatively) close to $1$, or equivalently, that $\pi(x)$ is (relatively) close to $x/\log(x)$.
+The theorem above is stated using Calculus, but what it basically says is that, for *very* large numbers $x$ we have that $\dfrac{\pi(x)}{x/\log(x)}$ is (relatively) close to $1$, or equivalently, that $\pi(x)$ is (relatively) close to $x/\log(x)$.
 
 :::{table} $\pi(x)$ versus $x/\log(x)$ for Large $x$
 :name: tb-pi
@@ -457,9 +457,9 @@ But we can do better!  For instance, we can avoid multiples of, say, $2$, $3$, $
 
 +++
 
-Then, for any integer $k$, the number $N = 2310 \cdot k + 13$ is relatively prime to $2310$, as by the Euclidean Algorithm (or, more precisely, by the idea behind it), we have
+Then, for any integer $k$, the number $a = 2310 \cdot k + 13$ is relatively prime to $2310$, as by the Euclidean Algorithm (or, more precisely, by the idea behind it), we have
 ```{math}
-\gcd(N, 2310) = \gcd(N - 2310 \cdot k, 2310) = \gcd(13, 2310) = 1.
+\gcd(a, 2310) = \gcd(a - 2310 \cdot k, 2310) = \gcd(13, 2310) = 1.
 ```
 
 Then, to choose a number in our range from $2^{1023}$ to $2^{1024}$, we simply pick $k$ in the range from $\lceil (2^{1023} - 13)/2310 \rceil$ to $\lfloor (2^{1024} - 13) / 2310 \rfloor$.
@@ -486,7 +486,7 @@ In our example, using this method, we probably need to test only about $0.21 \cd
 
 ### Adding More Primes?
 
-This is a very reasonable improvement.  Can we do better if we add more primes to the list?  We can, but not by much.  The problem is that every time we add a prime $p$ to our list of primes to avoid, we increase the probability that a random $k$ will give a prime by a factor of $p/(p-1)$.  As $p$ gets large, this number gets very close to $1$, so it does not make much of a difference.  So, if we avoid primes $2, 3, 5, \ldots, p_k$ (so $p_k$ is the largest prime in the list and we include all primes below it), the increase the probability by a factor of
+This is a very reasonable improvement.  Can we do better if we add more primes to the list?  We can, but not by much.  The problem is that every time we add a prime $p$ to our list of primes to avoid, we increase the probability that a random $k$ will give a prime by a factor of $p/(p-1)$.  As $p$ gets large, this number gets very close to $1$, so it does not make much of a difference.  So, if we avoid primes $2, 3, 5, \ldots, p_k$ (so $p_k$ is the largest prime in the list and we include all primes below it), we increase the probability by a factor of
 ```{math}
 \frac{2}{1} \cdot \frac{3}{2} \cdot \frac{5}{4} \cdots \frac{p_k}{p_k - 1}.
 ```

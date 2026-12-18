@@ -1,14 +1,15 @@
 ---
 jupytext:
   formats: ipynb,sage:percent,md:myst
+  encoding: '# -*- coding: utf-8 -*-'
   text_representation:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.6
+    jupytext_version: 1.19.7
 kernelspec:
   name: sagemath
-  display_name: passagemath 10.8.13
+  display_name: passagemath 10.8.15
   language: sage
 ---
 
@@ -35,7 +36,7 @@ So, it is easy to check if numbers are congruent: it is just a question about di
 
 
 **Examples:**
-1) Is $43$ congruent $11$ modulo $8$?  We just check if $8$ divides $43-11 = 32$.  Since it does, the answer is *yes*:
+1) Is $43$ congruent to $11$ modulo $8$?  We just check if $8$ divides $43-11 = 32$.  Since it does, the answer is *yes*:
 ```{math}
 43 \equiv 11 \pmod{8}.
 ```
@@ -62,26 +63,26 @@ Here are some important remarks about congruences:
 1) We have that $a \equiv b \pmod{m}$ if, and only if, we have that $a = b + km$ for some integer $k$.
 
    (*Proof:*  Since $a-b$ is divisible by $m$, it is equal to $km$ for some integer $k$.)
-3) We always have $a \equiv a \pmod{m}$.
+2) We always have $a \equiv a \pmod{m}$.
 
    (*Proof:* Any integer $m$ divides $0 = a - a$.)
-4) If $a \equiv b \pmod{m}$, then $b \equiv a \pmod{m}$.
+3) If $a \equiv b \pmod{m}$, then $b \equiv a \pmod{m}$.
 
    (*Proof:* If $m$ divides $a-b$, then it also divides $-(a-b) = b-a$.)
-5) If $a \equiv b \pmod{m}$ and $b \equiv c \pmod{m}$, then $a \equiv c \pmod{m}$.
+4) If $a \equiv b \pmod{m}$ and $b \equiv c \pmod{m}$, then $a \equiv c \pmod{m}$.
 
-   (*Proof:* If $m$ divides $a-b$ and $b-c$, it also divides its sum $(a-b) + (b-c) = (a-c)$.)
-6) We have that $a \equiv 0 \pmod{m}$ if, and only if, $a$ is divisible by $m$.
-7) If $r$ is the remainder of the division of $a$ by $m$, then $a \equiv r \pmod{m}$.
+   (*Proof:* If $m$ divides $a-b$ and $b-c$, it also divides their sum $(a-b) + (b-c) = (a-c)$.)
+5) We have that $a \equiv 0 \pmod{m}$ if, and only if, $a$ is divisible by $m$.
+6) If $r$ is the remainder of the division of $a$ by $m$, then $a \equiv r \pmod{m}$.
 
    (*Proof:*  By long division, we have that $a = mq + r$, so $a-r = qm$.)
-8) If $r \in \{0, 1, 2, \ldots, m- 1\}$ (this means that $r$ *belongs to* the set $\{0, 1, 2, \ldots, m-1\}$), then $a \equiv r \pmod{m}$ only if $r$ is the remainder of the division of $a$ by $m$.
-9) We have that $a \equiv b \pmod{m}$ if, and only if, $a$ and $b$ have the same remainder when divided by $m$.
+7) If $r \in \{0, 1, 2, \ldots, m- 1\}$ (this means that $r$ *belongs to* the set $\{0, 1, 2, \ldots, m-1\}$), then $a \equiv r \pmod{m}$ if, and only if, $r$ is the remainder of the division of $a$ by $m$.
+8) We have that $a \equiv b \pmod{m}$ if, and only if, $a$ and $b$ have the same remainder when divided by $m$.
 :::
 
 +++
 
-These last three facts are very important.  They say we can break the set of all integers in $m$ parts, depending on the remainder of the division by $m$.  More concretely, for $m=5$, every integer is congruent to one, and only one, among $0$, $1$, $2$, $3$, and $4$ (the possible remainders of the division by $5$):
+These last three facts are very important.  They say we can break the set of all integers into $m$ parts, depending on the remainder of the division by $m$.  More concretely, for $m=5$, every integer is congruent to one, and only one, among $0$, $1$, $2$, $3$, and $4$ (the possible remainders of the division by $5$):
 
 ```{math}
 \begin{align*}
@@ -105,7 +106,7 @@ So, we often call the remainder of $a$ when divided by $m$ the *residue* modulo 
 
 +++
 
-Here is very important result:
+Here is a very important result:
 
 :::{prf:theorem} Arithmetic Properties of Congruences
 :label: th-ar_prop_congr
@@ -125,7 +126,7 @@ a_1^k &\equiv a_2^k &&\pmod{m} \quad \text{for any positive integer $k$.}
 :::
 
 
-So, "$\equiv$" is *similar* to "$=$" in computations.  In congruences with sums, differences, and products, we can replace a number by any other number that is congurent to it.  Let's see it in action in an example:
+So, "$\equiv$" is *similar* to "$=$" in computations.  In congruences with sums, differences, and products, we can replace a number by any other number that is congruent to it.  Let's see it in action in an example:
 
 +++
 
@@ -201,7 +202,7 @@ We can again think in terms of congruences and we are asking for a number betwee
 ```{math}
 13^{1{,}000{,}000{,}000} \equiv 6^{1{,}000{,}000{,}000} \pmod{7}.
 ```
-The problem is that, although much better, the number of the right is still *humongous*, too large even for computers!
+The problem is that, although much better, the number on the right is still *humongous*, too large even for computers!
 
 ```{warning}
 We *cannot* replace the *exponent* by its residue modulo $7$!  It is not part of the theorem and it does not work in general.  We will later see how we can reduce the exponent as well, *but with a different modulus*!
@@ -298,7 +299,7 @@ has a solution (with $x$ *integer*) if, and only if, $\gcd(a, m) = 1$.
 
 This is not hard to see.
 
-First, suppose that $\gcd(a, m) = 1$.  (We want to show that $a$ has an inverse modulo $m$.)  By {prf:ref}`Bezout's Lemma <lm-bezout>`, we have that there are integers $u$ and $v$ such that
+First, suppose that $\gcd(a, m) = 1$.  (We want to show that $a$ has an inverse modulo $m$.)  By {prf:ref}`Bézout's Lemma <lm-bezout>`, we have that there are integers $u$ and $v$ such that
 ```{math}
 1 = au + mv.
 ```
@@ -349,7 +350,7 @@ xgcd(35, 131)
 
 The GCD (first output) is $1$, so it *is* invertible.  It also tells us that
 ```{math}
-1 = 35 \cdot 15 + 131 (-4)
+1 = 35 \cdot 15 + 131 \cdot (-4)
 ```
 (careful with the order of the output!), so $15$ is the inverse.  Indeed:
 
@@ -408,7 +409,7 @@ in $\mathbb{Z}/5\mathbb{Z} = \{0, 1, 2, 3, 4\}$, we have:
 So, one can say that $6 \in \mathbb{Z}/5\mathbb{Z}$, but in this new set, we have that $6 = 1$ (since $6 \equiv 1 \pmod{5}$).
 
 
-In this set, by our {prf:ref}`th-ar_prop_congr` (that allows us to replace an number by another one congruent to it in congruences), we can *add*, *subtract*, and *multiply* elements.  But, again, with congruences becoming equality.  For instance, still in $\mathbb{Z}/5\mathbb{Z}$, we have:
+In this set, by our {prf:ref}`th-ar_prop_congr` (that allows us to replace a number by another one congruent to it in congruences), we can *add*, *subtract*, and *multiply* elements.  But, again, with congruences becoming equalities.  For instance, still in $\mathbb{Z}/5\mathbb{Z}$, we have:
 
 ```{math}
 \begin{align*}
@@ -431,8 +432,8 @@ To make this clear, one might think that since $\mathbb{Z}/3\mathbb{Z} = \{0, 1,
 
 :::{note}
 
-1) The title of this section is "The *Ring* of Integers Modulo $m$".  The world [ring](https://en.wikipedia.org/wiki/Ring_(mathematics)) comes from [Abstract Algebra](https://en.wikipedia.org/wiki/Abstract_algebra) and essentially says that we can add, subtract, and multiply elements of $\mathbb{Z}/m\mathbb{Z}$ with some of the expected properties for these operations.
-2) Many texts use $\mathbb{Z}_m$ for $\mathbb{Z}/m\mathbb{Z}$, since it is quicker to write.  But is ambiguous, as $\mathbb{Z}_p$ (for $p$ prime) is often used for [$p$-adic numbers](https://en.wikipedia.org/wiki/P-adic_number), which is not the same as integers modulo $p$.  The notation $\mathbb{Z}/m\mathbb{Z}$ is universally understood.
+1) The title of this section is "The *Ring* of Integers Modulo $m$".  The word [ring](https://en.wikipedia.org/wiki/Ring_(mathematics)) comes from [Abstract Algebra](https://en.wikipedia.org/wiki/Abstract_algebra) and essentially says that we can add, subtract, and multiply elements of $\mathbb{Z}/m\mathbb{Z}$ with some of the expected properties for these operations.
+2) Many texts use $\mathbb{Z}_m$ for $\mathbb{Z}/m\mathbb{Z}$, since it is quicker to write.  But it is ambiguous, as $\mathbb{Z}_p$ (for $p$ prime) is often used for [$p$-adic numbers](https://en.wikipedia.org/wiki/P-adic_number), which is not the same as integers modulo $p$.  The notation $\mathbb{Z}/m\mathbb{Z}$ is universally understood.
 :::
 
 :::{prf:definition} Notation
@@ -509,7 +510,7 @@ As observed before, Sage knows that we cannot mix different moduli: if you try
 ```python
 Mod(2, 3) + Mod(2, 4)
 ```
-you get a *Type Error*:
+you get a `TypeError`:
 
 ```
 TypeError: unsupported operand parent(s) for +: 'Ring of integers modulo 3' and 'Ring of integers modulo 4'
@@ -581,15 +582,15 @@ As observed above, $\mathbb{Z}/m\mathbb{Z}$ is a field if and only if the modulu
 
 If $k$ is a positive integer and $a$ is an element of $\mathbb{Z}/m\mathbb{Z}$, we can write $k \cdot a$, by which we mean
 ```{math}
-k \cdot a = \underbrace{a + a + \cdots a}_{\text{$k$ summands of $a$}}.
+k \cdot a = \underbrace{a + a + \cdots + a}_{\text{$k$ summands of $a$}}.
 ```
-So, it is simply a shortcut.  (Note that the addition is the addition  above is the addition of elements of $\mathbb{Z}/m\mathbb{Z}$.)
+So, it is simply a shortcut.  (Note that the addition above is the addition of elements of $\mathbb{Z}/m\mathbb{Z}$.)
 
 Now, we also define
 ```{math}
 0 \cdot a = 0
 ```
-for any $a$ in $\mathbb{Z}/mZ$.  **Note:** The $0$ on left is the one from $\mathbb{Z}$, which the one on the right is the one from $\mathbb{Z}/m \mathbb{Z}$.
+for any $a$ in $\mathbb{Z}/m\mathbb{Z}$.  **Note:** The $0$ on the left is the one from $\mathbb{Z}$, while the one on the right is the one from $\mathbb{Z}/m \mathbb{Z}$.
 
 If $k$ is a positive integer, we further define
 ```{math}
@@ -641,7 +642,7 @@ Mod(-3, 7) * Mod(5, 7) == -3 * Mod(5, 7)
 
 +++
 
-Similarly to how we have shortcut to add an element of $\mathbb{Z}/m\mathbb{Z}$ to itself many times over (as in $k \cdot a$) we also have shortcut to multiplying: for any *positive* integer $k$, we let:
+Similarly to how we have a shortcut for adding an element of $\mathbb{Z}/m\mathbb{Z}$ to itself many times over (as in $k \cdot a$) we also have a shortcut for multiplying: for any *positive* integer $k$, we let:
 ```{math}
 a^k = \underbrace{a \cdot a \cdots a}_{\text{$k$ factors of $a$}}.
 ```
@@ -655,7 +656,7 @@ a^0 = 1 \qquad \text{for any $a \in \mathbb{Z}/m\mathbb{Z}$.}
 Unlike with multiplication, *we cannot replace the exponent $k$ with an integer modulo $m$*!
 :::
 
-For instance, in $\mathbb{Z}/4\mathbb{Z}$, we have that $4 =0$, but while
+For instance, in $\mathbb{Z}/4\mathbb{Z}$, we have that $4 =0$, and
 ```{math}
 2^ 0 = 1,
 ```
@@ -698,7 +699,7 @@ Mod(32, 101)^84938493
 In computations, you should *always* first convert an integer to $\mathbb{Z}/m\mathbb{Z}$ and then compute the power, *never the other way around*!
 :::
 
-We will see some reasons for the that below, but here is an illustration.
+We will see some reasons for that below, but here is an illustration.
 
 First, some information about the computer running these computations:
 
@@ -718,7 +719,7 @@ Mod(32, 101)^84938493
 Mod(32^84938493, 101)
 ```
 
-The former is about $250$ times faster!
+In this run, the former was about $250$ times faster!
 
 Similarly, remember our computation that
 
@@ -726,7 +727,7 @@ Similarly, remember our computation that
 5647438438 \cdot 85948594584 - 7548376839 \equiv 3 \pmod{5}.
 ```
 
-Like doing it by hand, is much better to first reduce modulo $5$ and then perform the operations.  Since the numbers above are too small to notice a real difference in computations, below we increase them considerably:
+As when doing it by hand, it is much better to first reduce modulo $5$ and then perform the operations.  Since the numbers above are too small to notice a real difference in computations, below we increase them considerably:
 
 ```{code-cell} ipython3
 a = 56474384387693274659724356924789347893479865923746592374659273452769469243
@@ -750,9 +751,9 @@ Mod(a, m) * Mod(b, m) - Mod(c, m)
 
 +++
 
-As we've seen before, if $\gcd(a, m) = 1$, then there is some integer $b$ such that $ab \equiv 1 \pmod{m}$, and this is $b$ is unique *modulo $m$*, meaning that if $ab' \equiv 1 \pmod{m}$ as well, then $b \equiv b' \pmod{m}$.
+As we've seen before, if $\gcd(a, m) = 1$, then there is some integer $b$ such that $ab \equiv 1 \pmod{m}$, and this $b$ is unique *modulo $m$*, meaning that if $ab' \equiv 1 \pmod{m}$ as well, then $b \equiv b' \pmod{m}$.
 
-We can now translate this to $\mathbb{Z}/m\mathbb{Z}$: if $a \in \mathbb{Z}/m\mathbb{Z}$ and $\gcd(a, m)=1$, then there is a *unique* $b$ in $\mathbb{Z}/m\mathbb{Z}$ such that $ab=1$.  (In this case, $ab=ab'=1$ means that $b=b'$.)  In this case, we say that $a$ is *invertible* in $\mathbb{Z}/m\mathbb{Z}$ or a *unit* of $\mathbb{Z}/m\mathbb{Z}$, and $b$ is its inverse.  We denote this inverse of $a$ by $a^{-1}$.
+We can now translate this to $\mathbb{Z}/m\mathbb{Z}$: if $a \in \mathbb{Z}/m\mathbb{Z}$ and $\gcd(a, m)=1$, then there is a *unique* $b$ in $\mathbb{Z}/m\mathbb{Z}$ such that $ab=1$.  (In this case, $ab=ab'=1$ means that $b=b'$.)  We then say that $a$ is *invertible* in $\mathbb{Z}/m\mathbb{Z}$ or a *unit* of $\mathbb{Z}/m\mathbb{Z}$, and $b$ is its inverse.  We denote this inverse of $a$ by $a^{-1}$.
 
 Moreover, if $\gcd(a, m) \neq 1$, then there is no $b \in \mathbb{Z}/m\mathbb{Z}$ such that $ab = 1$.  (In this case, $a$ is *not* a unit.)
 
@@ -765,16 +766,17 @@ We denote the set of all units (or all invertible elements) of $\mathbb{Z}/m\mat
 
 :::{note}
 
-The title of this section is "The Group of Units of $\mathbb{Z}/m\mathbb{Z}$" and, again, the term [group](https://en.wikipedia.org/wiki/Group_(mathematics)) comes from Abstract Algebra.  We will talk a little more about groups in a later chapter!
+1) The title of this section is "The Group of Units of $\mathbb{Z}/m\mathbb{Z}$" and, again, the term [group](https://en.wikipedia.org/wiki/Group_(mathematics)) comes from Abstract Algebra.  We will talk a little more about groups in a later chapter!
+2) Note that $\gcd(a,m)$ is well-defined for $a \in \mathbb{Z}/m\mathbb{Z}$, as if $b \equiv a \pmod{m}$, then $b = a + km$ for some integer $k$, and then $\gcd(b,m) = \gcd(a + km, m) = \gcd(a, m)$, as we have seen before in the section [Euclidean Algorithm](#sec-ea).
 :::
 
 +++
 
-:::{prf:property} Properties of Unities
+:::{prf:property} Properties of Units
 :label: pr-unity
 
 
-Here are some basic properties of $(\mathbb{Z}/m\mathbb{Z})^{\times}$ (that in fact show it is a group) of the product:
+Here are some basic properties of $(\mathbb{Z}/m\mathbb{Z})^{\times}$ (which, in fact, show it is a group under multiplication):
 
 1) $1 \in (\mathbb{Z}/m\mathbb{Z})^{\times}$;
 2) if $a, b \in (\mathbb{Z}/m\mathbb{Z})^{\times}$, then $a \cdot b \in (\mathbb{Z}/m\mathbb{Z})^{\times}$;
@@ -847,7 +849,7 @@ set(Z5.unit_group())
 
 Still strange...  What is `f`?
 
-This is a related to some algebraic properties of the group of units, but we can "translate" is back to $\mathbb{Z}/5\mathbb{Z}$:
+This is related to some algebraic properties of the group of units, but we can "translate" it back to $\mathbb{Z}/5\mathbb{Z}$:
 
 ```{code-cell} ipython3
 {Z5(x) for x in Z5.unit_group()}

@@ -5,11 +5,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.6
+    jupytext_version: 1.19.7
 kernelspec:
-  name: sagemath
-  display_name: passagemath 10.8.13
+  display_name: passagemath 10.8.15
   language: sage
+  name: sagemath
 ---
 
 (ch:improve_dl)=
@@ -17,13 +17,13 @@ kernelspec:
 
 +++
 
-In this chapter we introduce methods that can improve on Shank's Baby-Step/Giant-Step algorithm when the order of the base is not prime.
+In this chapter we introduce methods that can improve on Shanks's Baby-Step/Giant-Step algorithm when the order of the base is not prime.
 
 +++
 
 ## Solving the Discrete Log for Powers of Prime Orders
 
-Suppose that $g \in \mathbb{F}_p^{\times}$ such that $g$ has order $q^e$, where $q$ is some prime and $e$ is an integer greater than one.  Of course, we can use {prf:ref}`Shank's Baby-Step/Giant-Step algorithm <al-bs_gs>`.  But there is a more efficient way in this case!
+Suppose that $g \in \mathbb{F}_p^{\times}$ such that $g$ has order $q^e$, where $q$ is some prime and $e$ is an integer greater than one.  Of course, we can use {prf:ref}`Shanks's Baby-Step/Giant-Step algorithm <al-bs_gs>`.  But there is a more efficient way in this case!
 
 +++
 
@@ -33,11 +33,11 @@ Suppose that $g \in \mathbb{F}_p^{\times}$ such that $g$ has order $q^e$, where 
 :label: al-dl-power
 
 
-Let $g, h \in \mathbb{F}_p^{\times}$ such that $|g| = q^e$, where $q$ is some prime and $e \geq 2$.  To compute $\log_g(h)$:
+Let $g, h \in \mathbb{F}_p^{\times}$ such that $|g| = q^e$, where $q$ is some prime and $e \geq 1$.  To compute $\log_g(h)$:
 
 1) Initialize $N_0 = |g| = q^e$, $N = N_0$, $x = 0$.
 2) While $N > 1$:
-   1) Compute $y = \log_{g^{N/q}}\left( h^{N/q}\right)$ using {prf:ref}`Shank's Baby-Step/Giant-Step algorithm <al-bs_gs>`.
+   1) Compute $y = \log_{g^{N/q}}\left( h^{N/q}\right)$ using {prf:ref}`Shanks's Baby-Step/Giant-Step algorithm <al-bs_gs>`.
    2) Let $x \leftarrow x + y N_0/N$, $h \leftarrow g^{-y}h$, $g \leftarrow g^q$, and $N \leftarrow N/q$.
 3) Return $x$.
 :::
@@ -48,7 +48,7 @@ Note that in the loop, every iteration divides $N$ by $q$, so it takes a total o
 
 +++
 
-### Why Does It Work
+### Why Does It Work?
 
 Let's try to justify why the algorithm above indeed gives us the discrete log $\log_g(h)$.
 
@@ -58,11 +58,11 @@ Before we get into it, let's remind ourselves of a couple of results we've seen 
 :label: prop-powers
 
 
-If $a$ is a unit in $\mathbb{Z}/n\mathbb{Z}$ of order $m$, then:
+If $a$ is a unit in $\mathbb{Z}/m\mathbb{Z}$ of order $N$, then:
 
 1) For any integer $k$ we have:
 ```{math}
-|a^k| = \frac{|a|}{\gcd(|a|, k)} = \frac{m}{\gcd(m, k)}.
+|a^k| = \frac{|a|}{\gcd(|a|, k)} = \frac{N}{\gcd(N, k)}.
 ```
 2) We have:
 ```{math}
@@ -70,7 +70,7 @@ a^k = a^l \quad \text{ if and only if } \quad k \equiv l \pmod{|a|}.
 ```
 :::
 
-So, suppose that $g \in \mathbb{F}_p^{\times}$ with $|g| = q^e$ for some prime $q$ and $e \geq 2$, and that $h = g^{x}$, for some $x \in \{0, 1, 2, \ldots , q^e - 1\}$.  (Note that we do not know the value of $x$, as it is what we are trying to compute.  But we are assuming that it *exists*.).  We then can write $x$ in base $q$ as
+So, suppose that $g \in \mathbb{F}_p^{\times}$ with $|g| = q^e$ for some prime $q$ and $e \geq 2$, and that $h = g^{x}$, for some $x \in \{0, 1, 2, \ldots , q^e - 1\}$.  (Note that we do not know the value of $x$, as it is what we are trying to compute.  But we are assuming that it *exists*.)  We then can write $x$ in base $q$ as
 ```{math}
 x = d_0 + d_1 q + d_2 q^2 + \cdots + d_{e-1} q^{e-1}, \quad d_i \in \{ 0, 1, \ldots, q-1 \} .
 ```
@@ -89,7 +89,7 @@ Now, by the first part of {prf:ref}`prop-powers`, note that
 i.e., $\left| g^{q^{e-1}} \right| = q$.
 
 
-Now, since $g^{q^{e-1}}$ has order $q$ (prime), we use Shank's Baby-Step/Giant-Step to find a solution, say $y$.  This means that
+Now, since $g^{q^{e-1}}$ has order $q$ (prime), we use Shanks's Baby-Step/Giant-Step to find a solution, say $y$.  This means that
 ```{math}
  \left( g^{q^{e-1}} \right)^{y} = h^{q^{e-1}} = \left( g^{q^{e-1}} \right)^x,
 ```
@@ -102,12 +102,12 @@ This means that when we solved [](#eq-dl1), we found $d_0$!
 
 We now find $d_1$ in a similar way.  Observe that
 ```{math}
-h = g^x = g^{ d_0 + d_1 q + d_2 q^2 + \cdots + d_{e-1} q^{e-1}} = g^{d_0} \cdot \left( g^q \right)^{d_1 + d_2 q + d^3 q^2 + \cdots + d_{e-1}q^{e-2}}.
+h = g^x = g^{ d_0 + d_1 q + d_2 q^2 + \cdots + d_{e-1} q^{e-1}} = g^{d_0} \cdot \left( g^q \right)^{d_1 + d_2 q + d_3 q^2 + \cdots + d_{e-1}q^{e-2}}.
 ```
 
 Letting $g' = g^q$, $h' = g^{-d_0}h$, and $x' = d_1 + d_2 q + \cdots + d_{e-1}q^{e-2}$, and multiplying both sides of the equation above by $g^{-d_0}$, we get:
 ```{math}
-h' = g^{-d_0} g^x = \left( g^q \right)^{d_1 + d_2 q + d^3 q^2 + \cdots + d_{e-1}q^{e-2}} = (g')^{x'},
+h' = g^{-d_0} g^x = \left( g^q \right)^{d_1 + d_2 q + d_3 q^2 + \cdots + d_{e-1}q^{e-2}} = (g')^{x'},
 ```
 i.e.,
 ```{math}
@@ -255,24 +255,29 @@ It worked!
 
 ### Number of Operations
 
-In this situation where $|g| = q^e$ and we compute $\log_g(h)$, if we use {prf:ref}`Shank's Baby-Step/Giant-Step <al-bs_gs>` algorithm, as seen in [the number of operations for Shank's algorithm](#sec-bsgs_n_op), we need about
+In this situation where $|g| = q^e$ and we compute $\log_g(h)$, if we use {prf:ref}`Shanks's Baby-Step/Giant-Step <al-bs_gs>` algorithm, as seen in [the number of operations for Shanks's algorithm](#sec-bsgs_n_op), we need about
 ```{math}
 \frac{\sqrt{q^e}}{2}  \cdot \log_2(q^e) = \frac{q^{e/2}}{2} \cdot e \cdot \log_2(q)
 ```
-multiplications.
+operations.
 
-How many multiplications do we perform using the method above?  In that case we compute $e$ discrete logs with a base of order $q$ using Shank's algorithm, so we perform about
+How many operations do we perform using the method above?  In that case we compute $e$ discrete logs with a base of order $q$ using Shanks's algorithm, so we perform about
 ```{math}
 \boxed{e \cdot \frac{q^{1/2}}{2} \cdot \log_2(q)}
 ```
-multiplications in total.
+operations in total.
 
-Thus, the ratio between the number of multiplications is
+Thus, the ratio between the number of operations is
 ```{math}
 \frac{q^{1/2}}{q^{e/2}} = \frac{1}{q^{(e-1)/2}} .
 ```
 
-Therefore, a straight use of Shank's algorithm in our example above would use $q = 1{,}019$ *times the number of multiplications of our new method*.  In practice, for larger primes $q$ and/or larger powers $e$, the gains are even higher!
+Therefore, a straight use of Shanks's algorithm in our example above would use $q = 1{,}019$ *times the number of operations of our new method*.  In practice, for larger primes $q$ and/or larger powers $e$, the gains are even higher!
+
+
+### Memory Usage
+
+Perhaps even more importantly, the memory usage is considerably lower (when $e \geq 2$), since in each step we need to store only $\sqrt{q}$ powers of elements of order $q$.  After each step these elements can be removed from memory, and so they do not accumulate.  Since memory usage is a big bottleneck for Shanks's algorithm, this is a very important improvement.
 
 +++
 
@@ -297,7 +302,7 @@ We then have the following algorithm:
 :label: al-ph
 
 
-Let $g, h \in \mathbb{F}_p^{\times}$ and suppose that $|g| = N =  q_1^{e_1} q_2^{e_2} \cdots q_k^{e_k}$, with $q_i$'s distinct prime, and $e_i \geq 1$ for $i = 1, 2, \ldots, k$.  To compute $\log_g(h)$:
+Let $g, h \in \mathbb{F}_p^{\times}$ and suppose that $|g| = N =  q_1^{e_1} q_2^{e_2} \cdots q_k^{e_k}$, with $q_i$'s distinct primes, and $e_i \geq 1$ for $i = 1, 2, \ldots, k$.  To compute $\log_g(h)$:
 
 1) For each $i \in \{ 1, 2, \ldots, k \}$ let $N_i = N/q_i^{e_i}$, $g_i = g^{N_i}$ and $h_i = h^{N_i}$ and find $y_i = \log_{g_i} \left( h_i \right)$ using {prf:ref}`al-dl-power`.
 
@@ -336,7 +341,7 @@ Then:
 g^x &= \left( g^1 \right)^x \\[1.7ex]
 &= \left( g^{r_1 \cdot N_1 + \cdots + r_k \cdot N_k} \right)^x \\[1.7ex]
 &= g^{r_1 \cdot N_1 x + \cdots + r_k \cdot N_kx} \\[1.7ex]
-&= \left( g^{r_1 N_1 x} \right)  \cdots \left( g^{r_n N_k x} \right)  \\[1.7ex]
+&= \left( g^{r_1 N_1 x} \right)  \cdots \left( g^{r_k N_k x} \right)  \\[1.7ex]
 &= \left( \left( g^{N_1} \right)^x  \right)^{r_1} \cdots \left( \left( g^{N_k} \right)^x  \right)^{r_k} \\[1.7ex]
 &= \left( g_1^x \right)^{r_1} \cdots \left( g_k^x \right)^{r_k} \\[1.7ex]
 &= \left( g_1^{y_1} \right)^{r_1} \cdots \left( g_k^{y_k} \right)^{r_k} \\[1.7ex]
@@ -372,7 +377,7 @@ more multiplications.
 
 Finally, we can solve the system of congruences with about $\boxed{2 \log_2(N) + 2(k-1)}$ long divisions.
 
-If we were using the straight Shank's Baby-Step/Giant-Step Algorithm, we would need about $2\sqrt{N}$ multiplications and $n \log_2(n) \approx \sqrt{N} \log_2(\sqrt{N}) = (\sqrt{N}/2) \log_2(N)$ comparisons.  When $N$ factors, the process above is a lot more efficient.
+If we were using the straight Shanks's Baby-Step/Giant-Step Algorithm, we would need about $2\sqrt{N}$ multiplications and $n \log_2(n) \approx \sqrt{N} \log_2(\sqrt{N}) = (\sqrt{N}/2) \log_2(N)$ comparisons.  When $N$ factors, the process above is a lot more efficient.
 
 For instance, let's take $N$ (the order of $g$) to be a very large number:
 
@@ -387,18 +392,18 @@ N_factorization = factor(N)
 N_factorization
 ```
 
-If we were to use Shank's Baby-Step/Giant-Step directly, the number of multiplications would be:
+If we were to use Shanks's Baby-Step/Giant-Step directly, the number of operations would be:
 
 ```{code-cell} ipython3
 floor(sqrt(N)/2 * log(N, base=2))
 ```
 
-On the other hand, using {prf:ref}`al-ph`, the number of multiplications would be:
+On the other hand, using {prf:ref}`al-ph`, the number of operations would be:
 
 ```{code-cell} ipython3
 k = len(N_factorization)  # number of prime factors
 
-# multiplications from powers + multiplications from discrete logs
+# operations from powers + operations from discrete logs
 floor(2 * (k - 1) * log(N, base=2) + 2 * k) + floor(sum(e * sqrt(q)/2 * log(q, base=2) for (q, e) in N_factorization))
 ```
 
@@ -409,11 +414,11 @@ k = len(N_factorization)
 floor(2 * log(N, 2) + 2 * (k - 1))
 ```
 
-This is *considerably* better than the straight use of Shank's algorithm.
+This is *considerably* better than the straight use of Shanks's algorithm.
 
 :::{note}
 
-Note that using Pohlig-Hellman's algorithm, we still use Shank's Baby-Step/Giant-Step algorithm to compute some discrete logs, but only for bases of prime order.
+Note that using Pohlig-Hellman's algorithm, we still use Shanks's Baby-Step/Giant-Step algorithm to compute some discrete logs, but only for bases of prime order.
 :::
 
 +++
@@ -428,8 +433,14 @@ You will implement Pohlig-Hellman's algorithm in your [homework](#sec-hw5).
 
 :::{important}
 
-The Pohlig-Hellman algorithm show how important it is that we choose $g$ of *prime* order in the Diffie-Hellman key exchange and ElGamal cryptosystem.  If not, Eve has more efficient methods to solve the discrete log problem.
+The Pohlig-Hellman algorithm shows how important it is that we choose $g$ of *prime* order in the Diffie-Hellman key exchange and ElGamal cryptosystem.  If not, Eve has more efficient methods to solve the discrete log problem.
 :::
+
++++
+
+### Memory Usage
+
+Again, the memory usage here is much lower than with a direct use of Shanks's algorithm (when $k \geq 2$).  Instead of storing a list of $\sqrt{N}$ powers of an element of order $N$, we never need to store more than $\sqrt{q}$ powers of elements of order $q$ simultaneously, where $q = \max\{q_1, q_2, \ldots, q_k\}$.  Again, since memory usage is one of the main drawbacks of Shanks's algorithm, this is a considerable improvement.
 
 +++
 
@@ -457,7 +468,7 @@ N_factorization
 
 :::{important}
 
-We did not take this step into account when counting the number of operations for this algorithm.  As we soon shall see, factoring a large number $N$ can be quite difficult and time consuming.  If that is the case, the prime factors will be large as well, and Pohlig-Hellman might not be the best choice.
+We did not take this step into account when counting the number of operations for this algorithm.  As we soon shall see, factoring a large number $N$ can be quite difficult and time-consuming.  But factoring is hard precisely when $N$ has large prime factors, and in that case Pohlig-Hellman does not help much anyway.
 :::
 
 
@@ -474,7 +485,7 @@ Now, let's take some $h \in \mathbb{F}_p^{\times}$:
 h = Mod(117619616680834488747814058359345855076997576088312309, p)
 ```
 
-Now, we need to find $x$ such that $g^x = h$, following the algorithm.  First, let's initialize a lists to have the solutions for the discrete logs corresponding to each power of a prime and the corresponding moduli:
+Now, we need to find $x$ such that $g^x = h$, following the algorithm.  First, let's initialize lists to have the solutions for the discrete logs corresponding to each power of a prime and the corresponding moduli:
 
 ```{code-cell} ipython3
 y = []
@@ -488,7 +499,7 @@ q, e = N_factorization[0]
 q, e
 ```
 
-We define the elements for each we will solve the discrete log:
+We define the elements for which we will solve the discrete log:
 
 ```{code-cell} ipython3
 NN = N // q^e  # power for g and h (compute it only once!)
@@ -540,7 +551,7 @@ m.append(q^e)
 y, m
 ```
 
-Now we are done, since we ran out of primes.  So, `y` contains the left-sides of the congruences for the CRT, and `m` contains the corresponding moduli.  We solve it using Sage's CRT function:
+Now we are done, since we ran out of primes.  So, `y` contains the right-hand sides of the congruences for the CRT, and `m` contains the corresponding moduli.  We solve it using Sage's CRT function:
 
 ```{code-cell} ipython3
 x = crt(y, m)

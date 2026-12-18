@@ -1,14 +1,15 @@
 ---
 jupytext:
   formats: ipynb,sage:percent,md:myst
+  encoding: '# -*- coding: utf-8 -*-'
   text_representation:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.6
+    jupytext_version: 1.19.7
 kernelspec:
   name: sagemath
-  display_name: passagemath 10.8.13
+  display_name: passagemath 10.8.15
   language: sage
 ---
 
@@ -27,15 +28,15 @@ kernelspec:
 ```
 It is one of the oldest branches of mathematics.  In particular, *prime numbers* (as we will discuss below) have a central role in Number Theory.
 
-For a long time it was an area of with little concrete applications.  [G. H. Hardy](https://en.wikipedia.org/wiki/G._H._Hardy), a very famous number theorist, once called Number Theory "useless".
+For a long time it was an area with few concrete applications.  [G. H. Hardy](https://en.wikipedia.org/wiki/G._H._Hardy), a very famous number theorist, once called Number Theory "useless".
 
 > I have never done anything 'useful'. No discovery of mine has made, or is likely to make, directly or indirectly, for good **or ill**, the least difference to the amenity of the world.
 
 (Emphasis mine.)
 
-But with the advent of computers, Number Theory has found many applications, and one the most notable is cryptography.
+But with the advent of computers, Number Theory has found many applications, and one of the most notable is cryptography.
 
-We will then spend sometime learning some of the basics of Number Theory (with a very concrete and computational approach) before we start with the applications.
+We will then spend some time learning some of the basics of Number Theory (with a very concrete and computational approach) before we start with the applications.
 
 +++
 
@@ -49,9 +50,9 @@ Although we will introduce all the necessary topics in number theory, there are 
 
 2) Niven, Zuckerman, and Montgomery's [An Introduction to the Theory of Numbers](https://www.amazon.com/Introduction-Theory-Numbers-Ivan-Niven/dp/0471625469): a classic and also a great introduction.
 
-3) Kenneth Rosen's [Elementary Number Theory and It's Applications](https://www.pearson.com/en-us/subject-catalog/p/elementary-number-theory/P200000007112/9780135696897): another good introduction.  It also contains applications to cryptography.
+3) Kenneth Rosen's [Elementary Number Theory and Its Applications](https://www.pearson.com/en-us/subject-catalog/p/elementary-number-theory/P200000007112/9780135696897): another good introduction.  It also contains applications to cryptography.
 
-4) Kenneth Ireland and Michael Rosen's [A Classical Introduction to Modern Number Theory](https://link.springer.com/book/10.1007/978-1-4757-2103-4): a more advanced book, but it does start with the basics.  It is very well written and provided many good exercises.
+4) Kenneth Ireland and Michael Rosen's [A Classical Introduction to Modern Number Theory](https://link.springer.com/book/10.1007/978-1-4757-2103-4): a more advanced book, but it does start with the basics.  It is very well written and provides many good exercises.
 
 +++
 
@@ -60,7 +61,7 @@ Although we will introduce all the necessary topics in number theory, there are 
 
 +++
 
-You probably remember long division from school.  You can break an integer as a multiple of another plus some remainder smaller than what you are dividing by.  More precisely:
+You probably remember long division from school.  You can write an integer as a multiple of another plus some remainder smaller than what you are dividing by.  More precisely:
 
 :::{prf:theorem} Long Division
 :label: th-long_division
@@ -73,7 +74,7 @@ Given $a,b \in \mathbb{Z}$, with $b \neq 0$, there is a *unique* pair of integer
 :::{note}
 
 1) Remember that the symbol $\in$ means "*belongs to*".  So $a, b \in \mathbb{Z}$ is saying that $a$ and $b$ belong to the set of integers, i.e., $a$ and $b$ are integers.
-2) Note that $|b|$ above is the *absolute value* of $b$, meaning that if $b$ is non-negative, then $|b|=b$, and if it is negative, then $|b| = -b$, i.e., the "positive version" of $b$.)
+2) Note that $|b|$ above is the *absolute value* of $b$, meaning that if $b$ is non-negative, then $|b|=b$, and if it is negative, then $|b| = -b$, i.e., the "positive version" of $b$.
 :::
 
 +++
@@ -87,7 +88,7 @@ So, $b$ goes into $a$ exactly $q$ times, with a left-over of $r$.
 :::{prf:example}  Long Division
 :nonumber:
 
-What are the quotient and remainder of $183$ when divided by $37$?
+What are the quotient and remainder of $182$ when divided by $37$?
 :::
 
 ```{code-cell} ipython3
@@ -149,7 +150,7 @@ If the dividend $a$ is already less than the divisor $b$, the quotient should be
 positive_long_div(5, 7)
 ```
 
-We should also be able to do the same when the dividend $a$ is negative.  Note that we still want the remainder to be between $0$ and $b-1$ (inclusive in both ends).  In this case, instead of subtracting, we need to *add* $b$ until we get a non-negative number.
+We should also be able to do the same when the dividend $a$ is negative.  Note that we still want the remainder to be between $0$ and $b-1$ (inclusive at both ends).  In this case, instead of subtracting, we need to *add* $b$ until we get a non-negative number.
 
 So, if we were to divide $-182$ by $37$:
 
@@ -167,6 +168,10 @@ a + 3*b
 ```
 
 ```{code-cell} ipython3
+a + 4*b
+```
+
+```{code-cell} ipython3
 a + 5*b
 ```
 
@@ -177,7 +182,7 @@ Since $3$ is our first non-negative number, it is the remainder, and $-5$ (note 
 
 +++
 
-In principle $b$ could also be negative, but let's not bother with that case, as it is rather unusual.  So, lets automate the process for negative and positive dividends in a single function:
+In principle $b$ could also be negative, but let's not bother with that case, as it is rather unusual.  So, let's automate the process for negative and positive dividends in a single function:
 
 ```{code-cell} ipython3
 def long_div(a, b):
@@ -229,7 +234,7 @@ The work above is a good exercise in thinking [algorithmically](https://en.wikip
 -182 // 37, -182 % 37
 ```
 
-In fact, Sage (but not Python) has the function `divmod`:
+In fact, Python (and so also Sage) has the function `divmod`:
 
 ```{code-cell} ipython3
 help(divmod)
@@ -256,7 +261,7 @@ else:  # runs when for loop ended without break!!!!!
 
 ```{important}
 
-Note that `for`-loops in Python/Sage can have an `else` statement.  It runs when the loop runs reaches its end without being manually stopped by the `break` keyword.  (A better name would have been `nobreak` instead of `else`.)
+Note that `for`-loops in Python/Sage can have an `else` statement.  It runs when the loop reaches its end without being manually stopped by the `break` keyword.  (A better name would have been `nobreak` instead of `else`.)
 ```
 
 +++
@@ -277,7 +282,7 @@ If "$b$ divides $a$", we can also say:
 
 :::{attention}
 
-Note that $b / a$ is a *number*, meaning $b$ *divided* by $a$.  On the other hand $b \mid a$ is a *boolean* (i.e. `True` or `False`), meaning $b$ divides $a$.
+Note that $b / a$ is a *number*, meaning $b$ *divided* by $a$.  On the other hand $b \mid a$ is a *boolean* (i.e., `True` or `False`), meaning $b$ divides $a$.
 :::
 
 If we only want to test for divisibility, we can simply use `a % b` in Sage/Python.  If it is zero, then `b` does divide `a`, and if not zero, then `b` does not divide `a`.
@@ -292,7 +297,7 @@ If we only want to test for divisibility, we can simply use `a % b` in Sage/Pyth
 :::{prf:definition} Prime and Composite
 :nonumber:
 
-A positive integer $p$ is *prime* if it is not $1$ and the only positive divisors are $1$ and $p$ itself.  Integers greater than $1$ that are not prime are called *composite*.
+A positive integer $p$ is *prime* if it is not $1$ and its only positive divisors are $1$ and $p$ itself.  Integers greater than $1$ that are not prime are called *composite*.
 :::
 
 :::{note}
@@ -310,12 +315,15 @@ def prime_test(n):
     if it is not.
 
     INPUT:
-    n: number to be test for primality (integer >= 1).
+    n: number to be tested for primality (integer >= 1).
 
     OUTPUT:
     boolean for whether or not n is prime.
     """
-    # we do n = 2 separate
+    # 1 is not prime
+    if n == 1:
+        return False
+    # we do n = 2 separately
     if n == 2:
         return True
     # now, test for divisors
@@ -362,9 +370,9 @@ i.e., $n > n$, which is impossible!  Therefore, we must have that, if $n$ is com
 
 Therefore, we only need to test for divisors up to $\sqrt{n}$.  If none is found up to there, then $n$ must be prime.
 
-So, in our original function, the worst case scenario was that we performed $n-2$ divisions (looking for factors), but with this idea we perform at most $\sqrt{n} - 2$ divisions.
+So, in our original function, the worst case scenario was that we performed $n-2$ divisions (looking for factors), but with this idea we perform at most about $\sqrt{n}$ divisions.
 
-That is a *huge* difference for large numbers.  For instance, for $n = 30{,}000{,}001$, we had to perform $20{,}999{,}999$ divisions, since it was prime.  With this idea, we perform only $5{,}475$!
+That is a *huge* difference for large numbers.  For instance, for $n = 30{,}000{,}001$, we had to perform $29{,}999{,}999$ divisions, since it was prime.  With this idea, we perform only $5{,}476$!
 
 Let's implement and compare!
 
@@ -375,12 +383,15 @@ def prime_test_2(n):
     if it is not.
 
     INPUT:
-    n: number to be test for primality (integer >= 1).
+    n: number to be tested for primality (integer >= 1).
 
     OUTPUT:
     boolean for whether or not n is prime.
     """
-    # we do n = 2 separate
+    # 1 is not prime
+    if n == 1:
+        return False
+    # we do n = 2 separately
     if n == 2:
         return True
     # now, test for divisors
@@ -409,7 +420,7 @@ This very simple idea gave a huge improvement, but required some mathematical kn
 
 Let's see if we can improve the previous algorithm.  A very natural idea, which we would likely do when checking for primality by hand, is to only check divisibility by $2$ and then skip all other even numbers.  After all if $2$ does not divide a number, no other even number will.  This would cut the time (in worst case scenarios, i.e., when the number *is* prime) in *half*!
 
-But them, similarly, after we check if the number is divisible by $3$, we do not need to check any other multiples of $3$, further cutting the time in *one third*!
+But then, similarly, after we check if the number is divisible by $3$, we do not need to check any other multiples of $3$, further cutting the time to about *two thirds*!
 
 And then we do the same for $5$.  (No need for $4$, since it is even.)  Then $7$.  (Six is also even.)  Then $11$. (Eight and $10$ are even and $9$ is divisible by $3$.)  And so on...
 
@@ -419,13 +430,13 @@ But wait, we don't know which numbers are prime yet.  (That's exactly what we ar
 
 +++
 
-The [Sieve of Eratosthenes](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes) offers a solution that uses this natural idea!  It is a bit more memory intensive, since we have store (more or less) all numbers up to the one we want to test in memory.  But, at the end, it does not only check if the number itself is prime: it gives us *all* primes *up to* that number!
+The [Sieve of Eratosthenes](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes) offers a solution that uses this natural idea!  It is a bit more memory intensive, since we have to store (more or less) all numbers up to the one we want to test in memory.  But, at the end, it does not only check if the number itself is prime: it gives us *all* primes *up to* that number!
 
 Let's see how it works.
 
 +++
 
-Suppose we want to know if $101$ is prime.  We start with a list of all integer between $2$ and $101$ both inclusive:
+Suppose we want to know if $101$ is prime.  We start with a list of all integers between $2$ and $101$ both inclusive:
 
 ```{math}
 \begin{array}{rrrrrrrrrr}
@@ -482,7 +493,11 @@ Then, we are sure that the next non-crossed out element is also prime, in this c
 
 +++
 
-Now we repeat!  The next non-crossed out element, namely $5$ is prime, and we cross out all its multiples:
+But note that when we reach a prime, say $p$, which would be the next uncrossed number, instead of then crossing out all multiples $k \cdot p$, for $k \geq 2$, we in fact can start with $p^2$ (i.e., with $k=p$), as if $1< k < p$, then $k$ itself is divisible by some smaller prime, and hence $k \cdot p$ would already have been crossed out!  This can also save a reasonable amount of time in the computations, especially when we reach large numbers.
+
++++
+
+Now we repeat!  The next non-crossed out element, namely $5$ is prime, and we cross out all its multiples, starting at $5^2 = 25$:
 
 ```{math}
 \begin{array}{rrrrrrrrrr}
@@ -520,7 +535,7 @@ Then repeat for $7$:
 
 +++
 
-But now, the next non-crossed out number is $11$ which is larger than $\sqrt{101}$ and we can stop!  *Every* non-crossed out element is actually prime:
+But now, the next non-crossed out number is $11$ which is larger than $\sqrt{101}$ and we can stop!  (Note that indeed we could not cross anything again, as we would have to start crossing out $11^2=121$, which is not in our list.)  *Every* non-crossed out element is actually prime:
 
 ```{math}
 \begin{array}{rrrrrrrrrr}
@@ -557,7 +572,7 @@ def prime_sieve(maxn):
     Given an integer maxn, returns a list of all primes up to (and possibly including) maxn.
 
     INPUT:
-    maxn: the uppder bound for our list of primes.
+    maxn: the upper bound for our list of primes.
 
     OUTPUT:
     A list of all primes up to (and possibly including) maxn.
@@ -568,7 +583,7 @@ def prime_sieve(maxn):
     p = 2  # we start with 2
     while p <= last_to_try:
         # mark multiples of p as not prime
-        for j in range(2 * p, maxn + 1, p):
+        for j in range(p^2, maxn + 1, p):
             prime_dict[j] = False
         # move on to the next prime
         p += 1
@@ -623,13 +638,13 @@ test_1 == test_2
 
 +++
 
-Given two integers $a$, $b$, the *greatest common divisor (GCD)* of $a$ and $b$, denoted by either $\gcd(a, b)$ or simply $(a, b)$ (when it is clear that is not simply an ordered pair) is the greatest positive integer that divides both $a$ and $b$.
+Given two integers $a$, $b$, the *greatest common divisor (GCD)* of $a$ and $b$, denoted by either $\gcd(a, b)$ or simply $(a, b)$ (when it is clear that it is not simply an ordered pair) is the greatest positive integer that divides both $a$ and $b$.
 
 :::{prf:property} Properties of the GCD
 :label: pr-gcd
 
 
-1) Since $1$ divides any integer $a$ (since $a = 1 \cdot a$, and $a$ is an integer), we have that $\boxed{\gcd(1, a) = 1}$ for any integer $a$.
+1) Since $1$ divides any integer $a$ (as $a = 1 \cdot a$, and $a$ is an integer), we have that $\boxed{\gcd(1, a) = 1}$ for any integer $a$.
 2) Any integer $a$ divides $0$, since $0 = a \cdot 0$ (and $0$ is an integer).  So, if $a$ is a **positive** integer, then $\boxed{\gcd(a, 0)=a}$.
 3) Signs do not affect divisibility: if $a \mid b$, then $-a \mid b$, $a \mid -b$ and $-a \mid -b$, and so $\boxed{\gcd(a, b) = \gcd(|a|, |b|)}$.
 4) If $a$ and $b$ are **positive**, and $a \mid b$, then $\gcd(a, b) = a$.
@@ -648,7 +663,7 @@ Given two integers $a$, $b$, the *greatest common divisor (GCD)* of $a$ and $b$,
 We say that two integers are *relatively prime* if their GCD is $1$.
 :::
 
-The following result about GCD is quite useful, but not as simple as the ones above.  One can prove it using {prf:ref}`Bezout's Lemma <lm-bezout>` or {prf:ref}`Prime Factorization <th-fta>` below.
+The following result about GCD is quite useful, but not as simple as the ones above.  One can prove it using {prf:ref}`Bézout's Lemma <lm-bezout>` or {prf:ref}`Prime Factorization <th-fta>` below.
 
 :::{prf:proposition}
 :label: pr-rp_div
@@ -656,7 +671,7 @@ The following result about GCD is quite useful, but not as simple as the ones ab
 Suppose that $a \mid c$ and $b \mid c$.  If $a$ and $b$ are relatively prime, i.e., if $\gcd(a, b)=1$, then we also have that $ab \mid c$.
 :::
 
-This is certainly not necessarily the case if $a$ and $b$ are not relatively prime.  For instance $6$ and $9$ both divide $18$, but $6 \cdot 9 = 36$ clearly does not.
+This is certainly not necessarily the case if $a$ and $b$ are not relatively prime.  For instance $6$ and $9$ both divide $18$, but $6 \cdot 9 = 54$ clearly does not.
 
 +++
 
@@ -689,7 +704,7 @@ But we can greatly improve it! Since we are interested in the *largest* common d
 2) Does $11$ divide both $12$ and $15$?  No, so we go to the next number.
 3) Does $10$ divide both $12$ and $15$?  No, so we go to the next number.
 
-When do we stop?  When we find a common divisor!  This will automatically be the GCD.  So, in this case, we perform $18$ divisions instead of $22$.  In some other cases, we can perform a single one.  For instance, in computing $\gcd(1{,}000{,}000, 2{,}000{,}000)$ we perform a single division, instead of $999{,}999$!
+When do we stop?  When we find a common divisor!  This will automatically be the GCD.  So, in this case, we perform $14$ divisions instead of $18$.  (For each number $k$ between $1$ and $12$, we perform at least one division.  If $k \nmid 12$, we try the next number.  If it does, we check if $k \mid 15$.)  In some other cases, we can perform only two.  For instance, in computing $\gcd(1{,}000{,}000, 2{,}000{,}000)$ we perform two divisions, instead of at least $1{,}000{,}000$!
 
 +++
 
@@ -697,6 +712,7 @@ But, there is a much more efficient way of doing it!
 
 +++
 
+(sec-ea)=
 ## The Euclidean Algorithm
 
 +++
@@ -719,7 +735,7 @@ Here is a quick idea of why that is true: say $d \mid a, b$.  Then $a/d$ and $b/
 \frac{b - a}{d} = \frac{b}{d} - \frac{a}{d},
 ```
 
-a difference of integers, and so an integers as well, and hence $d \mid (b -a)$.
+a difference of integers, and so an integer as well, and hence $d \mid (b - a)$.
 
 And, if $d \mid a, (b-a)$, then $a/d$ and $(b-a)/d$ are both integers, and thus
 
@@ -792,9 +808,9 @@ This already works well, but note that by repeating the idea:
 ```{math}
 \gcd(a, b) = \gcd(a, b-a) = \gcd(a, b - 2a) = \gcd(a, b - 3a) = \cdots
 ```
-Hence, when we had $\gcd(12, 3)$ we could subract $4 \cdot 3 = 12$ form $12$ to get $\gcd(0, 3) = 3$ above.
+Hence, when we had $\gcd(12, 3)$ we could subtract $4 \cdot 3 = 12$ from $12$ to get $\gcd(0, 3) = 3$ above.
 
-More generally, if we do the long division $a = bq + r$ (with $0 \leq r \leq b$), then
+More generally, if we do the long division $a = bq + r$ (with $0 \leq r < b$), then
 ```{math}
 \gcd(a, b) = \gcd(a - qb, b) = \gcd(r, b)  \quad \text{and $r < b$}.
 ```
@@ -813,7 +829,7 @@ Let's apply this same idea to the steps above:
 
 +++
 
-This is more efficient!  This process above it called the **Euclidean Algorithm**.  Here are the steps.
+This is more efficient!  This process above is called the **Euclidean Algorithm** (after [Euclid](https://en.wikipedia.org/wiki/Euclid)).  Here are the steps.
 
 ```{prf:algorithm} Euclidean Algorithm
 :label: alg-ea
@@ -831,9 +847,9 @@ So, we have a series of long divisions, until we get a remainder of $0$:
 \gcd(a,b): && a &= b \cdot q_1 + r_1 && (0< r_1 < b) \\
 \gcd(b,r_1): && b &= r_1 \cdot q_2 + r_2 && (0< r_2 < r_1) \\
 \gcd(r_1,r_2): && r_1 &= r_2 \cdot q_3 + r_3 && (0 < r_3 < r_2) \\
-\gcd(r_3,r_3): && r_2 &= r_3 \cdot q_4 + r_4 && (0 < r_4 < r_3) \\
+\gcd(r_2,r_3): && r_2 &= r_3 \cdot q_4 + r_4 && (0 < r_4 < r_3) \\
  && &\;\; \vdots \\
-\gcd(r_{n-2},r_{n-1}): && r_{n-2} &= r_{n-1} \cdot q_n + \boxed{r_n} \leftarrow \text{GCD} && (0 < r_n < r_2) \\
+\gcd(r_{n-2},r_{n-1}): && r_{n-2} &= r_{n-1} \cdot q_n + \boxed{r_n} \leftarrow \text{GCD} && (0 < r_n < r_{n-1}) \\
 \gcd(r_{n-1}, r_n): &&  r_{n-1} &= r_n \cdot q_{n+1} + {\color{red} 0}
 \end{align*}
 ```
@@ -846,7 +862,7 @@ So, let's do another example: $\gcd(1{,}027, 349)$:
 1027 % 349  # remember that '%' gives the remainder
 ```
 
-So, the remainder is $329$.  The next divide the smaller number ($349$) by this remainder:
+So, the remainder is $329$.  Next, divide the smaller number ($349$) by this remainder:
 
 ```{code-cell} ipython3
 349 % 329
@@ -890,7 +906,7 @@ In your [homework](#sec-hw1) you will automate this process, i.e., implement the
 
 +++
 
-With some (relatively simple) math, one can prove that if the  sequence of remainder is $r_1$, $r_2$, $r_3$, ..., then
+With some (relatively simple) math, one can prove that if the sequence of remainders is $r_1$, $r_2$, $r_3$, ..., then
 ```{math}
 r_{i+2} < \frac{r_i}{2}, \quad \text{for $i=0,1,2, \ldots$}
 ```
@@ -914,7 +930,7 @@ This means that $r_{2k} < \dfrac{b}{2^k}$.  Since $2^k$ grows very fast as $k$ i
 ```{math}
 \text{number of long divisions} < 2 \log_2(b) + 2,
 ```
-where, again, $b$ is the smallest between $a$ and $b$.
+where, again, $b$ is the smaller of $a$ and $b$.
 
 :::{note}
 
@@ -938,7 +954,7 @@ To illustrate that this is not much at all, if $b = 1{,}000{,}000$, we need to p
 2 * floor(log(10^6, 2)) + 2
 ```
 
-So, at most $40$!  And, most of the time, it will be considerably less!  To illustrate, using Sage's own function, which does use the Euclidean Algorithm:
+So, at most $40$!  And, most of the time, it will be considerably less!  To illustrate, using Sage's own function, which uses an improved version of the Euclidean Algorithm:
 
 ```{code-cell} ipython3
 %%time
@@ -951,7 +967,7 @@ gcd(76497326597236475295264957264957246971641974697326592743619743, 894350982820
 
 Here is a result that will be quite important to us:
 
-:::{prf:lemma} Bezout's Lemma
+:::{prf:lemma} Bézout's Lemma
 :label: lm-bezout
 
 
@@ -962,7 +978,7 @@ Let $a$ and $b$ be positive integers.  Then, there are integers $u$ and $v$ (may
 :::
 
 
-Let's illustrate it with same examples.
+Let's illustrate it with some examples.
 
 We had the $\gcd(12, 15) = 3$, and
 ```{math}
@@ -1002,7 +1018,7 @@ For example:
 \begin{align*}
 3 &= 12 \cdot (-1) + 15 \cdot 1 && \text{($u=-1$, $v=1$)} \\
 &= 12 \cdot 4 + 15 \cdot (-3) && \text{($u=4$, $v=-3$)} \\
-&= 12 \cdot -6 + 15 \cdot 5 && \text{($u=-6$, $v=5$)}.
+&= 12 \cdot (-6) + 15 \cdot 5 && \text{($u=-6$, $v=5$)}.
 \end{align*}
 ```
 
@@ -1015,10 +1031,10 @@ So,
 ```{math}
 \begin{align*}
 u &= -1 + 5k, \\
-v &= 1 + 4k,
+v &= 1 - 4k,
 \end{align*}
 ```
-work (for $a=15$ and $b=12$) for *any* integer $k$!
+work (for $a=12$ and $b=15$) for *any* integer $k$!
 
 +++
 
@@ -1045,7 +1061,7 @@ Here is how we can do it: start with the trivial equalities:
 
 +++
 
-Now, we will perform the Euclidean Algorithm described above: we do the long division $149 = 48 \cdot 3 + 15$.  Then we subtract $149 - 3 \cdot 48$, but we will do it with *the whole equations* above:
+Now, we will perform the Euclidean Algorithm described above: we do the long division $159 = 48 \cdot 3 + 15$.  Then we subtract $159 - 3 \cdot 48$, but we will do it with *the whole equations* above:
 
 +++
 
@@ -1056,7 +1072,7 @@ Now, we will perform the Euclidean Algorithm described above: we do the long div
 &=(159 \cdot 1 + 48 \cdot 0) - (3 \cdot 159 \cdot 0 +  3 \cdot 48 \cdot 1) \\
 &=(159 \cdot 1 + 48 \cdot 0) - (159 \cdot (3 \cdot 0) + 48 \cdot (3 \cdot 1)) \\
 &= 159 \cdot (1 - 3 \cdot 0) + 48 \cdot (0 - 3 \cdot 1) \\
-& 159 \cdot \boxed{1} + 48 \cdot \boxed{-3}
+&= 159 \cdot \boxed{1} + 48 \cdot \boxed{-3}
 \end{align*}
 ```
 
@@ -1114,7 +1130,7 @@ So, now our two equations are:
 \end{array}
 ```
 
-Next $15 = 3 \cdot 5 + 0$, so we know that $\gcd(149, 49) = 3$ and our last equation gives us $u$ and $v$:
+Next $15 = 3 \cdot 5 + 0$, so we know that $\gcd(159, 48) = 3$ and our last equation gives us $u$ and $v$:
 
 ```{math}
 \underbrace{3}_{=\gcd(159, 48)} = 159 \cdot  {\color{red} \underbrace{(-3)}_{=u}} +  48 \cdot {\color{blue} \underbrace{10}_{=v}}.
@@ -1124,7 +1140,7 @@ These are the same $u$ and $v$ we've checked above!
 
 +++
 
-Let's do this now with the help of Sage for our computations.  Let's try to find $u$ and $v$ so that $\gcd(1{,}027, 349) = 1{,}027 \cdot u + 349 \cdot v$.
+Let's do this now with the help of Sage for our computations.  Let's try to find $u$ and $v$ so that $\gcd(1{,}037, 349) = 1{,}037 \cdot u + 349 \cdot v$.
 
 Now, we always deal with two equations, so we will use `x` and `y` for the numbers on the left side, and `u1` and `v1` for the first equation and `u2` and `v2` for the second.  When we start, we always have `u1 = 1` and `v1 = 0` and `u2 = 0` and `v2 = 1`:
 
@@ -1159,12 +1175,12 @@ x, y
 
 :::{important}
 
-Here is very important that we use the "double assignment", or we would need an intermediate variable!
+Here it is very important that we use the "double assignment", or we would need an intermediate variable!
 :::
 
 +++
 
-We also need the new `u`'s' and `v`'s.  But the new `u1` and `v1` are just the old `u2` and `v2` and the new `u2` and `v2` are simply the `u1 - q * u_2` and `v1 - q * v_2`:
+We also need the new `u`'s and `v`'s.  But the new `u1` and `v1` are just the old `u2` and `v2` and the new `u2` and `v2` are simply the `u1 - q * u2` and `v1 - q * v2`:
 
 ```{code-cell} ipython3
 u1, v1, u2, v2 = u2, v2, (u1 - q * u2), (v1 - q * v2)
@@ -1238,7 +1254,7 @@ We have:
 ```{math}
 \begin{array}{rcrclcrcl}
 \underbrace{9}_x & = & 1{,}037 & \cdot & {\color{red} \underbrace{34}_{u_1}} & + & 349 & \cdot & {\color{blue} \underbrace{(-101)}_{v_1}} \\
-\underbrace{1}_y & = & 1{,}037 & \cdot & {\color{red} \underbrace{(-35)}_{u_1}} & + & 349 & \cdot & {\color{blue} \underbrace{104}_{v_1}}
+\underbrace{1}_y & = & 1{,}037 & \cdot & {\color{red} \underbrace{(-35)}_{u_2}} & + & 349 & \cdot & {\color{blue} \underbrace{104}_{v_2}}
 \end{array}
 ```
 
@@ -1392,7 +1408,7 @@ Of course, Sage has its own function for this, `xgcd`:
 xgcd(1037, 349)
 ```
 
-This tells us that the GCD is $1$, $u=-35$, and $v=104$, the same we've found above.
+This tells us that the GCD is $1$, $u=-35$, and $v=104$, the same as we found above.
 
 +++
 
@@ -1400,7 +1416,7 @@ This tells us that the GCD is $1$, $u=-35$, and $v=104$, the same we've found ab
 
 +++
 
-As we've seen above, the $u$ and $v$ from Bezout's Lemma are not unique.  But, we actually know how to find *all* solutions!
+As we've seen above, the $u$ and $v$ from Bézout's Lemma are not unique.  But, we actually know how to find *all* solutions!
 
 :::{prf:theorem}
 :label: pr-bezout_mult_sol
@@ -1426,7 +1442,7 @@ for some integer $k$.
 
 :::{note}
 
-1) The same integer $k$ must be use for both $u$ and $v$.
+1) The same integer $k$ must be used for both $u$ and $v$.
 2) Note that $b/d$ and $a/d$ are both *integers* since $d$ is a common divisor.
 3) Note that the signs are different for $u$ and $v$.
 :::
@@ -1495,7 +1511,7 @@ a u + b v &= a \left(u_0 +  k \cdot \frac{b}{d}\right) + b \left( v_0 - k \cdot 
 
 +++
 
-On the other hand, the theorems tells us more!  We've just checked that if $u_0$ and $v_0$ give us the GCD, then so do
+On the other hand, the theorem tells us more!  We've just checked that if $u_0$ and $v_0$ give us the GCD, then so do
 
 ```{math}
 \begin{align*}
@@ -1506,11 +1522,11 @@ v &= v_0 - k \cdot \frac{a}{d}
 
 But the theorem tells us that those are *all* the solutions, i.e., every single solution can be obtained by choosing some integer $k$ for the formula.
 
-It is not too hard the check that this is true with some algebra, but let's just do a computer check instead.  Note that if $au + bv = d$ with $u$ and $v$ integers, then
+It is not too hard to check that this is true with some algebra, but let's just do a computer check instead.  Note that if $au + bv = d$ with $u$ and $v$ integers, then
 ```{math}
 v = \frac{d - au}{b} \in \mathbb{Z},
 ```
-so $b \mid (d - au)$.  So, to search for solutions, we try integers $u$ in some range, and if $b \mid (d-au)$, then the formula above would gives us $v$.
+so $b \mid (d - au)$.  So, to search for solutions, we try integers $u$ in some range, and if $b \mid (d-au)$, then the formula above would give us $v$.
 
 ```{code-cell} ipython3
 max_number = 10^4  # max size of a and b
@@ -1546,9 +1562,9 @@ for _ in range(repetitions):
         print(f"{a = }, {b = }, {d = }, {u0 = }, {v0 = }.")
 
         # does the formula miss solutions?
-        print(f"Solutions found, but not with the in formula:\n {found_solutions - formula_solutions}\n\n")
+        print(f"Solutions found, but not from the formula:\n {found_solutions - formula_solutions}\n\n")
 
-        # does the formula gives solutions we did not found?
+        # does the formula give solutions we did not find?
         print(f"Solutions from the formula, but not found:\n {formula_solutions - found_solutions}")
         break
 else:  # no break
@@ -1559,7 +1575,7 @@ else:  # no break
 
 +++
 
-Often we want a specific solution $u$ and $v$.  Say that want the *smallest* positive $u$.
+Often we want a specific solution $u$ and $v$.  Say that we want the *smallest* positive $u$.
 
 For instance, $\gcd(293, 58) = 1$ and
 
@@ -1578,7 +1594,7 @@ d
 d == a * u0 + b * v0
 ```
 
-The previous theorem tells us that we if *add* (since $u_0$ is negative) $b/d = 58$ (an *integer*!) to $u_0$ and subtract $a/d = 293$ to $v_0$, we will have another solution!  (Here we are assuming that $a$ and $b$ are *positive*!)
+The previous theorem tells us that if we *add* (since $u_0$ is negative) $b/d = 58$ (an *integer*!) to $u_0$ and subtract $a/d = 293$ from $v_0$, we will have another solution!  (Here we are assuming that $a$ and $b$ are *positive*!)
 
 ```{code-cell} ipython3
 # initialize
@@ -1625,7 +1641,7 @@ u0, v0 = 155, -783
 d == a * u0 + b * v0
 ```
 
-In this case we *subtract* $b / d$ from $u_0$ and *add* $a / d$ to $v_0$ until we get a negative $u$.  At that point we went one step to far.  So, we add $b / d$ from $u_0$ and subtract $a / d$ to $v_0$ to get our solution.  Let's see it in practice:
+In this case we *subtract* $b / d$ from $u_0$ and *add* $a / d$ to $v_0$ until we get a negative $u$.  At that point we went one step too far.  So, we add $b / d$ to $u$ and subtract $a / d$ from $v$ to get our solution.  Let's see it in practice:
 
 ```{code-cell} ipython3
 # initialize
@@ -1696,14 +1712,14 @@ If $p$ is a prime and $p \mid a \cdot b$, then either $p \mid a$ or $p \mid b$ (
 More generally, if $p \mid a_1 \cdot a_2 \cdots a_k$, then $p$ divides (at least) one of the $a_i$'s in the product.
 :::
 
-This a defining property of primes and shows how they are *indivisible parts* of integers: if $p$ is a part of $a \cdot b$, then it is a part of either $a$ or $b$.  We cannot "create" $p$ from other parts from $a$ and $b$.  For composite numbers, this can certainly happen.  For example $6 \mid 9 \cdot 10 = 90$  (as $90 = 6 \cdot 15$), but $6 \mid 9$ and $6 \nmid 15$.  In this case we are "making" $6$ from a factor of $2$ from $10$ and a factor of $3$ from $9$.
+This is a defining property of primes and shows how they are *indivisible parts* of integers: if $p$ is a part of $a \cdot b$, then it is a part of either $a$ or $b$.  We cannot "create" $p$ from other parts from $a$ and $b$.  For composite numbers, this can certainly happen.  For example $6 \mid 9 \cdot 10 = 90$  (as $90 = 6 \cdot 15$), but $6 \nmid 9$ and $6 \nmid 10$.  In this case we are "making" $6$ from a factor of $2$ from $10$ and a factor of $3$ from $9$.
 
-We can prove it using {prf:ref}`Bezout's Lemma <lm-bezout>`:
+We can prove it using {prf:ref}`Bézout's Lemma <lm-bezout>`:
 
 :::{prf:proof}
 Suppose that $p \mid a \cdot b$, but $p \nmid a$.  We then need to show that $p \mid b$.
 
-Since $p \nmid a$, we have that $\gcd(a, p) = 1$, and by Bezout's Lemma, there are integers $u$ and $v$ such that 
+Since $p \nmid a$, we have that $\gcd(a, p) = 1$, and by Bézout's Lemma, there are integers $u$ and $v$ such that
 ```{math}
 1 = ua + vp.
 ```
@@ -1724,9 +1740,9 @@ With {prf:ref}`Euclid's Lemma <lm-euclid>` one can prove an important fact about
 :label: th-fta
 
 
-Let $n$ be an integers greater than or equal to $2$.  Then, there are primes $p_1 < p_2 < \cdots < p_k$, for some $k \geq 1$ and *positive* integers $e_1, e_2, \ldots, e_k$ such that
+Let $n$ be an integer greater than or equal to $2$.  Then, there are primes $p_1 < p_2 < \cdots < p_k$, for some $k \geq 1$ and *positive* integers $e_1, e_2, \ldots, e_k$ such that
 ```{math}
-n = p_1^{e_1} \cdot  p_2^{e_2} \cdots  \cdot p_k^{e_k}.
+n = p_1^{e_1} \cdot  p_2^{e_2} \cdots p_k^{e_k}.
 ```
 Moreover, this representation is *unique*!
 :::
@@ -1743,7 +1759,7 @@ For example,
 
 Hence, prime numbers are the *(indivisible) building blocks* for integers.
 
-It is not too hard to prove this theorem, but we will skip for the sake of brevity.  Instead, we will illustrate it with direct computations, e.g., writing a function to compute the factorization of a given integer.
+It is not too hard to prove this theorem, but we will skip it for the sake of brevity.  Instead, we will illustrate it with direct computations, e.g., writing a function to compute the factorization of a given integer.
 
 :::{admonition} Homework
 :class: note
@@ -1766,17 +1782,39 @@ You might remember from school how to compute GCDs using prime factorization.  A
 
 +++
 
+The following theorem is a well-known fact:
+
+:::{prf:theorem}
+:label: th-infprimes
+
+There are infinitely many primes.
+:::
+
+:::{prf:proof}
+This proof also goes back to Euclid.  Suppose we have only finitely many primes, say $N$ primes in total.  Let all these primes then be denoted $p_1$ to $p_N$.  Let then $m = p_1 p_2 \cdots p_N + 1$.  Since $m>1$, by the {prf:ref}`Fundamental Theorem of Arithmetic <th-fta>`, we have that $m$ is divisible by some prime, say $p_i$ (where $p_i$ is a prime appearing in the factorization of $m$).  This means that $m / p_i$ is an integer.  But
+```{math}
+\begin{align*}
+\frac{m}{p_i} &= \frac{p_1 p_2 \cdots p_N + 1}{p_i} \\
+&= \frac{p_1 p_2 \cdots p_N}{p_i} + \frac{1}{p_i} \\
+&= p_1 p_2 \cdots p_{i-1} p_{i+1} \cdots p_N + \frac{1}{p_i}.
+\end{align*}
+```
+Clearly the first of those summands is an integer, and hence has no decimals, while the second is clearly not an integer, and hence *does* have decimals.  Adding those will result in a number *with* decimals, and hence, not an integer.  But that contradicts the fact that $m/p_i$ *is* an integer (as observed above).  This contradiction comes from the fact we assumed that there were finitely many primes.  Since we do not have contradictions in mathematics, this assumption must be *false*, i.e., there must be infinitely many primes.
+:::
+
++++
+
 ## Integers vs Real Numbers
 
 +++
 
-At first glance, it seems that since the integers are simpler than real numbers, problems involving integers should be easier than problems involving real numbers, but in fact, the opposite is true.  In fact, the real numbers were created to "make things easier", e.g., to add solutions to equations that do not have solutions with integers (or rational numbers), like $x^2 = 2$.
+At first glance, it seems that since the integers are simpler than real numbers, problems involving integers should be easier than problems involving real numbers, but the opposite is true.  In fact, the real numbers were created to "make things easier", e.g., to add solutions to equations that do not have solutions with integers (or rational numbers), like $x^2 = 2$.
 
 As another example, consider finding all *real* solutions of
 ```{math}
 x^2 + y^2 = z^2.
 ```
-That is relatively easy: if $z=0$, we only have the solution $(0,0,0)$.  If not, can divide by $z^2$ and get
+That is relatively easy: if $z=0$, we only have the solution $(0,0,0)$.  If not, we can divide by $z^2$ and get
 ```{math}
 \left(\frac{x}{z}\right)^2 + \left(\frac{y}{z}\right)^2 = 1,
 ```
@@ -1788,7 +1826,7 @@ Therefore, all solutions are then $(z \cos(\theta), z \sin(\theta), z)$ for all 
 
 +++
 
-But how about if we want $x$, $y$, and $z$ be integers?  We can still solve this problem, but it is a lot harder!  We can spot some easy ones, like $(3k, 4k, 5k)$ for all integers $k$, but it requires some clear ideas to find them all, like we easily did for real numbers.
+But how about if we want $x$, $y$, and $z$ be integers?  We can still solve this problem, but it is a lot harder!  We can spot some easy ones, like $(3k, 4k, 5k)$ for all integers $k$, but it requires some clever ideas to find them all, like we easily did for real numbers.
 
 Below, we illustrate other problems involving integers that are easy to state and understand but that are still quite difficult.
 
@@ -1811,7 +1849,7 @@ A conjecture is a statement believed to be true, but not proven to be true.  In 
 Every *even* integer greater than or equal to four is a sum of two prime numbers.
 :::
 
-For instance, $18 = 3 + 5$, or $60 = 7 + 53$.
+For instance, $18 = 5 + 13$, or $60 = 7 + 53$.
 
 Let's write a function that given an integer $n \geq 4$, outputs two primes that add to it, or if there is no such pair, prints a message saying that such pair does not exist.
 
@@ -1830,7 +1868,7 @@ def goldbach(n):
     while not is_prime(n - p) and p <= n / 2:  # NOTE THE n / 2!
         p = next_prime(p)
     if p > n / 2:
-        print(f"{n} is a counter example!")  # not going to happen!!!
+        print(f"{n} is a counterexample!")  # not going to happen!!!
         return None
 
     # print(f"{n} = {p} + {n - p}")
@@ -1867,12 +1905,12 @@ For example, $11$ and $13$ are twin primes, and $101$ and $103$ are as well.
 There are infinitely many pairs of twin primes.  In other words, given any integer $N$ (no matter how large), there is a prime $p \geq N$ such that $p + 2$ is also prime.
 :::
 
-So, let's write a function that, given $N$, finds a pair of twin primes with the smaller at least $N$.  Here we use the Sage's handy function `next_prime`.
+So, let's write a function that, given $N$, finds a pair of twin primes with the smaller one greater than $N$.  Here we use Sage's handy function `next_prime`.
 
 ```{code-cell} ipython3
 def twin_test(N):
     """
-    Given N, finds a pair of twin primes larger than n.
+    Given N, finds a pair of twin primes with the smaller one greater than N.
     """
     p = next_prime(N)
     while not is_prime(p + 2):

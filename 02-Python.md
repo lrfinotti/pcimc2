@@ -5,10 +5,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.6
+    jupytext_version: 1.19.7
 kernelspec:
   name: sagemath
-  display_name: passagemath 10.8.13
+  display_name: passagemath 10.8.15
   language: sage
 ---
 
@@ -26,7 +26,7 @@ But before we start our discussion of Sage and Python, we need to talk about [*J
 
 +++
 
-We will use [Jupyter Notebooks](https://jupyter.org/) in this course for our classes, computations, and homework.  In fact, what you are reading now either *is* a Jupyter notebook or was created with one!  If the latter, we recommend you download the corresponding notebook so that you can edit it and test it.  Moreover, the homework from this book is done with Jupyter notebooks, so it is important to familiarize yourself with it.
+We will use [Jupyter Notebooks](https://jupyter.org/) in this course for our classes, computations, and homework.  In fact, what you are reading now either *is* a Jupyter notebook or was created with one!  If the latter, we recommend you download the corresponding notebook so that you can edit it and test it.  Moreover, the homework from this book is done with Jupyter notebooks, so it is important to familiarize yourself with them.
 
 ```{important}
 
@@ -53,15 +53,15 @@ print("Hello world!")
 
 **Text cells:** Text cells are formatted with [Markdown](https://daringfireball.net/projects/markdown/), which provides a quick syntax to format text.  [Markdown Guide](https://www.markdownguide.org/) is one of the many possible references to get started with Markdown.
 
-To edit a text cell, you need to double click on it.  (You will then see the markdown code.)  When done, you run it, like a code cell, with `Shift + Enter/Return`, to format the text.
+To edit a text cell, you need to double-click on it.  (You will then see the markdown code.)  When done, you run it, like a code cell, with `Shift + Enter/Return`, to format the text.
 
-Note that the notebooks associated to this book use [MyST](https://mystmd.org/), which is an extension of Markdown, providing extra formatting options.  To read these properly within Jupyter, you might need to install [jupyterlab_myst](https://github.com/jupyter-book/jupyterlab-myst).  You can install it in Python with:
+Note that the notebooks associated with this book use [MyST](https://mystmd.org/), which is an extension of Markdown, providing extra formatting options.  To read these properly within Jupyter, you might need to install [jupyterlab_myst](https://github.com/jupyter-book/jupyterlab-myst).  You can install it in Python with:
 
 ```
 pip install jupyterlab_myst
 ```
 
-In Sage you can install it with the following command (run in a terminal, like Windows' [Power Shell](https://learn.microsoft.com/en-us/powershell/scripting/overview?view=powershell-7.5) or [Mac Terminal](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac)):
+In Sage you can install it with the following command (run in a terminal, like Windows' [PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/overview?view=powershell-7.5) or [Mac Terminal](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac)):
 
 ```
 sage --pip install jupyterlab_myst
@@ -69,23 +69,23 @@ sage --pip install jupyterlab_myst
 
 +++
 
-**Switching cell types:** By default new cells are code cells.  To convert to a text cell, you can click on the *Code* drop down box on the of the notebook and select *Markdown*.
+**Switching cell types:** By default new cells are code cells.  To convert to a text cell, you can click on the *Code* drop-down box at the top of the notebook and select *Markdown*.
 
-Alternatively, you can click on the left of cell and press `m` (lower case `M`).  It will convert it to a text/markdown cell.  Pressing `y` will convert back to a code cell.
+Alternatively, you can click on the left of a cell and press `m` (lower case `M`).  It will convert it to a text/markdown cell.  Pressing `y` will convert back to a code cell.
 
 +++
 
 **Edit and Command modes:** The *current (or selected) cell* has a blue mark on its left.  And a cell has two modes: *Edit Mode*, and *Command Mode*.  In edit mode, well, you can edit the cell.  You should see the cursor inside the cell and you can start typing in it.
 
-For a code cell, you just need to click inside it to enter edit mode.  For a text cell, you need to double click on it to enter edit mode.
+For a code cell, you just need to click inside it to enter edit mode.  For a text cell, you need to double-click on it to enter edit mode.
 
-Clicking on the left of a cell will make it enter command mode.  But, if it is a text cell, it will not format the markdown code.  So, you can run it first, and then click on cell itself to select it.
+Clicking on the left of a cell will make it enter command mode.  But, if it is a text cell, it will not format the markdown code.  So, you can run it first, and then click on the cell itself to select it.
 
-**Keyboard shortcuts:** If you plan to use Jupyter notebooks a lot, I strongly recommend you learn some keyboard shortcuts.  [Chetography](https://cheatography.com/) has a nice [shortcut cheatsheet](https://cheatography.com/weidadeyue/cheat-sheets/jupyter-notebook/).
+**Keyboard shortcuts:** If you plan to use Jupyter notebooks a lot, I strongly recommend you learn some keyboard shortcuts.  [Cheatography](https://cheatography.com/) has a nice [shortcut cheatsheet](https://cheatography.com/weidadeyue/cheat-sheets/jupyter-notebook/).
 
 For instance, *in command mode*, to add a cell above the current one, press `a`.  To add a cell below it, press `b`.
 
-You can press `x`, `c`, and `v` to cut, copy, and paste a cell, respectively.  You can also drag and drop cells (clicking an holding on the left of the cell).
+You can press `x`, `c`, and `v` to cut, copy, and paste a cell, respectively.  You can also drag and drop cells (clicking and holding on the left of the cell).
 
 +++
 
@@ -93,18 +93,17 @@ You can press `x`, `c`, and `v` to cut, copy, and paste a cell, respectively.  Y
 
 +++
 
-You can also enter mathematical expressions using [LaTeX](https://www.latex-project.org/).  With a quick search I've found this: [Introduction to LaTeX
-for Jupyter notebooks](http://chebe163.caltech.edu/2018w/handouts/intro_to_latex.html), which seems to introduce the basics.
+You can also enter mathematical expressions using [LaTeX](https://www.latex-project.org/).  For an introduction to the basics, see, for instance, Overleaf's [Learn LaTeX in 30 minutes](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes) (the part on [mathematical expressions](https://www.overleaf.com/learn/latex/Mathematical_expressions) is what is relevant here).
 
 +++
 
-Here is an example of LaTeX (from calculus): we say that if {math}`f(x)` is *differentiable* at $x=a$, if the limit
+Here is an example of LaTeX (from calculus): we say that {math}`f(x)` is *differentiable* at $x=a$ if the limit
 
 ```{math}
 \lim_{x \to a} \frac{f(x) - f(a)}{x-a} = \lim_{\Delta x \to 0} \frac{f(a + \Delta x) -f(a)}{\Delta x}
 ```
 
-exists.  In the case, the value of the limit is called the *derivative* of $f(x)$ at $x=a$, and usually is denoted by $f'(a)$.
+exists.  In that case, the value of the limit is called the *derivative* of $f(x)$ at $x=a$, and usually is denoted by $f'(a)$.
 
 +++
 
@@ -112,7 +111,7 @@ exists.  In the case, the value of the limit is called the *derivative* of $f(x)
 
 +++
 
-This notebook is running Sage, meaning that I've selected the Sage *kernel* to run the code cells by default.  But, unless I explicitly say otherwise, what comes next applies to both Sage and Python.  Again, Sage is built on top of Python, so it is not unlike running Python and loading many math libraries at the start.  Sage provides extra functions and data types that makes it easier to do math out of the box.
+This notebook is running Sage, meaning that I've selected the Sage *kernel* to run the code cells by default.  But, unless I explicitly say otherwise, what comes next applies to both Sage and Python.  Again, Sage is built on top of Python, so it is not unlike running Python and loading many math libraries at the start.  Sage provides extra functions and data types that make it easier to do math out of the box.
 
 Therefore, this introduction serves as an introduction to both Sage and Python!
 
@@ -128,7 +127,7 @@ We can use Python/Sage to perform simple mathematical computations.  Its syntax 
 3 * 4
 ```
 
-As it is usual, the asterisk `*` is used for product.
+As usual, the asterisk `*` is used for product.
 
 +++
 
@@ -148,17 +147,17 @@ we do:
 ```
 
 
-I will run the same computation using (real/plain) Python by starting the cell with `%%python`:
+Let's run the same computation using (real/plain) Python by starting the cell with `%%python`:
 
-```{code-cell} ipython3
+```{code-cell} python
 %%python
 
 print(3 + (2 / 3 - 5 * 7))
 ```
 
-Although I needed the `print` above to see the result (unlike the previous code cell), this cell is running the same computation in *Python*, and the result is a decimal.
+Although we needed the `print` above to see the result (unlike the previous code cell), this cell is running the same computation in *Python*, and the result is a decimal.
 
-Sage's behavior is, as expected, better for mathematics, as we get an exact results and can deal with [rational numbers](https://en.wikipedia.org/wiki/Rational_number) (i.e., fraction of integers).
+Sage's behavior is, as expected, better for mathematics, as we get an exact result and can deal with [rational numbers](https://en.wikipedia.org/wiki/Rational_number) (i.e., fractions of integers).
 
 +++
 
@@ -174,7 +173,7 @@ If we want the decimal in Sage, we have a few options.  We can make one of the n
 4.0 / 6
 ```
 
-We cam use the method or function `numerical_approximation`:
+We can use the method or function `numerical_approx`:
 
 ```{code-cell} ipython3
 numerical_approx(4 / 6)
@@ -184,7 +183,7 @@ numerical_approx(4 / 6)
 (4 / 6).numerical_approx()
 ```
 
-Note that the last two have options allow you specify the number of digits in the numerical approximation with the optional argument `digits=`:
+Note that both allow you to specify the number of digits in the numerical approximation with the optional argument `digits=`:
 
 ```{code-cell} ipython3
 numerical_approx(4 / 6, digits=30)
@@ -210,14 +209,14 @@ The problem for the *function* `n(...)` is that we often use `n` as a variable n
 
 ```{warning} Sage versus Python
 
-For *powers* Python uses `**` instead of the more commonly used `^`, which is used by Sage.  (Sage also accepts `**` for powers!)  In Python is used for the logical operator *XOR*, or [*"exclusive or"*](https://en.wikipedia.org/wiki/Exclusive_or).  So, if you use `^` instead of `**` Python will not give an error, but it won't compute what you were expecting!
+For *powers* Python uses `**` instead of the more commonly used `^`, which is used by Sage.  (Sage also accepts `**` for powers!)  In Python, `^` is the (bitwise) *XOR* operator, or [*"exclusive or"*](https://en.wikipedia.org/wiki/Exclusive_or).  So, if you use `^` instead of `**` Python will not give an error, but it won't compute what you were expecting!
 ```
 
 ```{code-cell} ipython3
 3 ^ 4
 ```
 
-```{code-cell} ipython3
+```{code-cell} python
 %%python
 print(3 ^ 4)
 ```
@@ -226,12 +225,12 @@ print(3 ^ 4)
 3 ** 4
 ```
 
-```{code-cell} ipython3
+```{code-cell} python
 %%python
 print(3 ** 4)
 ```
 
-As in any language, there is a specific syntax we must follow.  For instance:
+As in any language, there is a specific syntax we must follow.
 
 +++
 
@@ -291,7 +290,7 @@ represents
 Python would give `2017.0` as the answer.
 ```
 
-```{code-cell} ipython3
+```{code-cell} python
 %%python
 print(1 + 2 * (3 * 4 * 5 / 6) ** 3 + 7 + 8 - 9 + 10)
 ```
@@ -300,7 +299,7 @@ print(1 + 2 * (3 * 4 * 5 / 6) ** 3 + 7 + 8 - 9 + 10)
 
 Sage comes with most functions needed in mathematics (without having to import other modules, like in Python).
 
-For instance, `abs` (also present in Python) is the absolute value function (i.e, $| \, \cdot \, |$):
+For instance, `abs` (also present in Python) is the absolute value function (i.e., $| \, \cdot \, |$):
 
 ```{code-cell} ipython3
 abs(-12)
@@ -333,7 +332,7 @@ log(2)
 Here again we see a difference between Sage and Python.  Sage will not automatically evaluate functions when they do not yield "simple" numerical results, but only simplify when possible.  This makes sure that we do not lose precision.
 ```
 
-We can always the the decimal value/approximation with the `numerical_approx` function:
+We can always get the decimal value/approximation with the `numerical_approx` function:
 
 ```{code-cell} ipython3
 numerical_approx(log(2))
@@ -369,7 +368,7 @@ As the documentation for `log` shows, the base for this log is `e`, meaning that
 
 +++
 
-So, the natural log of $16$, i.e., $\ln(16)$ is given by?:
+So, the natural log of $16$, i.e., $\ln(16)$ is given by:
 
 ```{code-cell} ipython3
 log(16).numerical_approx()
@@ -385,17 +384,13 @@ Note that the result is *exact*!  So, Sage is not using numerical methods to com
 
 +++
 
-We could also have done:
-
-+++
-
-Log base $4$ of $16$, i.e, $\log_4(16)$:
+Here is the log base $4$ of $16$, i.e., $\log_4(16)$:
 
 ```{code-cell} ipython3
 log(16, 4)
 ```
 
-Besides using `?` at then end, `help(...)`, and pressing Shit+TAB, one can see the [source code](https://en.wikipedia.org/wiki/Source_code) of a function with `??`:
+Besides using `?` at the end, `help(...)`, and pressing Shift+TAB, one can see the [source code](https://en.wikipedia.org/wiki/Source_code) of a function with `??`:
 
 ```{code-cell} ipython3
 is_prime??
@@ -442,7 +437,7 @@ total = subtotal + tax + tip
 round(total, 2)
 ```
 
-Note how the variable names make clear what the code does, and allows us to reused it by changing the values of `subtotal`, `tax_rate`, and `tip_percentage`.
+Note how the variable names make clear what the code does, and allow us to reuse it by changing the values of `subtotal`, `tax_rate`, and `tip_percentage`.
 
 +++
 
@@ -451,13 +446,13 @@ Variable names can only have:
 * numbers, and
 * the underscore `_`.
 
-Moreover, variable names *cannot* start with a number and *should* not start with the underscore (unless you are aware of the [conventions for such variable names](https://peps.python.org/pep-0008/#naming-conventions)).
+Moreover, variable names *cannot* start with a digit and *should* not start with the underscore (unless you are aware of the [conventions for such variable names](https://peps.python.org/pep-0008/#naming-conventions)).
 
 You should always name your variables with descriptive names to make your code more readable.
 
-You should also try to avoid variable names already used in Python/Sage, as it would override their builtin values.  For instance, names like `print`, `int`, `abs`, `round` are already used in Python/Sage, so you should not used them.
+You should also try to avoid variable names already used in Python/Sage, as it would override their builtin values.  For instance, names like `print`, `int`, `abs`, `round` are already used in Python/Sage, so you should not use them.
 
-(If the name appears in a green in a code cell in Jupyter, then it is already taken!)
+(If the name appears in green in a code cell in Jupyter, then it is already taken!)
 
 +++
 
@@ -465,7 +460,7 @@ You should also try to avoid variable names already used in Python/Sage, as it w
 
 +++
 
-Jupyter Lab has *tab completion* for code cells.  This means that if you are typing a variable name or function name in a code cell and then press the key TAB (on the left of the Q key), it will give you the variables/functions that start with the characters you've already typed.
+JupyterLab has *tab completion* for code cells.  This means that if you are typing a variable name or function name in a code cell and then press the key TAB (on the left of the Q key), it will give you the variables/functions that start with the characters you've already typed.
 
 ```{code-cell} ipython3
 # tax  # press TAB
@@ -504,9 +499,9 @@ Note that the code above probably did not need the comments, as it was already p
 
 +++
 
-## String (Text)
+## Strings (Text)
 
-*Strings* is the name for text blocks in Python (and in most programming languages).  To have a text (or string) object in Python, we simply surround it by single quotes `' '` or double quotes `" "`:
+*Strings* are the name for text blocks in Python (and in most programming languages).  To have a text (or string) object in Python, we simply surround it by single quotes `' '` or double quotes `" "`:
 
 ```{code-cell} ipython3
 'This is some text.'
@@ -523,7 +518,7 @@ If we need quotes inside the string, we need to use the other kind to delimit it
 ```
 
 ```{code-cell} ipython3
-'Descates said: "I think, therefore I am."'
+'Descartes said: "I think, therefore I am."'
 ```
 
 What if we need both kinds of quotes in a string?
@@ -531,11 +526,11 @@ What if we need both kinds of quotes in a string?
 We can *escape the quote* with a `\` as in:
 
 ```{code-cell} ipython3
-"It's well know that Descartes has said: \"I think, therefore I am.\""
+"It's well known that Descartes said: \"I think, therefore I am.\""
 ```
 
 ```{code-cell} ipython3
-'It\'s well know that Descartes has said: "I think, therefore I am."'
+'It\'s well known that Descartes said: "I think, therefore I am."'
 ```
 
 Thus, when you repeat the string quote inside of it, put a `\` before it.
@@ -543,22 +538,22 @@ Thus, when you repeat the string quote inside of it, put a `\` before it.
 Note that you can *always* escape the quotes, even when not necessary.  (It will do no harm.)  In the example below, there was no need to escape the single quote, as seen above:
 
 ```{code-cell} ipython3
-"It\'s well know that Descartes has said: \"I think, therefore I am.\""
+"It\'s well known that Descartes said: \"I think, therefore I am.\""
 ```
 
 Another option is to use *triple quotes*, i.e., to surround the text by either `''' '''` or `""" """` (and then there is no need for escaping):
 
 ```{code-cell} ipython3
-'''It's well know that Descartes has said: "I think, therefore I am."'''
+'''It's well known that Descartes said: "I think, therefore I am."'''
 ```
 
 On the other hand, we cannot use `""" """` here because our original string *ends* with a `"`.  If it did not, it would also work.  We can simply add a space:
 
 ```{code-cell} ipython3
-"""It's well know that Descartes has said: "I think, therefore I am." """
+"""It's well known that Descartes said: "I think, therefore I am." """
 ```
 
-Triple quote strings can also contain *multiple lines* (unlike single quote ones):
+Triple-quoted strings can also contain *multiple lines* (unlike single quote ones):
 
 ```{code-cell} ipython3
 """First line.
@@ -641,7 +636,7 @@ f-strings also allow us to format the expressions inside braces.  (Check the [do
 
 ### String Manipulation
 
-We can concatenate string with `+`:
+We can concatenate strings with `+`:
 
 ```{code-cell} ipython3
 name = "Alice"
@@ -650,7 +645,7 @@ eye_color = "brown"
 name + " has " + eye_color + " eyes."
 ```
 
-Note that we could have use an f-sting in the example above:
+Note that we could have used an f-string in the example above:
 
 ```{code-cell} ipython3
 f"{name} has {eye_color} eyes."
@@ -673,13 +668,13 @@ Similarly, the method `lower` converts to lower case:
 test_string.lower()
 ```
 
-We can also spit a string into a *list* of strings (more about lists below) with `split`:
+We can also split a string into a *list* of strings (more about lists below) with `split`:
 
 ```{code-cell} ipython3
 test_string.split()
 ```
 
-By default, it splits on spaces, but you can give a different character as an argument to specify the separator:
+By default, it splits on whitespace (spaces, tabs, new lines), but you can give a different character as an argument to specify the separator:
 
 ```{code-cell} ipython3
 "abc-XYZ-123".split("-")
@@ -691,7 +686,7 @@ By default, it splits on spaces, but you can give a different character as an ar
 
 ## Lists
 
-*Lists* are (ordered) sequences of Python objects.  To create at list, you surround the elements by square brackets `[ ]` and separate them with commas `,`.  For example:
+*Lists* are (ordered) sequences of Python objects.  To create a list, you surround the elements by square brackets `[ ]` and separate them with commas `,`.  For example:
 
 ```{code-cell} ipython3
 list_of_numbers = [5, 7, 3, 2]
@@ -730,7 +725,7 @@ list(range(6))
 
 ```{warning}
 
-Note then that `list(range(n))` gives a list `[0, 1, 2, ..., n - 1]`, so it starts at `0` (and not `1`) and ends at `n - 1`, so `n` itself is *not* included!  (This is huge pitfall when first learning with Python!)
+Note then that `list(range(n))` gives a list `[0, 1, 2, ..., n - 1]`, so it starts at `0` (and not `1`) and ends at `n - 1`, so `n` itself is *not* included!  (This is a huge pitfall when first learning Python!)
 ```
 
 
@@ -740,7 +735,7 @@ We can also tell where to start the list (if not at 0), by passing two arguments
 list(range(3, 10))
 ```
 
-In this case the list start at 3, but ends at 9 (and not 10).
+In this case the list starts at 3, but ends at 9 (and not 10).
 
 We can also pass a third argument, which is the *step size*:
 
@@ -748,7 +743,7 @@ We can also pass a third argument, which is the *step size*:
 list(range(4, 20, 3))
 ```
 
-So, we start at exactly the first argument (4 in this case), skip by the third argument (3 in this case), and stop in the last number *before* the second argument (20 in this case).
+So, we start at exactly the first argument (4 in this case), skip by the third argument (3 in this case), and stop at the last number *before* the second argument (20 in this case).
 
 +++
 
@@ -764,13 +759,13 @@ The former, `srange` gives a list, so we do not need the `list` function:
 srange(10, 20)
 ```
 
-The latter,`xsrange`, like range, gives an iterator. (We will discuss iterators when we talk about loops below.)
+The latter, `xsrange`, like `range`, gives an iterator. (We will discuss iterators when we talk about loops below.)
 
 ```{code-cell} ipython3
 list(xsrange(10, 20))
 ```
 
-Note the different date types for the elements:
+Note the different data types for the elements:
 
 ```{code-cell} ipython3
 type(list(range(10, 20))[0])  # data type of first element
@@ -847,7 +842,7 @@ list_example = list(range(5, 40, 4))
 list_example
 ```
 
-If I want to get a sublist of `list_example` starting at index 3 and ending at index 6, we do:
+If we want to get a sublist of `list_example` starting at index 3 and ending at index 6, we do:
 
 ```{code-cell} ipython3
 list_example[3:7]
@@ -971,7 +966,7 @@ list_of_numbers.sort(reverse=True)
 list_of_numbers
 ```
 
-We can reverse the order of elements with the `reverse` method.  (This method does *no sorting at all*, it just reverse the whole list in its given order.)
+We can reverse the order of elements with the `reverse` method.  (This method does *no sorting at all*, it just reverses the whole list in its given order.)
 
 ```{code-cell} ipython3
 mixed_list
@@ -983,7 +978,7 @@ mixed_list.reverse()
 mixed_list
 ```
 
-We can remove elements with the `pop` method.  By default it removes the last element of the list, but you can also pass it the index of the element to removed.
+We can remove elements with the `pop` method.  By default it removes the last element of the list, but you can also pass it the index of the element to be removed.
 
 `pop` changes the original list *and* returns the element removed!
 
@@ -1015,9 +1010,9 @@ list_of_numbers  # again, list has changed!
 
 One can think of strings as (more or less) lists of characters.  (This is not 100% accurate, as we will see, but it is pretty close.)
 
-So, many of the operations we can do with list, we can also do with strings.
+So, many of the operations we can do with lists, we can also do with strings.
 
-For instance, we can use `len` to find the lenght (or number of characters) of a string:
+For instance, we can use `len` to find the length (or number of characters) of a string:
 
 ```{code-cell} ipython3
 quote = "I think, therefore I am."
@@ -1078,7 +1073,7 @@ list_of_strings = ["all", "you", "need", "is", "love"]
 
 +++
 
-When we want to assign multiple variable to elements of a list, we can do it directly with:
+When we want to assign multiple variables to elements of a list, we can do it directly with:
 
 ```{code-cell} ipython3
 a, b, c = [1, 2, 3]
@@ -1096,7 +1091,7 @@ print(f"{b = }")
 print(f"{c = }")
 ```
 
-This gives us a neat trick so exchange values between variables.  Say I want to swap the values of `a` and `b`.  Here is the most common way to this.  (We need a temporary variable!)
+This gives us a neat trick to exchange values between variables.  Say we want to swap the values of `a` and `b`.  Here is the most common way to do this.  (We need a temporary variable!)
 
 ```{code-cell} ipython3
 print(f"{a = }")
@@ -1105,7 +1100,7 @@ print(f"{b = }")
 print("\nNow, switch!\n")
 
 # perform the switch
-old_a = a  # store original value of
+old_a = a  # store original value of a
 a = b  # set a to the value of b
 b = old_a  # set b to the original value of a
 
@@ -1130,7 +1125,7 @@ print(f"{b = }")
 
 ## Dictionaries
 
-*Dictionaries* are used to store data that can be retrieve from a *key*, instead of from position.  (In principle, a dictionary has no order!)  So, to each *key* (which must be unique) we have an associate *value*.
+*Dictionaries* are used to store data that can be retrieved from a *key*, instead of from position.  (In principle, a dictionary has no order!)  So, to each *key* (which must be unique) we have an associated *value*.
 
 You can think of a real dictionary, where you look up definitions for a word.  In this example the keys are the words, and the values are the definitions.
 
@@ -1152,16 +1147,16 @@ french_days = {
 french_days
 ```
 
-(Here the keys are the days in English, and to each key the associate value is the corresponding day in French.)
+(Here the keys are the days in English, and to each key the associated value is the corresponding day in French.)
 
 
-Then, when I want to look up what is Thursday in French, I can do:
+Then, when we want to look up what Thursday is in French, we can do:
 
 ```{code-cell} ipython3
 french_days["Thursday"]
 ```
 
-As another example, we can have a dictionary that has all the grades (in a list) o students in a course:
+As another example, we can have a dictionary that has all the grades (in a list) of students in a course:
 
 ```{code-cell} ipython3
 grades = {"Alice": [89, 100, 93], "Bob": [78, 83, 80], "Carl": [85, 92, 100]}
@@ -1178,7 +1173,7 @@ grades["Bob"]
 To get the grade of Carl's second exam:
 
 ```{code-cell} ipython3
-grades["Carl"][1]  # note index 1 give the second element!
+grades["Carl"][1]  # note index 1 gives the second element!
 ```
 
 ### Adding/Changing Entries
@@ -1250,7 +1245,7 @@ Checking for keys is really fast, but for values is pretty slow (relatively spea
 "lundi" in french_days.values()
 ```
 
-The key word `in` also works with lists and strings:
+The keyword `in` also works with lists and strings:
 
 ```{code-cell} ipython3
 some_list = [1, 2, 3, 4]
@@ -1282,7 +1277,7 @@ Besides lists and dictionaries, we also have *sets* for collections of elements.
 
 +++
 
-So, a trick to remove repetitions in lists is to convert it to set, and then back to a list:
+So, a trick to remove repetitions in lists is to convert it to a set, and then back to a list (but note that the original order might be lost):
 
 ```{code-cell} ipython3
 my_list = [1, 1, 2, 2, 2]
@@ -1337,7 +1332,7 @@ my_set = {1, 2, 3}
 
 ```{note}
 
-Checking if something is in a set is *a lot* faster then checking if something is in a list!  So, whenever we are just keeping track of elements and need to check membership, we should use sets, not lists!
+Checking if something is in a set is *a lot* faster than checking if something is in a list!  So, whenever we are just keeping track of elements and need to check membership, we should use sets, not lists!
 ```
 
 +++
@@ -1353,7 +1348,7 @@ set_A = {1, 2, 3, 4}
 set_B = {3, 4, 5, 6, 7, 8}
 ```
 
-Union (members of both sets), i.e.,  $A \cup B$:
+Union (elements in either set), i.e.,  $A \cup B$:
 
 ```{code-cell} ipython3
 set_A.union(set_B)
@@ -1475,7 +1470,7 @@ These can also be combined with `and` and `or`:
 
 ```{warning}
 
-Note that `or` is *not exclusive* (as usually in common language).
+Note that `or` is *not exclusive* (as it often is in everyday language).
 ```
 
 In a restaurant, if an entree comes with "soup or salad", both is *not* an option.  But in math and computer science, `or` allows both possibilities being true:
@@ -1489,14 +1484,14 @@ In a restaurant, if an entree comes with "soup or salad", both is *not* an optio
 We have the following comparison operators:
 
 
-```{table} Boolean Operations
+```{table} Comparison Operators
 :align: center
 :name: tb-bool_op
 
 | **Operator** | **Description**                   |
 |--------------|-----------------------------------|
 | `==`         | Equality ($=$)                    |
-| `!=`         | Different ($\neq$)                |
+| `!=`         | Not equal ($\neq$)                |
 | `<`          | Less than ($<$)                   |
 | `<=`         | Less than or equal to ($\leq$)    |
 | `>`          | Greater than ($>$)                |
@@ -1615,7 +1610,7 @@ test_string = "abc1"
 test_string.islower()
 ```
 
-Here some other methods for strings:
+Here are some other methods for strings:
 
 ```{table} String Methods
 :align: center
@@ -1623,11 +1618,11 @@ Here some other methods for strings:
 
 | **Method**   | **Description**                                  |
 |--------------|--------------------------------------------------|
-| `is_lower`   | Checks if all letters are lower case             |
-| `is_upper`   | Checks if all letters are upper case             |
-| `is_alnum`   | Checks if all characters are letters and numbers |
-| `is_alpha`   | Checks if all characters are letters             |
-| `is_numeric` | Checks if all characters are numbers             |
+| `islower`    | Checks if all letters are lower case             |
+| `isupper`    | Checks if all letters are upper case             |
+| `isalnum`    | Checks if all characters are letters or digits   |
+| `isalpha`    | Checks if all characters are letters             |
+| `isnumeric`  | Checks if all characters are numbers             |
 ```
 
 +++
@@ -1652,7 +1647,7 @@ As shown above, we can test for membership with the keyword `in`:
 [1, 2, 3] in [0, [1, 2, 3], 4]
 ```
 
-It also work for strings:
+It also works for strings:
 
 ```{code-cell} ipython3
 "vi" in "evil"
@@ -1662,7 +1657,7 @@ It also work for strings:
 "vim" in "evil"
 ```
 
-Note the the character must appear together:
+Note that the characters must appear together:
 
 ```{code-cell} ipython3
 "abc" in "axbxc"
@@ -1899,7 +1894,7 @@ elif 0 < water_temp <= 10:
 elif water_temp <= 0:
     print("Water will freeze.")
 else:
-    print("Water will neither boil, nor freeze, nor it is close to either.")
+    print("Water will neither boil, nor freeze, nor is it close to either.")
 ```
 
 ```{code-cell} ipython3
@@ -1914,7 +1909,7 @@ elif 0 < water_temp <= 10:
 elif water_temp <= 0:
     print("Water will freeze.")
 else:
-    print("Water will neither boil, nor freeze, nor it is close to either.")
+    print("Water will neither boil, nor freeze, nor is it close to either.")
 ```
 
 ```{code-cell} ipython3
@@ -1929,7 +1924,7 @@ elif 0 < water_temp <= 10:
 elif water_temp <= 0:
     print("Water will freeze.")
 else:
-    print("Water will neither boil, nor freeze, nor it is close to either.")
+    print("Water will neither boil, nor freeze, nor is it close to either.")
 ```
 
 ```{code-cell} ipython3
@@ -1944,7 +1939,7 @@ elif 0 < water_temp <= 10:
 elif water_temp <= 0:
     print("Water will freeze.")
 else:
-    print("Water will neither boil, nor freeze, nor it is close to either.")
+    print("Water will neither boil, nor freeze, nor is it close to either.")
 ```
 
 ```{code-cell} ipython3
@@ -1959,7 +1954,7 @@ elif 0 < water_temp <= 10:
 elif water_temp <= 0:
     print("Water will freeze.")
 else:
-    print("Water will neither boil, nor freeze, nor it is close to either.")
+    print("Water will neither boil, nor freeze, nor is it close to either.")
 ```
 
 Note that we could also have used instead
@@ -1974,7 +1969,7 @@ elif water_temp <= 0:
 elif water_temp <= 10:
     print("Water is close to freezing!")
 else:
-    print("Water will neither boil, nor freeze, nor it is close to either.")
+    print("Water will neither boil, nor freeze, nor is it close to either.")
 ```
 
 but *not*
@@ -1989,7 +1984,7 @@ elif water_temp <= 10:
 elif water_temp <= 0:
     print("Water will freeze.")
 else:
-    print("Water will neither boil, nor freeze, nor it is close to either.")
+    print("Water will neither boil, nor freeze, nor is it close to either.")
 ```
 
 ```{code-cell} ipython3
@@ -2004,7 +1999,7 @@ elif water_temp <= 10:
 elif water_temp <=0:
     print("Water will freeze.")
 else:
-    print("Water will neither boil, nor freeze, nor it is close to either.")
+    print("Water will neither boil, nor freeze, nor is it close to either.")
 ```
 
 ## for Loops
@@ -2049,7 +2044,7 @@ i = 2
 print(f"The value of i is {i}")
 ```
 
-Here the `range` function becomes quite useful (and we should not surround it by `list`!).  For instance, if we want to add all even numbers, between 4 and 200 (both inclusive), we could do:
+Here the `range` function becomes quite useful (and we should not surround it by `list`!).  For instance, if we want to add all even numbers between 2 and 200 (both inclusive), we could do:
 
 ```{code-cell} ipython3
 total = 0  # start with 0 as total
@@ -2062,7 +2057,7 @@ print(total)  # print the result
 
 ```{hint}
 
-It's worth observing that `total += i` is a shortcut (and more efficient than) `total = total + i`.
+It's worth observing that `total += i` is a shortcut for `total = total + i`.
 ```
 
 So we could have done:
@@ -2130,7 +2125,7 @@ for day in french_days:
     print(f"{day} in French is {french_days[day]}.")
 ```
 
-We could also have use `french_days.items()` which give *both* the key and value!
+We could also have used `french_days.items()`, which gives *both* the key and value!
 
 ```{code-cell} ipython3
 for day, french_day in french_days.items():
@@ -2168,7 +2163,7 @@ We can loop with Sage integers using `xsrange`:
 ```{code-cell} ipython3
 for x in xsrange(11, 31, 2):
     smallest_prime_factor = prime_divisors(x)[0]
-    print(f"The smallest prime factors of {x} is {smallest_prime_factor}.")
+    print(f"The smallest prime factor of {x} is {smallest_prime_factor}.")
 ```
 
 (We've used the Sage function `prime_divisors` which gives an ordered list of prime divisors of the input.  Then, we take the first (and smallest) element to get the smallest prime divisor.)
@@ -2228,7 +2223,7 @@ jupyter:
 2776 * (1000000 // 2776 + 1)
 ```
 
-Note that `//` give the quotient of the long division.  But note it would not work if the division were exact.  Here is a way when we want to the first divisor *greater than or equal to* $1{,}000{,}000$:
+Note that `//` gives the quotient of the long division.  But note it would not work if the division were exact.  Here is a way to get the first *multiple* of $2{,}776$ *greater than or equal to* $1{,}000{,}000$:
 
 ```{code-cell} ipython3
 ---
@@ -2258,7 +2253,7 @@ print(total)
 
 ### List Comprehensions
 
-Python has a shortcut to create lists that we would usually created with a for loop.  It is easier to see how it works with a couple of examples.
+Python has a shortcut to create lists that we would usually create with a for loop.  It is easier to see how it works with a couple of examples.
 
 Suppose we want to create a list with the first ten positive cubes.  We can start with an empty list and add the cubes in a loop, as so:
 
@@ -2304,7 +2299,7 @@ for i in range(1, 6):
 nested_lists
 ```
 
-(Note that we could have replaced the inner loop with `inner_list = list(range(1, i + 1)`, but let's keep the loops to illustrate the mechanics of the process of changing from loops to list comprehensions.)
+(Note that we could have replaced the inner loop with `inner_list = list(range(1, i + 1))`, but let's keep the loops to illustrate the mechanics of the process of changing from loops to list comprehensions.)
 
 Here is how we can do it using list comprehension:
 
@@ -2320,7 +2315,7 @@ We can also add *conditions* to when we add an element to our list.  For instanc
 [x for x in xsrange(1, 31) if is_prime(x)]
 ```
 
-That is the same (but easier to write and read) than:
+That is the same as (but easier to write and read than):
 
 ```{code-cell} ipython3
 res = []
@@ -2330,7 +2325,7 @@ for x in xsrange(1, 31):
 res
 ```
 
-The notation for list comprehensions are similar to math notation for sets.  For instance, the set
+The notation for list comprehensions is similar to math notation for sets.  For instance, the set
 
 ```{math}
 :label: eq:set
@@ -2347,7 +2342,7 @@ is the set
 
 In math the symbol $\in$ denotes "*in*" or "*belongs to*", and the colon $:$ denotes "*such that*".
 
-So, equation [](#eq:set) above reads as "the set of $x$'s in $\{1, 2, \ldots, 31\}$ such that $x$ is prime".
+So, equation [](#eq:set) above reads as "the set of $x$'s in $\{1, 2, \ldots, 30\}$ such that $x$ is prime".
 ```
 
 +++
@@ -2377,7 +2372,7 @@ for i in range(len(my_list)):
    ...
 ```
 
-as there is usually a better way.  Let's some of these.
+as there is usually a better way.  Let's see some of these.
 
 +++
 
@@ -2425,7 +2420,7 @@ for i, prime in enumerate(primes_list):
 
 ## Functions
 
-You are probably familiar with functions in mathematics.  For instance, if $f(x) = x^2$, then $f$ take some number $x$ as its *input* and returns its square $x^2$ as the *output*.  So,
+You are probably familiar with functions in mathematics.  For instance, if $f(x) = x^2$, then $f$ takes some number $x$ as its *input* and returns its square $x^2$ as the *output*.  So,
 
 ```{math}
 \begin{align*}
@@ -2445,7 +2440,7 @@ def square(x):
 
 Here is a brief description of the syntax:
 
-* `def` is the keyword that tell Python we are *defining* a function;
+* `def` is the keyword that tells Python we are *defining* a function;
 * `square` is the name of the function we chose (it has the same requirements as variable names);
 * inside the parentheses after the name comes the parameter, or parameters, i.e., the inputs of the function, in this case only `x`;
 * indented comes the code that runs when the function is called;
@@ -2552,7 +2547,7 @@ So, `restaurant_bill(25.63, 0.0925, 0.2)` should return the same value as above,
 restaurant_bill(25.63, 0.0925, 0.2)
 ```
 
-But now we can use other values, without having to type all the code again.  For instance, if the boll was $\$30$, tax rate is $8.75\%$, and we tip $18\%$, our bill comes to:
+But now we can use other values, without having to type all the code again.  For instance, if the bill was $\$30$, tax rate is $8.75\%$, and we tip $18\%$, our bill comes to:
 
 ```{code-cell} ipython3
 restaurant_bill(30, 0.0875, 0.18)
@@ -2560,9 +2555,9 @@ restaurant_bill(30, 0.0875, 0.18)
 
 ### Default Values
 
-If we the tax rate and tip percentages don't usually change, we can set some default values for them in our function.
+If the tax rate and tip percentages don't usually change, we can set some default values for them in our function.
 
-For instance, let's assume that the tax rate is usually $9.25\%$ and the tip percentage is $20\%$.  We just set these values in the declaration of the function.  I also change the docstring to reflect the changes, but the rest remains the same.
+For instance, let's assume that the tax rate is usually $9.25\%$ and the tip percentage is $20\%$.  We just set these values in the declaration of the function.  Let's also change the docstring to reflect the changes, but the rest remains the same.
 
 ```{code-cell} ipython3
 def restaurant_bill(subtotal, tax_rate=0.0925, tip_percentage=0.2):
@@ -2590,25 +2585,25 @@ def restaurant_bill(subtotal, tax_rate=0.0925, tip_percentage=0.2):
     return round(total, 2)
 ```
 
-Now, every time I use the default values, we can omit them:
+Now, every time we use the default values, we can omit them:
 
 ```{code-cell} ipython3
 restaurant_bill(25.63)
 ```
 
-But I still can change them!  If I want to give a tip of $22\%$, I can do:
+But we can still change them!  If we want to give a tip of $22\%$, we can do:
 
 ```{code-cell} ipython3
 restaurant_bill(25.63, tip_percentage=0.22)
 ```
 
-And if I am at a different state, where the tax rate is $8.75\%$:
+And if we are in a different state, where the tax rate is $8.75\%$:
 
 ```{code-cell} ipython3
 restaurant_bill(25.63, tax_rate=0.0875)
 ```
 
-And I can alter both, of course:
+And we can alter both, of course:
 
 ```{code-cell} ipython3
 restaurant_bill(30, tax_rate=0.0875, tip_percentage=0.18)
@@ -2629,7 +2624,7 @@ Here is a description of the syntax:
 * `square =` just tells to store the result of the expression following `=` into the variable `square` (as usual).  In this case, the expression gives a *function*.
 * `lambda` is the keyword that tells Python we are creating a (lambda) function.
 * What comes before the `:` are the arguments of the function (only `x` in this case).
-* What comes after the `:` is what the function returns (`x ** 2` in this case).  (It must be a single line, containing what would come after `return` in a regular function.)
+* What comes after the `:` is what the function returns (`x ** 2` in this case).  (It must be a single *expression*, containing what would come after `return` in a regular function.)
 
 Again, except for the docstring, which we *cannot* add with lambda functions, the code is equivalent to what we had before for the `square` function.
 
@@ -2736,9 +2731,9 @@ names
 
 +++
 
-Python/Sage does not enforce any type (class) declaration, as some functions.  But we can add it do the definition of the function to help the user know the expected types.
+Python/Sage does not enforce any type (class) declaration, as some languages do.  But we can add it to the definition of the function to help the user know the expected types.
 
-Moreover, if your code editor uses a Python [server language protocol](https://en.wikipedia.org/wiki/Language_Server_Protocol) to check your code, then it can show when you are using the wrong type.
+Moreover, if your code editor uses a Python [Language Server Protocol](https://en.wikipedia.org/wiki/Language_Server_Protocol) to check your code, then it can show when you are using the wrong type.
 
 +++
 
@@ -2758,7 +2753,7 @@ def repeat_string(string: str, n_repetitions: int) -> str:
     return n_repetitions * string
 ```
 
-These annotations (the `: str`, `: int`, and `-> str`) does not affect the code at all (it is not enforced!):
+These annotations (the `: str`, `: int`, and `-> str`) do not affect the code at all (it is not enforced!):
 
 ```{code-cell} ipython3
 repeat_string(10, 2)
@@ -2778,7 +2773,7 @@ would be highlighted since it was expecting a string for the first argument.
 
 +++
 
-This is not a big deal and I probably won't use it here (as it is more complicated for Sage, and we don't really need it), but you might see this often when reading Python code.
+This is not a big deal and we probably won't use it here (as it is more complicated for Sage, and we don't really need it), but you might see this often when reading Python code.
 
 +++
 
@@ -2816,7 +2811,7 @@ next_prime(1_000_000)
 
 ```{hint}
 
-Note that the `_` between digits of a number are ingonred by Python/Sage.  We can use them to help us see where the decimal commas would be in the number.
+Note that the `_` between digits of a number are ignored by Python/Sage.  We can use them to help us see where the thousands separators would be in the number.
 ```
 
 Note that if the number itself is prime, it still checks for the *next* one:
@@ -2858,7 +2853,7 @@ for p in primes(100):
     print(f"{p} is prime")
 ```
 
-If you want the first $100$ primes (and not the primes less than $100$) you can do, we can use `Primes()`:
+If you want the first $100$ primes (and not the primes less than $100$) you can use `Primes()`:
 
 ```{code-cell} ipython3
 Primes()[0:100]
@@ -2900,7 +2895,7 @@ where $P$ is the set of primes between $2$ and $99$.
 
 +++
 
-We can even drop the braces:
+We can even drop the brackets:
 
 ```{code-cell} ipython3
 sum(p for p in primes(100) if p % 4 == 1)
@@ -2976,7 +2971,7 @@ jupyter:
 a = 10_000_000
 ```
 
-Let's time it as well, by adding `%%time` on top of the code cell.  But before doing so, let's display some information about the system running these computations:
+Let's time it as well, by adding `%%time` on top of the code cell.  But before doing so, let's display some information about the system running these computations (the command `inxi` used below is available only on Linux, and only if installed, so you might get an error if you try to run it):
 
 ```{code-cell} ipython3
 !inxi --system --cpu --memory
@@ -3012,7 +3007,7 @@ The problem with this way is that we create a long list `prime_range(a)` (which 
 
 +++
 
-Another way, which is faster then the first way (although not as fast as the second) and also uses little memory:
+Another way, which is faster than the first way (although not as fast as the second) and also uses little memory:
 
 ```{code-cell} ipython3
 %%time
@@ -3100,7 +3095,7 @@ jupyter:
 parent(1)
 ```
 
-These have properties are useful in mathematics and number theory in particular, when compared to pure Python integers.
+These have properties that are useful in mathematics and number theory in particular, when compared to pure Python integers.
 
 On the other hand, Sage also uses at times these Python integers:
 
@@ -3113,7 +3108,7 @@ for i in range(1):
     print(parent(i))
 ```
 
-If you are using these integers as an index or a counter, the Python integers are just fine.  But they lack some of the properties of Sage integers.  For instance, say I want a list of integers from $1$ to $100$ which are perfect squares.  We can try:
+If you are using these integers as an index or a counter, the Python integers are just fine.  But they lack some of the properties of Sage integers.  For instance, say we want a list of integers from $1$ to $100$ which are perfect squares.  We can try:
 
 ```python
 [x for x in range(101) if x.is_square()]
@@ -3131,7 +3126,7 @@ AttributeError: 'int' object has no attribute 'is_square'
 
 +++
 
-The problem here is that the Python integer class `int` does not have the `.is_square` method, only the Sage integer class `Integer Ring` (or `sage.rings.integer.Integer`) does.
+The problem here is that the Python integer class `int` does not have the `.is_square` method, only the Sage integer class `sage.rings.integer.Integer` does.  (The parent of Sage integers, i.e., the *ring* of integers, is `ZZ`, which Sage prints as `Integer Ring`.)
 
 One solution is to convert the Python integer to a Sage integer:
 
@@ -3140,7 +3135,7 @@ One solution is to convert the Python integer to a Sage integer:
 jupyter:
   outputs_hidden: false
 ---
-ZZ  # a shortcut for the class of Sage integers
+ZZ  # a shortcut for the ring of Sage integers
 ```
 
 ```{code-cell} ipython3
@@ -3152,7 +3147,7 @@ for i in range(1):
     print(parent(ZZ(i)))
 ```
 
-Again, Sage has its own `srange` and `xsrange` for loops over Sage integers, with the former giving a list and the latter a iterable/generator (better suited for loops!).
+Again, Sage has its own `srange` and `xsrange` for loops over Sage integers, with the former giving a list and the latter an iterable/generator (better suited for loops!).
 
 +++
 
@@ -3348,7 +3343,7 @@ matrix_a
 parent(matrix_a)
 ```
 
-We can make Sage print the matrix with "nice" math formatting with `show` (this only work in Jupyter Lab, not in the static book version):
+We can make Sage print the matrix with "nice" math formatting with `show`:
 
 ```{code-cell} ipython3
 show(matrix_a)
@@ -3408,13 +3403,13 @@ Eigenspaces:
 matrix_a.eigenspaces_left()
 ```
 
-As we can see (if we know/remember Math 251/257), the matrix is diagonalizable:
+As we can see (if we know/remember linear algebra), the matrix is diagonalizable:
 
 ```{code-cell} ipython3
 matrix_a.is_diagonalizable()
 ```
 
-Here is the diagonal form and the change of bases matrix:
+Here is the diagonal form and the change-of-basis matrix:
 
 ```{code-cell} ipython3
 matrix_a.diagonalization()
@@ -3439,15 +3434,15 @@ We can also solve differential equations.  For instance, to solve
 y' + y  = 1
 ```
 
-(where $y=y(x)$ is a function on $x$ and $y'$ its derivative):
+(where $y=y(x)$ is a function of $x$ and $y'$ its derivative):
 
 ```{code-cell} ipython3
 x = var("x")  # x is the variable
-y = function("y")(x)  # y is a function on x
+y = function("y")(x)  # y is a function of x
 desolve(diff(y, x) + y - 1, y)  # find solution(s) y
 ```
 
-Note that the `_C` is for an arbitrary constant.  If we have initial conditions, say, $y(10) = 2$, we can pass it to `desolve` with `ics` to get an exact solution:
+Note that the `_C` is for an arbitrary constant.  If we have initial conditions, say, $y(10) = 2$, we can pass it to `desolve` with `ics` to get a particular solution:
 
 ```{code-cell} ipython3
 desolve(diff(y, x) + y - 1, y, ics=[10, 2])
@@ -3462,12 +3457,8 @@ y(x) = \mathrm{e}^{10-x} + 1.
 
 Here is a second order differential equation, for example:
 ```{math}
-y'' - y = x:
+y'' - y = x.
 ```
-
-+++
-
-Here is a second order differential equation:
 
 ```{code-cell} ipython3
 x = var("x")
@@ -3503,7 +3494,7 @@ f(x=10), derivative(f, x)(x=10)
 
 ## Calling other Programs
 
-Sage comes with and allow you to use other programs within the notebooks.  You must use "magic commands".
+Sage comes with, and allows you to use, other programs within the notebooks.  You must use "magic commands".
 
 
 Here is [GP/Pari](https://pari.math.u-bordeaux.fr/), a good program for Number Theory, which comes with Sage:
@@ -3521,7 +3512,7 @@ isprime(101)
 
 +++
 
-**If you have it installed in your computer** (like me), you can also call [Magma](http://magma.maths.usyd.edu.au/magma/), which is a very good (but expensive) Number Theory software:
+**If you have it installed in your computer** (like me), you can also call [Magma](https://magma-maths.org/), which is an excellent (but expensive) Number Theory software:
 
 ```{code-cell} ipython3
 ---
@@ -3534,7 +3525,7 @@ IsPrime(101)
 
 You can render HTML:
 
-```{code-cell} ipython3
+```{code-cell} html
 ---
 jupyter:
   outputs_hidden: false
@@ -3545,7 +3536,7 @@ We <b>can</b> use <em>HTML</em> to print text!
 
 You can call pure Python:
 
-```{code-cell} ipython3
+```{code-cell} python3
 ---
 jupyter:
   outputs_hidden: false
@@ -3554,7 +3545,7 @@ jupyter:
 print(2/3)
 ```
 
-You can run a *shell command*.  For instance, this list the files ending with ``.ipynb`` (Jupyter notebooks) in the directory I'm running Sage:
+You can run a *shell command*.  For instance, this lists the files ending with ``.ipynb`` (Jupyter notebooks) in the directory in which I'm running Sage:
 
 ```{code-cell} ipython3
 ---

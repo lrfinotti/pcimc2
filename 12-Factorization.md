@@ -5,10 +5,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.6
+    jupytext_version: 1.19.7
 kernelspec:
   name: sagemath
-  display_name: passagemath 10.8.13
+  display_name: passagemath 10.8.15
   language: sage
 ---
 
@@ -19,12 +19,12 @@ kernelspec:
 
 ## Naive Factorization
 
-How can we find the prime factorization of a number $N$?  If one knows all the primes less than or equal to $N$, this is not so bad: we test each prime.  If it divides $N$ we see how many times it does, and save the both the prime and exponent.  We then keep dividing until we get $1$.  Here is an implementation of this process:
+How can we find the prime factorization of a number $N$?  If one knows all the primes less than or equal to $N$, this is not so bad: we test each prime.  If it divides $N$ we see how many times it does, and save both the prime and the exponent.  We then keep dividing until we get $1$.  Here is an implementation of this process:
 
 ```{code-cell} ipython3
 def naive_factor(n):
     """
-    Given n returns the factiorization of n as a list of tuples (p, k),
+    Given n returns the factorization of n as a list of tuples (p, k),
     where p is prime, and k is the power of p dividing n.
     """
     factorization = []  # result
@@ -34,13 +34,13 @@ def naive_factor(n):
         k = 0  # exponent
         while n % p == 0:
             k += 1
-            n /= p
+            n //= p
         if k != 0:
             factorization.append((p, k))
     return factorization
 ```
 
-Note that we've used Sage's `next_prime`.  If not using Sage, we would need to use some primality test, which can be time consuming, to find the next prime.  But note that this is a case in which a probabilistic test is fine: it might slow things down in the unlikely event that it gives a false positive, but it will not produce a fake prime factor.
+Note that we've used Sage's `next_prime`.  If not using Sage, we would need to use some primality test, which can be time-consuming, to find the next prime.  But note that this is a case in which a probabilistic test is fine: it might slow things down in the unlikely event that it gives a false positive, but it will not produce a fake prime factor.
 
 Indeed, we would be testing element after element, so if some number $q$ is composite and the test has told us that it is prime, then $q$ will not divide the number, since it must be made of smaller prime factors that do not divide the number anymore at this point.
 
@@ -66,16 +66,17 @@ upper_bound = 10^6
 
 number_of_tests = 10^2
 for _ in range(number_of_tests):
-    n = randint(lower_bound, upper_bound + 1)
+    n = randint(lower_bound, upper_bound)
     factorization = naive_factor(n)
     m = prod(p^k for (p, k) in factorization)
     if n != m:
         print(f"Failed for {n = }.  Factorization given: {factorization}.")
+        break
 else:
     print("It works!")
 ```
 
-It seems to work, but if you run it you will likely see that it is slow.  Therefore, we need more efficient ways to factor large integers, specially if they only have large prime factors.
+It seems to work, but if you run it you will likely see that it is slow.  Therefore, we need more efficient ways to factor large integers, especially if they only have large prime factors.
 
 +++
 
@@ -106,7 +107,7 @@ a^{n!} = \left( a^{p-1} \right)^{n!/(p-1)} \equiv 1^{n!/(p-1)} = 1 \pmod{p}
 ```
 (noting that in this case $n!/(p-1)$ is an integer by assumption).
 
-Hoping that $a^{n!} \not\equiv 1 \pmod{q}$, which can happen with a reasonable likelihood, as observed above, we can reduce $a^{n!}$ modulo $N$, obtaining, say, $r$, and then compute $\gcd(r, N)$.  If it is neither $1$ nor $N$, then this GCD is $p$, one the prime factors, and we can factor $N$.
+Hoping that $a^{n!} \not\equiv 1 \pmod{q}$, which can happen with a reasonable likelihood, as observed above, we can reduce $a^{n!}$ modulo $N$, obtaining, say, $r$, and then compute $\gcd(r, N)$.  If it is neither $1$ nor $N$, then this GCD is $p$, one of the prime factors, and we can factor $N$.
 
 +++
 
@@ -168,8 +169,8 @@ Given a composite integer $N$, we want to find a proper factor (i.e., a factor d
 3) For $j$ in $\{ 2, 3, \ldots, B \}$:
    1) Set $b$ as the reduction modulo $N$ of $b^j$.
    2) Compute $d = \gcd(b-1, N)$.
-   3) If $d \neq 1, N$, then it is a factor, and we return it (and stop).  If not, go to the next iteration of the loop.
-4) If the loop reaches $B$ with not success, increase $a$, avoiding perfect powers, e.g., going to the next prime, and repeat (from 2).
+   3) If $d \neq 1, N$, then it is a factor, and we return it (and stop).  If $d=1$, go to the next iteration of the loop.  If $d=N$, break out of the loop.
+4) If the loop did not find a factor, increase $a$, avoiding perfect powers, e.g., going to the next prime, set $b \leftarrow a$, and repeat (from 3).
 :::
 
 First, observe that in step 3, we are computing $a^{j!}$, as the values of $b$ are:
@@ -180,7 +181,7 @@ b \leftarrow a = a^{1!}, \quad b \leftarrow b^2 = a^2 = a^{2!}, \quad b \leftarr
 
 One can also try to reduce the number of operations: note that if $(p-1)$ divides $n!$, then it divides $m!$ for any $m > n$ (as $n!$ is then a factor of $m!$).  So, instead of computing $\gcd(b-1, N)$ at every step, we can do it at every $k$ steps, reducing the number of operations.  So, we would only compute $\gcd(a^{k!} - 1, N)$, $\gcd(a^{(2k)!} - 1, N)$, $\gcd(a^{(3k)!} - 1, N)$, etc.
 
-The downside of this approach is that increases the chances that both $p-1$ and $q-1$ divide $a^{(rk)!}$, which we need to avoid.  But, if $k$ is not too large, this is not very likely and it might be worth the risk.
+The downside of this approach is that it increases the chances that both $p-1$ and $q-1$ divide $(rk)!$, which we need to avoid.  But, if $k$ is not too large, this is not very likely and it might be worth the risk.
 
 :::{admonition} Homework
 :class: note
@@ -210,7 +211,7 @@ We also need $B$ computations of GCDs, and this will require, in the original al
 ```
 long divisions.  If we skip in step-sizes of $k$, as explained above, this number would be divided by $k$.  (But note that $k$ should not be large!)
 
-So, although this is a great improvement in factorization of large numbers (with a prime factor $p$ such that $p-1$ has only small prime factors), it is still a very time consuming algorithm.
+So, although this is a great improvement in factorization of large numbers (with a prime factor $p$ such that $p-1$ has only small prime factors), it is still a very time-consuming algorithm.
 
 +++
 
@@ -239,7 +240,7 @@ b ^= j  # or b = b^j
 
 :::{important}
 
-Note that we use `Mod(b, N)^j` to efficiently compute the power $b^j$ and reduce it modulo $N$.  **Do not** use `Mod(b^j, N)`, as it is a lot less efficient.
+Note that, since `b` is an element of $\mathbb{Z}/N\mathbb{Z}$ (and not an integer), `b^j` efficiently computes the power $b^j$ and reduces it modulo $N$.  **Do not** compute the power of an integer and then reduce it, as in `Mod(ZZ(b)^j, N)`, as it is a lot less efficient.
 :::
 
 Now, we compute the GCD of $b-1$ and $N$, first converting $b$ back to $\mathbb{Z}$, and check if we get something different from $1$ and $N$.  (Note we need to convert $b$ to an integer.)
@@ -321,7 +322,7 @@ d = gcd(ZZ(b) - 1, N)
 d
 ```
 
-Since we've got $768011$, this means that $76801$ is a factor of $N$:
+Since we've got $76801$, this means that $76801$ is a factor of $N$:
 
 ```{code-cell} ipython3
 divmod(N, 76801)
@@ -430,7 +431,7 @@ Firstly, we must note:
 
 :::{important}
 
-Since {prf:ref}`al-pollard` is a lot more efficient than the naive factorization, when producing $N = pq$ for the RSA cryptosystem, we need to choose $p$ and $q$ such $p-1$ and $q-1$ have large prime factors!
+Since {prf:ref}`al-pollard` is a lot more efficient than the naive factorization, when producing $N = pq$ for the RSA cryptosystem, we need to choose $p$ and $q$ such that $p-1$ and $q-1$ have large prime factors!
 :::
 
 
@@ -440,18 +441,18 @@ Let's introduce some useful terminology:
 :label: def-b_smooth
 
 
-For some $B >0$, a number $n$ is called *$B$-smooth* if all its prime factors are less than or equal to $B$.
+For some $B >0$, a number $n$ is called *$B$-smooth* if all its prime factors are less than or equal to $B$.  (Note that we consider $1$ to be $B$-smooth for all $B>0$.)
 :::
 
 
-So, with the RSA, we don't want $p-1$ and $q-1$ to $B$-smooth for any relatively small value of $B$.  But, if we choose a random large prime $p$, how likely it is that $p-1$, or equivalently, $(p-1)/2$,  will be $B$-smooth for a given $B$?
+So, with the RSA, we don't want $p-1$ and $q-1$ to be $B$-smooth for any relatively small value of $B$.  But, if we choose a random large prime $p$, how likely is it that $p-1$, or equivalently, $(p-1)/2$,  will be $B$-smooth for a given $B$?
 
-The number $(p-1)/2$, for some random prime $p$, is "more ore less" like a random number of size about $p/2$.  (We use $(p-1)/2$ instead of $p-1$, since the latter is always even, so not really a random integer.)  Thus, the question becomes:
+The number $(p-1)/2$, for some random prime $p$, is "more or less" like a random number of size about $p/2$.  (We use $(p-1)/2$ instead of $p-1$, since the latter is always even, so not really a random integer.)  Thus, the question becomes:
 
 :::{admonition} Question
 :class: note
 
-Given $B$, how likely is that $n$, within a certain bound, is $B$-smooth?
+Given $B$, how likely is it that $n$, within a certain bound, is $B$-smooth?
 :::
 
 Or, alternatively:
@@ -488,7 +489,7 @@ N = a^2 - b^2 = (a-b)(a+b).
 ```
 If $a > b + 1$, then $a - b$ is a proper factor!
 
-We already know that $a > b$, so $a \geq b+1$, and if we had $a = b + 1$, that would mean that $N + b^2 = (b + 1)^2$, which would mean that $b = (N-1)/2$.  So, as long as $b \neq (N-1)/2$, if $N^2 + b^2 = a^2$, we have $a - b$ is a proper factor.
+We already know that $a > b$, so $a \geq b+1$, and if we had $a = b + 1$, that would mean that $N + b^2 = (b + 1)^2$, which would mean that $b = (N-1)/2$.  So, as long as $b \neq (N-1)/2$, if $N + b^2 = a^2$, then $a - b$ is a proper factor.
 
 Thus, we can try to take some random values for $b$ (avoiding $b = (N-1)/2$) and then check if $N + b^2$ is a perfect square.  (But how does one check if an integer is a perfect square efficiently?)  Unfortunately this method takes too long for large $N$.
 
@@ -535,19 +536,19 @@ The worst case is when $N=pq$, with $p$ and $q$ distinct prime factors (so, $N$ 
 ```
 so $p \mid (a-b)$ or $p \mid (a+b)$ (and possibly dividing both), *with (about) the same probability* and similarly for $q$.  So, there is about a $50\%$ chance that, in this case, $p \mid (a-b)$ and $q \nmid (a-b)$.  And note that if that is the case, then $q \mid (a+b)$, and quite likely $p \nmid (a+b)$, since for the latter to happen, we would need that $p \mid k$, and $k$ should not be that large.  So, we do not need to compute both $\gcd(N, a+b)$ and $\gcd(N, a-b)$: quite likely one gives us a factor if and only if the other does as well.  Since $a-b$ is smaller, we use it instead.
 
-Note that this $50\%$ change of finding a factor when [](#eq-diff_sqrs) is satisfied is quite good, which means we would likely not need to check many pairs $(a, b)$.
+Note that this $50\%$ chance of finding a factor when [](#eq-diff_sqrs) is satisfied is quite good, which means we would likely not need to check many pairs $(a, b)$.
 
 +++
 
 ### Example
 
-We will discuss the *Relation Building* process in a [future section](#sec-relation_building).  The *GCD Computation* is straight forward.  So, here we will illustrate how the *Elimination* process works, through an example.
+We will discuss the *Relation Building* process in a [future section](#sec-relation_building).  The *GCD Computation* is straightforward.  So, here we will illustrate how the *Elimination* process works, through an example.
 
 Suppose that the *Relation Building* process gave us the following $11$-smooth $c_i$'s:
 ```{math}
 \begin{align*}
 c_1 &= 3 \cdot 5^2 \cdot 7^3 \cdot 11, \\
-c_2 &= 3 \cdot 5^5 \cdot \phantom{7^3} \cdot 11, \\
+c_2 &= 3 \cdot 5^5 \cdot \phantom{7^3 \cdot} 11, \\
 c_3 &= \phantom {3 \cdot} 5\phantom{^5} \cdot 7\phantom{^3} \cdot 11^3.
 \end{align*}
 ```
@@ -613,7 +614,7 @@ So, now we have
 
 c_1^{v_1} c_2^{v_2} c_3^{v_3} c_4^{v_4} c_5^{v_5}= 3^{v_1 + v_2 + v_4 + 3v_5} \cdot 5^{2v_1 + 5 v_2 + v_3 + v_5} \cdot 7^{3v_1 + v_3 + 2v_5} \cdot 11^{v_1 + v_2 + 3v_3 + 2v_4}.
 ```
-Again, we need the exponents to be even, so we set the system in $\mathbb{F}_2$ (already reducing the coefficients odulo $2$) having these exponents as $0$:
+Again, we need the exponents to be even, so we set the system in $\mathbb{F}_2$ (already reducing the coefficients modulo $2$) having these exponents as $0$:
 ```{math}
 \begin{align*}
 v_1 + v_2  +\phantom{v_3 +} v_4 + v_5& =0, \\
@@ -654,7 +655,7 @@ How could we solve the system in Sage?  Let's first enter the $c_i$'s as a list 
 list_c = [3 * 5^2 * 7^3 * 11, 3 * 5^5 * 11, 5 * 7 * 11^3]
 ```
 
-Now we need to create a [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics)) for our system.  A matrix is simply a "table" containing the coefficients of the variable for the system.  (More details about matrices can be found in the later section [Matrices](#sec-matrices).)  For example, here is our original system
+Now we need to create a [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics)) for our system.  A matrix is simply a "table" containing the coefficients of the variables for the system.  (More details about matrices can be found in the later section [Matrices](#sec-matrices).)  For example, here is our original system
 
 ```{math}
 \begin{align*}
@@ -700,7 +701,7 @@ To get the solutions, we use the `.right_kernel()` method:
 M.right_kernel()
 ```
 
-The `[]` means that only all zeros is a solution, so this means that we need more $c_i$'s.  In practice, we can see when this happens by saving the result in a variable, say `K` and then using the `.dimension` method.  If we get $0$, then it means we only have the solution with all zeros.
+The `[]` means that only all zeros is a solution, so this means that we need more $c_i$'s.  In practice, we can see when this happens by saving the result in a variable, say `K` and then using the `.dimension()` method.  If we get $0$, then it means we only have the solution with all zeros.
 
 ```{code-cell} ipython3
 K = M.right_kernel()
@@ -727,7 +728,7 @@ K = M.right_kernel()
 K
 ```
 
-The `[1 0 1 0 1]` is our solution non-zero solution, the same we found before!  We can also see that we have found a solution from the dimension, which is not zero now:
+The `[1 0 1 0 1]` is our non-zero solution, the same we found before!  We can also see that we have found a solution from the dimension, which is not zero now:
 
 ```{code-cell} ipython3
 K.dimension()
@@ -786,7 +787,7 @@ K = M.right_kernel()
 K
 ```
 
-And now, to produce our $b$'s.  Since the solution is $(1, 0, 1, 0)$, we have that
+And now, to produce our $b$'s.  Since the solution is $(1, 0, 1, 0, 1)$, we have that
 ```{math}
 b^2 = c_1^1 \cdot c_2^0 \cdot c_3^1 \cdot c_4^0 \cdot c_5^1 = c_1 \cdot c_3 \cdot c_5.
 ```
@@ -813,7 +814,7 @@ The trick to find these exponents of the prime factors of $b^2$ is to use [matri
 coef_matrix * vector(ZZ, list(v))  # note the *list* there!
 ```
 
-(Note that for this multiplication to work, we need to convert the solution (out list of zeros and ones) to a [vector](https://en.wikipedia.org/wiki/Euclidean_vector) with integer entries.)
+(Note that for this multiplication to work, we need to convert the solution (our list of zeros and ones) to a [vector](https://en.wikipedia.org/wiki/Euclidean_vector) with integer entries.)
 
 So, this is saying, in terms of matrix multiplications, that
 ```{math}
@@ -882,14 +883,14 @@ a = ZZ(prod(Mod(ai, N)^x for (ai, x) in zip(list_a, v)))
 b = ZZ(prod(Mod(p, N)^x for (p, x) in zip(list_p, exponents)))
 ```
 
-to make speed up the computation of the GCD.  Note that we compute the products in $\mathbb{Z}/N\mathbb{Z}$ and then convert them back to $\mathbb{Z}$ to make this reduction modulo $N$ more efficient.
+to speed up the computation of the GCD.  Note that we compute the products in $\mathbb{Z}/N\mathbb{Z}$ and then convert them back to $\mathbb{Z}$ to make this reduction modulo $N$ more efficient.
 :::
 
 +++
 
 In this case, we only have one $b$, as we've seen above, since we have only one non-zero solution, but we might have more if there is more than a single solution.
 
-What we do is to loop over the solutions in `K[1:]`.  At each iteration we find $a$ and $b$ (as shown above), and compute $\gcd(N, a - b)$.  It is neither $1$ not $N$, we found our divisor.  If not, we proceed the next iteration (i.e., the next solution).  If we run through all solutions, never finding a divisor, the method failed.
+What we do is to loop over the solutions in `K[1:]`.  At each iteration we find $a$ and $b$ (as shown above), and compute $\gcd(N, a - b)$.  If it is neither $1$ nor $N$, we found our divisor.  If not, we proceed to the next iteration (i.e., the next solution).  If we run through all solutions, never finding a divisor, the method failed.
 
 :::{admonition} Homework
 :class: note
@@ -911,7 +912,7 @@ As previously mentioned, {prf:ref}`smooth numbers <def-b_smooth>` appear in all 
 We can break down the integers into $5$-smooth numbers and not $5$-smooth:
 ```{math}
 \begin{align*}
-\text{$5$-smooth:} &\quad 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 18, 20, 24, 25, 27, 30, \ldots \\
+\text{$5$-smooth:} &\quad 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 18, 20, 24, 25, 27, 30, \ldots \\
 \text{not $5$-smooth:} &\quad 7, 11, 13, 14, 17, 19, 21, 22, 23, 26, 28, 29, \ldots
 \end{align*}
 ```
@@ -923,10 +924,10 @@ We now introduce a function to count the number of $B$-smooth numbers up to a gi
 :label: def-n_smooth
 
 
-We define $\psi(x, B)$ to be the number of smooth numbers less than or equal to $x$.
+We define $\psi(x, B)$ to be the number of $B$-smooth numbers less than or equal to $x$.
 :::
 
-So, we can see from the example above that $\psi(30, 5) = 17$.
+So, we can see from the example above that $\psi(30, 5) = 18$.
 
 We also need the following function:
 
@@ -947,14 +948,14 @@ We then have the following technical result:
 
 For any real number $c$ with $0 < c < 1$ and for "large" values of $x$, we have
 ```{math}
-\psi(x, L(x)^c) \approx x \cdot L(c)^{- \frac{1}{2c} \cdot (1 + s_x)},
+\psi(x, L(x)^c) \approx x \cdot L(x)^{- \frac{1}{2c} \cdot (1 + s_x)},
 ```
 where $s_x$ approaches $0$ as $x$ gets large.
 :::
 
-When using the [difference of squares factorization method](#sec-diff-squares), in order to find solution we need that the system must have more equations than variables.  The number of equations is given by the number of primes less than or equal to $B$.  When we require the $c_i$'s to be $B$-smooth this number is $\pi(B)$ (the number of primes less than or equal to $B$).  The number of variables is given by the number of $a_i$'s (or $c_i$'s).  So, we need the number of $B$-smooth $c_i$'s to be greater than $\pi(B)$.
+When using the [difference of squares factorization method](#sec-diff-squares), in order to guarantee a non-zero solution we need the system to have more variables than equations.  The number of equations is given by the number of primes less than or equal to $B$.  When we require the $c_i$'s to be $B$-smooth this number is $\pi(B)$ (the number of primes less than or equal to $B$).  The number of variables is given by the number of $a_i$'s (or $c_i$'s).  So, we need the number of $B$-smooth $c_i$'s to be greater than $\pi(B)$.
 
-The theorem above gives us the an idea of how difficult finding that many $B$-smooth numbers is:
+The theorem above gives us an idea of how difficult finding that many $B$-smooth numbers is:
 
 :::{prf:theorem}
 :label: th-b_smooth_application
@@ -980,7 +981,7 @@ Here is a table to give you an idea of the size of $L(N)$ and $L(N)^{\sqrt{2}}$:
 
 Or, in terms of the number of digits
 
-:::{table} Numer of digits of $L(N)$ and $L(N)^{\sqrt{2}}$ compared to $N$.
+:::{table} Number of digits of $L(N)$ and $L(N)^{\sqrt{2}}$ compared to $N$.
 :align: center
 :name: tb-b_smooth_sizes_digits
 
@@ -1001,7 +1002,7 @@ We will come back to this process (the *Relation Building*) in a [later section]
 
 ### Checking for $B$-Smoothness in Sage
 
-If you want to check that some number $a$ is $B$-smooth in Sage, one should *not* use the `factor` function.  If the number *is* $B$-smooth, for a relatively small $B$, that could work.
+If you want to check that some number $a$ is $B$-smooth in Sage, you should *not* use the `factor` function.  If the number *is* $B$-smooth, for a relatively small $B$, that could work.
 
 ```{code-cell} ipython3
 a = 2^6 * 7^3 * 11^4 * 13^5 * 23^2

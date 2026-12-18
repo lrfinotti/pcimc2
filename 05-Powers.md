@@ -5,23 +5,24 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.6
+    jupytext_version: 1.19.7
 kernelspec:
   name: sagemath
-  display_name: SageMath 10.9
+  display_name: passagemath 10.8.15
   language: sage
 ---
 
 (ch-powers)=
-# Powers in {math}`\mathbb{Z}/m\mathbb{Z}`
+# Powers Modulo m
 
 +++
 
+(sec-base)=
 ## Bases and Binary Numbers
 
 +++
 
-We work with numbers with *decimal notation* (or, equivalently, in *base $10$*).  This means that we have ten *digits*, $0$ to $9$, and when we run out of digits (i.e., we have a number larger than ten) we add another digit "in front".  Let's express this idea in a more mathematical way.
+We work with numbers with *decimal notation* (or, equivalently, in *base $10$*).  This means that we have ten *digits*, $0$ to $9$, and when we run out of digits (i.e., we reach ten) we add another digit "in front".  Let's express this idea in a more mathematical way.
 
 Remember that
 ```{math}
@@ -35,7 +36,7 @@ Remember that
 \end{align*}
 ```
 
-This allows to write, say, the number $9{,}217$ as
+This allows us to write, say, the number $9{,}217$ as
 ```{math}
 \begin{align*}
 9{,}217 &= 9{,}000 + 200 + 10 + 7\\
@@ -43,7 +44,7 @@ This allows to write, say, the number $9{,}217$ as
 \end{align*}
 ```
 
-So, we can write any number as a sum of powers of $10$ times a digit in $\{0, 1, 2, \ldots , 9\}$.  In practice, *counting from the right*, we multiply the $k$-th digit by $10^{k-1}$ and then add all this products to get the number.  For example:
+So, we can write any number as a sum of powers of $10$ times a digit in $\{0, 1, 2, \ldots , 9\}$.  In practice, *counting from the right*, we multiply the $k$-th digit by $10^{k-1}$ and then add all these products to get the number.  For example:
 ```{math}
 \begin{align*}
 81 &= 8 \cdot 10 + 1 \cdot 10^0, \\
@@ -56,12 +57,12 @@ So, we can write any number as a sum of powers of $10$ times a digit in $\{0, 1,
 
 Now, let's say that, for some reason, we want to only use $8$ digits: $\{0, 1, 2, \ldots, 7\}$, for instance, because we might have only $8$ fingers to count on, instead of $10$.  So, the digits $8$ and $9$ *do not exist* for us.  How would we write numbers, then?  Well, we follow the same idea: when we run out of digits, we start adding digits in front!
 
-The problem is that then, our number $9$ would be represented as $10$, since when counting it would go:
+The problem is that then, our number $8$ would be represented as $10$, since when counting it would go:
 ```{math}
 0, 1, 2, 3, 4, 5, 6, 7, {\color{red} 10}, 11, 12, 13, 14, 15, 16, 17, {\color{red} 20}, 21 \ldots
 ```
 
-To make this a little less confusing, let's use a subscript of $8$, as in $10_8$, when we mean that we are using eight digits, on *in base $8$*.  (This representation is also called *octal*.)  So, that is to say that
+To make this a little less confusing, let's use a subscript of $8$, as in $10_8$, when we mean that we are using eight digits, or *in base $8$*.  (This representation is also called *octal*.)  So, that is to say that
 ```{math}
 10_8 = 8, \qquad 11_8 = 9, \qquad 12_8 = 10, \qquad \cdots
 ```
@@ -172,7 +173,7 @@ divmod(1, 8)
 
 Now the quotient is $0$, so we are done, and the first digit (or last, from right to left) is $\boxed{1}$.
 
-So, indeed, the digits from left to right were $550 = 1{,}046_8$.
+So, reading the remainders from last to first, we get $550 = 1{,}046_8$.
 
 +++
 
@@ -188,9 +189,9 @@ But, as usual, Sage can do it for us using the method `.digits`:
 550.digits(base=8)
 ```
 
-Note that the digits are given left to right, as you can see.
+Note that the digits are given from right to left, i.e., starting with the least significant digit, as you can see.
 
-If the base is greater than $10$, it gives the corresponding *numbers*, not really digits.  For example, we've see that $A3D7_{16} = 41{,}943$ (where $A=10$ and $D=13$):
+If the base is greater than $10$, it gives the corresponding *numbers*, not really digits.  For example, we've seen that $A3D7_{16} = 41{,}943$ (where $A=10$ and $D=13$):
 
 ```{code-cell} ipython3
 41943.digits(base=16)
@@ -240,9 +241,9 @@ To compute $g^N$, where $g$ is in $\mathbb{Z}/m\mathbb{Z}$:
 
 1) Write $N$ in base $2$, i.e.,
    ```{math}
-   N = N_0 + N_1 \cdot 2 + N_2 \cdot 2^2 + \cdots N_r \cdot 2^r
+   N = N_0 + N_1 \cdot 2 + N_2 \cdot 2^2 + \cdots + N_r \cdot 2^r
    ```
-   with $N_i \in \{0, 1\}$.  (Note that $r = \lfloor \log_2(N) \rfloor$, where $\lfloor x \rfloor$ is just rounding down $x$ to the largest integer less than or equal to $x$, the so called [*floor function*](https://en.wikipedia.org/wiki/Floor_and_ceiling_functions).)
+   with $N_i \in \{0, 1\}$.  (Note that $r = \lfloor \log_2(N) \rfloor$, where $\lfloor x \rfloor$ is just rounding down $x$ to the largest integer less than or equal to $x$, the so-called [*floor function*](https://en.wikipedia.org/wiki/Floor_and_ceiling_functions).)
 2) Compute the powers:
     ```{math}
     \begin{align*}
@@ -258,19 +259,19 @@ To compute $g^N$, where $g$ is in $\mathbb{Z}/m\mathbb{Z}$:
 3) Now, using {prf:ref}`properties of powers <pr-exp>`, we have
 ```{math}
 \begin{align*}
-    g^N &= g^{N_0 + N_1 \cdot 2 + N_2 \cdot 2^2 + \cdots N_r \cdot 2^r} \\
+    g^N &= g^{N_0 + N_1 \cdot 2 + N_2 \cdot 2^2 + \cdots + N_r \cdot 2^r} \\
     &= g^{N_0} \cdot (g^2)^{N_1} \cdot (g^{2^2})^{N_2} \cdots (g^{2^r})^{N_r} \\
     &= a_0^{N_0} \cdot a_1^{N_1} \cdot a_2^{N_2} \cdots a_r^{N_r}.
    \end{align*}
 ```
 
-Note that the powers of $N_i$ do not require extra products, since if $N_i$ is $0$, the factor $a^{N_i} = 1$ and can be simply skipped, and if $N_i=1$, then $a_i^{N_i} = a_i$.  Hence, this last step requires *at most* another $r$ products.
+Note that the powers of $N_i$ do not require extra products, since if $N_i$ is $0$, the factor $a_i^{N_i} = 1$ and can be simply skipped, and if $N_i=1$, then $a_i^{N_i} = a_i$.  Hence, this last step requires *at most* another $r$ products.
 :::
 
 Therefore, with this method, we can compute $g^N$ in at most $2 r = 2 \cdot \lfloor \log_2(N) \rfloor$ products.
 
 ```{warning}
-In the second step above, it is *very* important the we compute $g^{{2^k}}$ by squaring the previously computer $g^{2^{k-1}}$ (as I do below), and not directly, as in `g^(2^k)`.
+In the second step above, it is *very* important that we compute $g^{{2^k}}$ by squaring the previously computed $g^{2^{k-1}}$ (as I do below), and not directly, as in `g^(2^k)`.
 ```
 
 How does it compare to the previous naive method, that required $N-1$ products?
@@ -280,9 +281,9 @@ N = 10^6
 2 * floor(log(N, base=2))
 ```
 
-So, for $N$ equal to one million, we go from $999{,}999$ products to only $21$!  That's a *huge* improvement!
+So, for $N$ equal to one million, we go from $999{,}999$ products to only $38$!  That's a *huge* improvement!
 
-Let's do a concrete example, with the help from Sage.
+Let's do a concrete example, with the help of Sage.
 
 +++
 
@@ -305,14 +306,14 @@ The length is:
 len(digits_base_2)
 ```
 
-Now, we could create a list with the powers of $11$ modulo $1237$, but this can take some memory.  So, we will do one step at a time.  We initialize a variable `res` to keep the result (the final power) as $1$ and a variable `a` as $g$, or $11$ in our case.  Our computations will be *much* faster if we make `g = Mod(11, 1237)`, as Sage then will automatically (and efficiently) reduce the result of each squaring modulo $1237$:
+Now, we could create a list with the powers of $11$ modulo $1237$, but this can take some memory.  So, we will do one step at a time.  We initialize a variable `res` to keep the result (the final power) as $1$ and a variable `a` as $g$, or $11$ in our case.  Our computations will be *much* faster if we make `a = Mod(11, 1237)`, as Sage then will automatically (and efficiently) reduce the result of each squaring modulo $1237$:
 
 ```{code-cell} ipython3
 res = 1
 a = Mod(11, 1237)
 ```
 
-Now, at each step we look at the correspond binary digit:
+Now, at each step we look at the corresponding binary digit:
 
 * if the digit is $1$, we replace `res` by its product with `a`;
 * if the digit is $0$, we do not change `res`.
@@ -362,7 +363,7 @@ Next digit:
 digits_base_2[3]
 ```
 
-One again:
+And once again:
 
 ```{code-cell} ipython3
 res *= a
@@ -400,7 +401,7 @@ Continue:
 digits_base_2[6]
 ```
 
-Square ony again:
+Square only again:
 
 ```{code-cell} ipython3
 a ^= 2
@@ -444,12 +445,12 @@ As you might expect, you will implement this algorithm in your [homework](#sec-h
 
 +++
 
-So far we've only defined *positive* powers of elements of $\mathbb{Z}/m\mathbb{Z}$.  In general, there is no "natural" was to define negative powers.  But if $a$ is a *unit* of $\mathbb{Z}/m\mathbb{Z}$, then we *can* define negative powers! If $k$ is a positive integer, then we define
+So far we've only defined *positive* powers of elements of $\mathbb{Z}/m\mathbb{Z}$.  In general, there is no "natural" way to define negative powers.  But if $a$ is a *unit* of $\mathbb{Z}/m\mathbb{Z}$, then we *can* define negative powers! If $k$ is a positive integer, then we define
 ```{math}
 a^0 = 1 \qquad \text{and} \qquad a^{-k} = \underbrace{a^{-1} \cdot a^{-1} \cdots a^{-1}}_{\text{$k$ factors of $a^{-1}$}}.
 ```
 
-(As usual, $a^{-1}$ here is the inverse of $a$ (a unit) $\mathbb{Z}/m\mathbb{Z}$.)  Moreover, the properties of powers we had before for positive exponents also work for if allow zero or negative exponents
+(As usual, $a^{-1}$ here is the inverse of the unit $a$ in $\mathbb{Z}/m\mathbb{Z}$.)  Moreover, the properties of powers we had before for positive exponents also work if we allow zero or negative exponents.
 
 +++
 
@@ -472,7 +473,7 @@ The following [arithmetic function](https://en.wikipedia.org/wiki/Arithmetic_fun
 :::{prf:definition} The Euler $\varphi$-Function
 :label: def-euler_phi
 
- Given a positive integer $m$, we define the $\varphi(m)$ as $|(\mathbb{Z}/m\mathbb{Z})^{\times}|$, i.e., the number of elements of $(\mathbb{Z}/m\mathbb{Z})^{\times}$, in other words
+Given a positive integer $m$, we define $\varphi(m)$ as $|(\mathbb{Z}/m\mathbb{Z})^{\times}|$, i.e., the number of elements of $(\mathbb{Z}/m\mathbb{Z})^{\times}$, in other words
 ```{math}
 \varphi(m) = |\{a \in \{1, 2, \ldots, m-1\} \; : \; \gcd(a, m) = 1 \}|.
 ```
@@ -507,7 +508,7 @@ m = p_1^{e_1} \cdot p_2^{e_2} \cdots p_k^{e_k}
 ```
 be its prime decomposition.  Then
 ```{math}
-\varphi(m) = \left( (p_1 - 1) \cdot p^{e_1 -1} \right) \cdot \left((p_2 - 1) \cdot p_2^{e_2 - 1}\right) \cdots \left((p_k - 1) \cdot p_k^{e_k - 1}\right).
+\varphi(m) = \left( (p_1 - 1) \cdot p_1^{e_1 -1} \right) \cdot \left((p_2 - 1) \cdot p_2^{e_2 - 1}\right) \cdots \left((p_k - 1) \cdot p_k^{e_k - 1}\right).
 ```
 :::
 
@@ -525,7 +526,7 @@ Let's check that this formula works using Sage's `euler_phi` implementation of $
 ```{code-cell} ipython3
 def euler_phi_from_fact(m):
     """
-    Given a positive integer m, returns the Euler phi-function of n by
+    Given a positive integer m, returns the Euler phi-function of m by
     using the prime factorization of m.
 
     INPUT:
@@ -547,12 +548,12 @@ for _ in range(number_tries):
     m = randint(2, max_number + 1)
     if euler_phi(m) != euler_phi_from_fact(m):
         print(f"Failed for {m = }.")
-        breal
+        break
 else:
     print("It seems to work!")
 ```
 
-The problem with is this method, as we shall see, is that the prime factorization can be slow for very large $m$ with only very large prime factors!
+The problem with this method, as we shall see, is that the prime factorization can be slow for very large $m$ with only very large prime factors!
 
 +++
 
@@ -569,16 +570,16 @@ That is, again, because the exponent must be in $\mathbb{Z}$, and not in $\mathb
 :::{prf:proposition} Reducing Powers
 :label: pr-power_eq_1
 
-Let $a$ in $\mathbb{Z}/m\mathbb{Z}$ and suppose that $k$ is a *positive* integer such that $a^k = 1$.  Then, if $r \equiv s \pmod{k}$ (so, modulo $k$, *and not $m$*!), then $a^r = a^s$.  Therefore, we can reduce exponents modulo $k$ (and not $m$).
+Let $a$ be in $\mathbb{Z}/m\mathbb{Z}$ and suppose that $k$ is a *positive* integer such that $a^k = 1$.  Then, if $r \equiv s \pmod{k}$ (so, modulo $k$, *and not $m$*!), then $a^r = a^s$.  Therefore, we can reduce exponents modulo $k$ (and not $m$).
 :::
 
-Let's see some examples: we have that in $\mathbb{Z}/7\mathbb{Z}$ that $3^6 = 1$.
+Let's see some examples: in $\mathbb{Z}/7\mathbb{Z}$ we have that $3^6 = 1$.
 
 ```{code-cell} ipython3
 Mod(3, 7)^6
 ```
 
-Then, it should be the case that for any exponent $r$ we should have that $2^r$ is the same, in $\mathbb{Z}/7\mathbb{Z}$, as $2^s$ where $s$ is the residue of $r$ modulo $6$ (and not 7!).  Let's test it:
+Then, it should be the case that for any exponent $r$ we should have that $3^r$ is the same, in $\mathbb{Z}/7\mathbb{Z}$, as $3^s$ where $s$ is the residue of $r$ modulo $6$ (and not 7!).  Let's test it:
 
 ```{code-cell} ipython3
 number_tries = 1000
@@ -594,9 +595,9 @@ else:
     print("It seems to work!")
 ```
 
-This is not hard to see why this is true in general.  Suppose $a^k = 1$ in $\mathbb{Z}/m\mathbb{Z}$ and $r \equiv s \pmod{k}$.  This means that $s = r + nk$ for some integer $n$.  Then, using properties of exponents:
+It is not hard to see why this is true in general.  Suppose $a^k = 1$ in $\mathbb{Z}/m\mathbb{Z}$ and $r \equiv s \pmod{k}$.  This means that $s = r + nk$ for some integer $n$.  Then, using properties of exponents:
 ```{math}
-a^s = a^{r + nk} = a^r \cdot a^{nk} = a^r \cdot (a^k)^s = a^r \cdot 1^s = a^r.
+a^s = a^{r + nk} = a^r \cdot a^{nk} = a^r \cdot (a^k)^n = a^r \cdot 1^n = a^r.
 ```
 
 +++
@@ -656,13 +657,13 @@ First we reduce $100324$ modulo $15$:
 100324 % 15
 ```
 
-So, $100324^{657483384} \equiv 4^{657483384} \pmod{15}$.  Now, observe that $\gcd(4, 15) = 1$ since the only divisors of $4$ are $1$, $2$, and $4$ and, among these, only $1$ divides $15$.  Now, by $\varphi(15) = \varphi(3 \cdot 5) = 2 \cdot 4 = 8$, and by {prf:ref}`Euler's Theorem <th-euler>` and {prf:ref}`pr-power_eq_1`, we can reduce the exponent modulo $8$:
+So, $100324^{657483384} \equiv 4^{657483384} \pmod{15}$.  Now, observe that $\gcd(4, 15) = 1$ since the only divisors of $4$ are $1$, $2$, and $4$ and, among these, only $1$ divides $15$.  Now, since $\varphi(15) = \varphi(3 \cdot 5) = 2 \cdot 4 = 8$, and by {prf:ref}`Euler's Theorem <th-euler>` and {prf:ref}`pr-power_eq_1`, we can reduce the exponent modulo $8$:
 
 ```{code-cell} ipython3
 657483384 % 8
 ```
 
-So, combining {prf:ref}`Euler's Theorem <th-euler>` and {prf:ref}`th-ar_prop_congr`,  we get:
+So, combining {prf:ref}`Euler's Theorem <th-euler>` and {prf:ref}`pr-power_eq_1`, we get:
 ```{math}
 100324^{657483384} \equiv 4^0 = 1 \pmod{15}.
 ```
@@ -705,7 +706,7 @@ We have three different meanings to the $| \cdot |$ symbol, depending on context
 
 1) If $x$ is a real number, then $|x|$ is the *absolute value* of $x$.
 2) If $S$ is a set, then $|S|$ is the *number of elements* of $S$.
-3) If $a \in (\mathbb{Z}/m\mathbb{Z})^{\times}$, then $|a|$ is the *order* of $m$ in $(\mathbb{Z}/m\mathbb{Z})^{\times}$ (as defined above).
+3) If $a \in (\mathbb{Z}/m\mathbb{Z})^{\times}$, then $|a|$ is the *order* of $a$ in $(\mathbb{Z}/m\mathbb{Z})^{\times}$ (as defined above).
 :::
 
 We have:
@@ -717,7 +718,7 @@ Let $a$ be a unit of $\mathbb{Z}/m\mathbb{Z}$. If $a^k = 1$, for some integer $k
 :::
 
 :::{prf:proof}
-This is not too hard to see: suppose that $a^k$ and let's denote $n = |a|$.  We can perform the long division of $k$ by $n$: $k = qn + r$, for integers $q$ and $r$, with $r \in \{0, 1, 2, \ldots, (n-1)\}$.  Then,
+This is not too hard to see: suppose that $a^k = 1$ and let's denote $n = |a|$.  We can perform the long division of $k$ by $n$: $k = qn + r$, for integers $q$ and $r$, with $r \in \{0, 1, 2, \ldots, (n-1)\}$.  Then,
 ```{math}
 1 = a^k = a^{nq + r} = a^{nq} \cdot a^r = (a^n)^q \cdot a^r = 1^q \cdot a^r = a^r.
 ```
@@ -738,7 +739,13 @@ For instance, let's find the order of $3$ in $\mathbb{Z}/11\mathbb{Z}$:
 Mod(3, 11)^2
 ```
 
-Not, one, so we continues:
+Not one, so we continue:
+
+```{code-cell} ipython3
+Mod(3, 11)^3
+```
+
+Still not one:
 
 ```{code-cell} ipython3
 Mod(3, 11)^4
@@ -756,11 +763,11 @@ Ah, so in $\mathbb{Z}/11\mathbb{Z}$ we have that $|3|=5$.
 
 An alternative would be to only test divisors of $\varphi(m)$, using Sage's `divisors` function.  This would work better for most numbers, but $\varphi(m)$ can be hard to compute.  In those cases, the "brute force" method would be better.
 
-In our particular case above in $\mathbb{Z}/11\mathbb{Z}$, we would only to test divisors of $\varphi(11) = 10$, so $\{1, 2, 5, 10\}$.
+In our particular case above in $\mathbb{Z}/11\mathbb{Z}$, we would only need to test divisors of $\varphi(11) = 10$, so $\{1, 2, 5, 10\}$.
 
 +++
 
-Of course, Sage can do it native way to compute it using `.multiplicative_order()`:
+Of course, Sage has a native way to compute it: `.multiplicative_order()`:
 
 ```{code-cell} ipython3
 Mod(3, 11).multiplicative_order()
@@ -791,7 +798,7 @@ Let $a \in (\mathbb{Z}/m\mathbb{Z})^{\times}$ with $|a| = n$.  Then, we have tha
 ```
 :::
 
-It is not too hard to give a mathematical proof of this fact.  Note that if $d = \gcd(n, k)$, the $d$ divides both $n$ and $k$, so both $n/d$ and $k/d$ are *integers*.  So, we have that
+It is not too hard to give a mathematical proof of this fact.  Note that if $d = \gcd(n, k)$, then $d$ divides both $n$ and $k$, so both $n/d$ and $k/d$ are *integers*.  So, we have that
 ```{math}
 \begin{align*}
   (a^k)^{n/d} &= a^{(kn)/d} && \text{[properties of exponents]} \\
@@ -888,7 +895,7 @@ And here is the system used for these computations:
 
 :::{note} Side Note
 
-If you change the `base` in the code above to $2$, you will see that the former code becomes slightly faster than the second (in Sage).  That's because Sage is smart enough to see this as an operation of binary numbers, which is faster.  In pure *Python*, that is not the case and the former is still a lot faster.
+If you change the `base` in the code above to $2$, you will see that the former code becomes slightly faster than the second (in Sage).  That's because Sage is smart enough to see this as an operation of binary numbers, which is faster.  In pure *Python*, that is not the case and the latter is still a lot faster.
 :::
 
 +++
@@ -907,7 +914,7 @@ When the modulus is prime, this set has an interesting (and useful) property:
 :label: th-prim_root
 
 
-Let $p$ be a prime.  (Remember then that $\mathbb{F}_p$ is just another way to write $\mathbb{Z}/p\mathbb{Z}$.  Remember also that we can only use this notation for *prime* moduli!)  Then, there is an element $g \in \mathbb{F}_p^{\times}$ such that every element of $\mathbb{F}_p^{\times}$ is a power of $g$.  In other words:
+Let $p$ be a prime.  (Remember then that $\mathbb{F}_p$ is just another way to write $\mathbb{Z}/p\mathbb{Z}$.  Remember also that, for a composite $m$, $\mathbb{F}_m$ does *not* mean $\mathbb{Z}/m\mathbb{Z}$!)  Then, there is an element $g \in \mathbb{F}_p^{\times}$ such that every element of $\mathbb{F}_p^{\times}$ is a power of $g$.  In other words:
 ```{math}
 \mathbb{F}_p^{\times} = \{1, g, g^2, g^3, \ldots, g^{p-2}\}.
 ```
@@ -943,7 +950,7 @@ for i in [2, 6, 7, 8]:
     print(f"{i}: {powers}")
 ```
 
-Also, note that we need the modulus to be prime!  For instance, $\mathbb{Z}/8\mathbb{Z}$ has no primitive element.  We have that $\varphi(8) = \varphi(2^3) = (2-1) \cdot 2^2  = 4$, and $(\mathbb{Z}/8\mathbb{Z})^{\times} = \{1, 3, 5, 7\}$, but:
+Also, note that the theorem needs the modulus to be prime!  For composite moduli there may be no primitive root.  For instance, $\mathbb{Z}/8\mathbb{Z}$ has no primitive root.  We have that $\varphi(8) = \varphi(2^3) = (2-1) \cdot 2^2  = 4$, and $(\mathbb{Z}/8\mathbb{Z})^{\times} = \{1, 3, 5, 7\}$, but:
 
 ```{code-cell} ipython3
 for i in [1, 3, 5, 7]:
